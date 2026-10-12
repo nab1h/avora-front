@@ -1,11 +1,13 @@
 import Footer from "./_components/layout/footer";
 import Header from "./_components/layout/header";
 import FloatingContactButtons from "./_components/layout/floating-contact-buttons";
+import SiteScriptsLoader from "./_components/site-scripts-loader";
 import {
 	getPublicAssetUrl,
 	getPublicSettings,
 	getPublicSocialLinks,
 } from "@/lib/services/public-settings";
+import { getPublicSiteScripts } from "@/lib/services/public-site-scripts";
 
 type WebsiteLayoutProps = {
 	children: React.ReactNode;
@@ -15,19 +17,27 @@ type WebsiteLayoutProps = {
 export default async function WebsiteLayout({
 	children
 }: WebsiteLayoutProps) {
+<<<<<<< HEAD
 
 	const [settings, socialLinks] = await Promise.all([
+=======
+	const [settings, socialLinks, siteScripts] = await Promise.all([
+>>>>>>> 7660d52 (done scripts)
 		getPublicSettings(),
 		getPublicSocialLinks(),
+		getPublicSiteScripts(),
 	]);
 	const siteName = settings?.data.general?.site_name || 'AVORA';
 	const siteLogo = getPublicAssetUrl(settings?.data.branding?.site_logo);
 
 	return (
 		<div className="flex min-h-screen flex-col bg-background">
+			<SiteScriptsLoader scripts={siteScripts} placement="head" />
 			<Header siteName={siteName} siteLogo={siteLogo} />
+			<SiteScriptsLoader scripts={siteScripts} placement="body_start" />
 
 			<main className="flex-1">{children}</main>
+			<SiteScriptsLoader scripts={siteScripts} placement="body_end" />
 
 			<Footer settings={settings?.data ?? null} siteLogo={siteLogo} socialLinks={socialLinks} />
 			<FloatingContactButtons

@@ -33,7 +33,6 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
 import { CalendarIcon, Camera, CheckCircle2, UserRound } from "lucide-react";
-import { useTranslations } from "next-intl";
 import { getAvatarUrl } from "@/lib/avatar-url";
 
 type User = NonNullable<RootState["auth"]["user"]>;
