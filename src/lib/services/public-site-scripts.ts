@@ -50,4 +50,8 @@ export const getPublicSiteScripts = cache(async (): Promise<PublicSiteScript[]> 
   } catch {
     return [];
   }
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> b4e0b07 (done scripts)
