@@ -6,7 +6,6 @@ export type SiteSettingKey =
   | 'site_description'
   | 'site_name_ar'
   | 'site_description_ar';
-
 export type SettingField = {
   key: string;
   value: string | null;

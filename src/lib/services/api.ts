@@ -23,6 +23,7 @@ export const api = createApi({
     "Roles",
     "Permissions",
     "Users",
+    "Invitations",
     "User",
     "Services",
     "Gallery",

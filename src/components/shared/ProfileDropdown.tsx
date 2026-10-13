@@ -1,15 +1,17 @@
 'use client'
 
+import Link from 'next/link'
 import { LogOutIcon, SettingsIcon, UserIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 
@@ -17,6 +19,7 @@ import { useAppDispatch, useAppSelector } from '@/lib/hooks'
 import { getInitials } from '@/lib/utils'
 import { logout } from '@/lib/features/auth/auth-slice'
 import { api } from '@/lib/services/api'
+import { getPublicAssetUrl } from '@/lib/services/public-assets'
 
 const ProfileDropdown = () => {
   const dispatch = useAppDispatch()
@@ -28,6 +31,14 @@ const ProfileDropdown = () => {
   const fullName = user?.name ?? t('user')
   const email = user?.email ?? ''
   const initials = getInitials(fullName)
+
+  const rawAvatar =
+    (user as { avatar?: string | null; image?: string | null; avatar_url?: string | null } | null)
+      ?.avatar ??
+    (user as { image?: string | null } | null)?.image ??
+    (user as { avatar_url?: string | null } | null)?.avatar_url
+
+  const avatarUrl = getPublicAssetUrl(rawAvatar) ?? undefined
 
   const handleLogout = () => {
     localStorage.removeItem('token')
@@ -45,14 +56,12 @@ const ProfileDropdown = () => {
 
   return (
     <DropdownMenu>
-
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger className='rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring'>
         <Avatar>
           <AvatarImage
-            src=''
+            src={avatarUrl}
             alt={fullName}
           />
-
           <AvatarFallback>
             {initials}
           </AvatarFallback>
@@ -63,46 +72,35 @@ const ProfileDropdown = () => {
         className='w-56'
         align='end'
       >
-
-        {/* User Information */}
-        <div className='px-2 py-2'>
-          <div className='font-medium'>
-            {fullName}
-          </div>
-
-          <div className='text-xs text-muted-foreground'>
-            {email}
-          </div>
+        {/* بيانات المستخدم */}
+        <div className='px-2 py-1.5'>
+          <p className='truncate text-sm font-medium'>{fullName}</p>
+          {email && (
+            <p className='truncate text-xs text-muted-foreground'>{email}</p>
+          )}
         </div>
 
-        <div className='my-1 h-px bg-border' />
+        <DropdownMenuSeparator />
 
-        {/* Profile */}
-        <DropdownMenuItem
-          onClick={() => router.push('/dashboard/profile')}
-        >
-          <UserIcon />
-          {t('title')}
-        </DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuItem render={<Link href='/dashboard/profile' />}>
+            <UserIcon />
+            <span>{t('myAccount')}</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem render={<Link href='/dashboard/settings' />}>
+            <SettingsIcon />
+            <span>{t('settings')}</span>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
 
-        {/* Settings */}
-        <DropdownMenuItem
-          onClick={() => router.push('/dashboard/settings')}
-        >
-          <SettingsIcon />
-          {t('settings')}
-        </DropdownMenuItem>
+        <DropdownMenuSeparator />
 
-        <div className='my-1 h-px bg-border' />
-
-        {/* Logout */}
+        {/* تسجيل الخروج */}
         <DropdownMenuItem onClick={handleLogout}>
           <LogOutIcon />
-          {t('signOut')}
+          <span>{t('signOut')}</span>
         </DropdownMenuItem>
-
       </DropdownMenuContent>
-
     </DropdownMenu>
   )
 }
