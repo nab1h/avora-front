@@ -28,7 +28,34 @@ export const api = createApi({
         "SocialLinks",
         "Settings",
         "Content",
-        "SeoPage"
-    ],
-  endpoints: () => ({}),
+        "SeoPage",
+    "Analytics",
+  ],
+
+  endpoints: (builder) => ({
+    getAnalytics: builder.query<AnalyticsResponse, void>({
+      query: () => "/admin/analytics",
+      providesTags: ["Analytics"],
+    }),
+  }),
 });
+
+export interface AnalyticsResponse {
+  data: {
+    total_views: number;
+    unique_visitors: number;
+    total_sessions: number;
+    today_views: number;
+    today_visitors: number;
+    daily_views: {
+      date: string;
+      views: number;
+    }[];
+    top_pages: {
+      page_path: string;
+      views: number;
+    }[];
+  };
+}
+
+export const { useGetAnalyticsQuery } = api;
