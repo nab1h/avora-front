@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { FileText, Home } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
 import {
   Card,
   CardContent,
@@ -22,6 +21,7 @@ import {
 import { cn } from "@/lib/utils";
 import { TopPage } from "@/types/analytics";
 
+const numberFormatter = new Intl.NumberFormat("en-US");
 
 function PageIcon({ path }: { path: string }) {
   const Icon = path === "/" ? Home : FileText;
@@ -29,9 +29,6 @@ function PageIcon({ path }: { path: string }) {
 }
 
 export function TopPagesTable({ pages }: { pages: TopPage[] }) {
-  const locale = useLocale();
-  const t = useTranslations("analytics.topPages");
-  const numberFormatter = new Intl.NumberFormat(locale);
   const maxViews = Math.max(...pages.map((page) => page.views), 1);
 
   // Lets the progress bars animate from 0 to their width on mount.
@@ -44,8 +41,8 @@ export function TopPagesTable({ pages }: { pages: TopPage[] }) {
   return (
     <Card className="animate-in fade-in duration-300">
       <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
-        <CardDescription>{t("description")}</CardDescription>
+        <CardTitle>Top Pages</CardTitle>
+        <CardDescription>Most visited pages in the last 7 days</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -54,9 +51,9 @@ export function TopPagesTable({ pages }: { pages: TopPage[] }) {
             <div className="flex size-12 items-center justify-center rounded-full bg-muted">
               <FileText className="size-5 text-muted-foreground" aria-hidden="true" />
             </div>
-            <p className="text-sm font-medium">{t("empty.title")}</p>
+            <p className="text-sm font-medium">No page views recorded</p>
             <p className="text-xs text-muted-foreground">
-              {t("empty.description")}
+              Top performing pages will appear here once visitors browse your site.
             </p>
           </div>
         ) : (
@@ -65,10 +62,10 @@ export function TopPagesTable({ pages }: { pages: TopPage[] }) {
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="w-12">#</TableHead>
-                  <TableHead>{t("pagePath")}</TableHead>
-                  <TableHead className="text-right">{t("views")}</TableHead>
+                  <TableHead>Page Path</TableHead>
+                  <TableHead className="text-right">Views</TableHead>
                   <TableHead className="hidden w-44 md:table-cell">
-                    {t("shareOfTopPage")}
+                    Share of Top Page
                   </TableHead>
                 </TableRow>
               </TableHeader>

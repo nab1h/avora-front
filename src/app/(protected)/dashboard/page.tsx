@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import Link from "next/link";
 import {
   CalendarDays,
   ChevronRight,
@@ -33,14 +32,12 @@ import { TopPagesTable, TopPagesTableSkeleton } from "@/components/dashboard/top
  * parameter — only "7 Days" is enabled until the backend supports filtering.
  */
 const PERIODS = [
-  { value: "today", enabled: false },
-  { value: "7d", enabled: true },
-  { value: "30d", enabled: false },
+  { value: "today", label: "Today", enabled: false },
+  { value: "7d", label: "7 Days", enabled: true },
+  { value: "30d", label: "30 Days", enabled: false },
 ] as const;
 
 export default function Dashboard() {
-  const t = useTranslations("analytics");
-  const locale = useLocale();
   const { data, isLoading, isFetching, isError, isSuccess, requestId, refetch } =
     useGetAnalyticsQuery();
 
@@ -53,43 +50,43 @@ export default function Dashboard() {
   useEffect(() => {
     if (isSuccess) {
       setUpdatedAt(
-        new Date().toLocaleTimeString(locale, {
+        new Date().toLocaleTimeString("en-US", {
           hour: "2-digit",
           minute: "2-digit",
         })
       );
     }
-  }, [isSuccess, locale, requestId]);
+  }, [isSuccess, requestId]);
 
   const stats: StatCardProps[] = [
     {
-      title: t("stats.totalViews.title"),
+      title: "Total Views",
       value: analytics?.total_views,
-      description: t("stats.totalViews.description"),
+      description: "All page views in the last 7 days",
       icon: Eye,
     },
     {
-      title: t("stats.uniqueVisitors.title"),
+      title: "Unique Visitors",
       value: analytics?.unique_visitors,
-      description: t("stats.uniqueVisitors.description"),
+      description: "Distinct visitors in the last 7 days",
       icon: Users,
     },
     {
-      title: t("stats.totalSessions.title"),
+      title: "Total Sessions",
       value: analytics?.total_sessions,
-      description: t("stats.totalSessions.description"),
+      description: "Total browsing sessions",
       icon: MousePointerClick,
     },
     {
-      title: t("stats.todayViews.title"),
+      title: "Today's Views",
       value: analytics?.today_views,
-      description: t("stats.todayViews.description"),
+      description: "Page views recorded today",
       icon: CalendarDays,
     },
     {
-      title: t("stats.todayVisitors.title"),
+      title: "Today's Visitors",
       value: analytics?.today_visitors,
-      description: t("stats.todayVisitors.description"),
+      description: "Unique visitors recorded today",
       icon: UserCheck,
     },
   ];
@@ -101,25 +98,24 @@ export default function Dashboard() {
           {/* Header */}
           <header className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500 space-y-4">
             <nav
-              aria-label={t("breadcrumb")}
+              aria-label="Breadcrumb"
               className="flex items-center gap-1.5 text-sm text-muted-foreground"
             >
               <Link href="/" className="transition-colors hover:text-foreground">
-                {t("dashboard")}
+                Dashboard
               </Link>
-              <ChevronRight className="size-3.5 rtl:rotate-180" aria-hidden="true" />
-              <span className="font-medium text-foreground">{t("title")}</span>
+              <ChevronRight className="size-3.5" aria-hidden="true" />
+              <span className="font-medium text-foreground">Analytics</span>
             </nav>
 
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                  {t("title")}
+                  Analytics
                 </h1>
                 <p className="mt-1.5 text-sm text-muted-foreground">
-                  {t("description")}
-                  {updatedAt && ` · ${t("updated", { time: updatedAt })}`}
-                  .
+                  Overview of your website traffic and engagement
+                  {updatedAt && ` · Updated ${updatedAt}`}.
                 </p>
               </div>
 
@@ -136,10 +132,10 @@ export default function Dashboard() {
                         className={cn(
                           "h-7 px-3 text-xs",
                           period.value === "7d" &&
-                          "bg-background text-foreground shadow-sm"
+                            "bg-background text-foreground shadow-sm"
                         )}
                       >
-                        {t(`periods.${period.value}`)}
+                        {period.label}
                       </Button>
                     );
 
@@ -154,7 +150,7 @@ export default function Dashboard() {
                           {trigger}
                         </TooltipTrigger>
                         <TooltipContent side="bottom">
-                          {t("periodFilteringUnavailable")}
+                          Period filtering is not available yet
                         </TooltipContent>
                       </Tooltip>
                     );
@@ -175,7 +171,7 @@ export default function Dashboard() {
                     )}
                     aria-hidden="true"
                   />
-                  {isFetching ? t("refreshing") : t("refresh")}
+                  {isFetching ? "Refreshing..." : "Refresh"}
                 </Button>
               </div>
             </div>
@@ -189,10 +185,10 @@ export default function Dashboard() {
             >
               <div>
                 <p className="text-sm font-medium text-destructive">
-                  {t("loadFailed")}
+                  Failed to load analytics
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {t("loadFailedDescription")}
+                  Something went wrong while fetching analytics data. Please try again.
                 </p>
               </div>
               <Button
@@ -209,7 +205,7 @@ export default function Dashboard() {
                   )}
                   aria-hidden="true"
                 />
-                {t("tryAgain")}
+                Try again
               </Button>
             </div>
           )}
@@ -220,9 +216,9 @@ export default function Dashboard() {
               <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                 <Eye className="size-5 text-muted-foreground" aria-hidden="true" />
               </div>
-              <p className="text-sm font-medium">{t("empty.title")}</p>
+              <p className="text-sm font-medium">No analytics data yet</p>
               <p className="text-xs text-muted-foreground">
-                {t("empty.description")}
+                Metrics will appear here once visitors start browsing your site.
               </p>
             </Card>
           )}
@@ -231,21 +227,21 @@ export default function Dashboard() {
             <>
               {/* Statistics */}
               <section
-                aria-label={t("statsSection")}
+                aria-label="Analytics statistics"
                 aria-busy={showSkeletons}
                 className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5"
               >
                 {showSkeletons
                   ? Array.from({ length: stats.length }).map((_, index) => (
-                    <StatCardSkeleton key={index} index={index} />
-                  ))
+                      <StatCardSkeleton key={index} index={index} />
+                    ))
                   : stats.map((stat, index) => (
-                    <StatCard key={stat.title} {...stat} index={index} />
-                  ))}
+                      <StatCard key={stat.title} {...stat} index={index} />
+                    ))}
               </section>
 
               {/* Daily views chart */}
-              <section aria-label={t("chart.title")} aria-busy={showSkeletons}>
+              <section aria-label="Daily views chart" aria-busy={showSkeletons}>
                 {showSkeletons ? (
                   <AnalyticsChartSkeleton />
                 ) : (
@@ -254,7 +250,7 @@ export default function Dashboard() {
               </section>
 
               {/* Top pages */}
-              <section aria-label={t("topPages.title")} aria-busy={showSkeletons}>
+              <section aria-label="Top pages" aria-busy={showSkeletons}>
                 {showSkeletons ? (
                   <TopPagesTableSkeleton />
                 ) : (
