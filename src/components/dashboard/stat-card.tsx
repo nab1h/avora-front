@@ -1,10 +1,11 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import { useLocale } from "next-intl";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCountUp } from "@/hooks/use-count-up";
+
+const numberFormatter = new Intl.NumberFormat("en-US");
 
 export interface StatCardProps {
   title: string;
@@ -22,8 +23,6 @@ export function StatCard({
   icon: Icon,
   index = 0,
 }: StatCardProps) {
-  const locale = useLocale();
-  const numberFormatter = new Intl.NumberFormat(locale);
   const animatedValue = useCountUp(value ?? 0);
 
   return (

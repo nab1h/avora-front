@@ -20,6 +20,7 @@ export const api = createApi({
 
   tagTypes: [
     "Roles",
+    "User",
     "Permissions",
     "Users",
     "Invitations",
