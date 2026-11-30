@@ -29,7 +29,7 @@ const ProfileDropdown = () => {
   const router = useRouter()
   const user = useAppSelector(state => state.auth.user)
 
-  const fullName = user?.name ?? 'User'
+  const fullName = user?.name ?? 'مستخدم'
   const email = user?.email ?? ''
   const initials = getInitials(fullName)
   const isActive = user?.is_active ?? false
@@ -73,11 +73,11 @@ const ProfileDropdown = () => {
         <DropdownMenuGroup>
           <DropdownMenuItem render={<Link href='/dashboard/profile' />}>
             <UserIcon />
-            <span>My Account</span>
+            <span>حسابي</span>
           </DropdownMenuItem>
           <DropdownMenuItem render={<Link href='/pages/user-settings?setting=general' />}>
             <SettingsIcon />
-            <span>Settings</span>
+            <span>الإعدادات</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
@@ -86,7 +86,7 @@ const ProfileDropdown = () => {
         <DropdownMenuGroup>
           <DropdownMenuItem variant='destructive'  onClick={handleLogout}>
             <LogOutIcon />
-            <span>Sign out</span>
+            <span>تسجيل الخروج</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

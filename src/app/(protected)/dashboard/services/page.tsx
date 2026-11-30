@@ -14,15 +14,15 @@ export default function ServicesPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1 text-start">
                     <h1 className="text-3xl font-semibold tracking-tight">
-                        Services
+                        الخدمات
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        Manage your services.
+                        إدارة خدماتك.
                     </p>
                 </div>
                 <Button onClick={() => setIsAddServiceOpen(true)}>
                     <Plus className="size-4" />
-                    Add Service
+                    إضافة خدمة
                 </Button>
             </div>
             <ServicesTable />

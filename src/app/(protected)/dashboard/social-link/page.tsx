@@ -32,17 +32,17 @@ export default function SocialLinkPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1 text-start">
                     <h1 className="text-3xl font-semibold tracking-tight">
-                        Social Links
+                        روابط التواصل
                     </h1>
 
                     <p className="text-sm text-muted-foreground">
-                        Manage your social links.
+                        إدارة روابط التواصل الاجتماعي.
                     </p>
                 </div>
 
                 <Button onClick={handleAdd}>
                     <Plus className="size-4" />
-                    Add Social Link
+                    إضافة رابط تواصل
                 </Button>
             </div>
 

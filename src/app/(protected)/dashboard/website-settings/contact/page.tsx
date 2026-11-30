@@ -14,29 +14,29 @@ import {
 const contactFields = [
   {
     key: 'contact_email',
-    label: 'Email address',
-    description: 'The email address customers can use to contact you.',
+    label: 'البريد الإلكتروني',
+    description: 'البريد الإلكتروني الذي يستخدمه العملاء للتواصل معك.',
     icon: Mail,
     type: 'email',
   },
   {
     key: 'contact_phone',
-    label: 'Phone number',
-    description: 'The phone number shown on your website.',
+    label: 'رقم الهاتف',
+    description: 'رقم الهاتف الظاهر في موقعك.',
     icon: Phone,
     type: 'tel',
   },
   {
     key: 'contact_whatsapp',
-    label: 'WhatsApp number',
-    description: 'The number customers can message you on WhatsApp.',
+    label: 'رقم واتساب',
+    description: 'الرقم الذي يمكن للعملاء مراسلتك عليه عبر واتساب.',
     icon: MessageCircle,
     type: 'tel',
   },
   {
     key: 'contact_address',
-    label: 'Address',
-    description: 'Your business or office address.',
+    label: 'العنوان',
+    description: 'عنوان نشاطك التجاري أو مكتبك.',
     icon: MapPin,
     type: 'textarea',
   },
@@ -72,7 +72,7 @@ export default function ContactSettingsPage() {
 
   const handleSave = async () => {
     if (!siteName) {
-      toast.error('Add the site name in General Settings before saving contact details.');
+      toast.error('أضف اسم الموقع في الإعدادات العامة قبل حفظ بيانات التواصل.');
       return;
     }
 
@@ -87,7 +87,7 @@ export default function ContactSettingsPage() {
         },
       }).unwrap();
 
-      toast.success(response.message ?? 'Contact details updated successfully.');
+      toast.success(response.message ?? 'تم تحديث بيانات التواصل بنجاح.');
     } catch (error) {
       const errorData =
         typeof error === 'object' && error !== null && 'data' in error
@@ -111,14 +111,14 @@ export default function ContactSettingsPage() {
   return (
     <div className="flex w-full flex-col gap-6 p-4 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium">Contact</h1>
-        <p className="text-sm text-muted-foreground">Manage the contact details shown on your website.</p>
+        <h1 className="text-3xl font-medium">التواصل</h1>
+        <p className="text-sm text-muted-foreground">إدارة بيانات التواصل الظاهرة في موقعك.</p>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading contact details...</p>
+        <p className="text-sm text-muted-foreground">جارٍ تحميل بيانات التواصل...</p>
       ) : isError ? (
-        <p className="text-sm text-red-500">Failed to load contact details.</p>
+        <p className="text-sm text-red-500">تعذر تحميل بيانات التواصل.</p>
       ) : (
         <div className="space-y-4">
           <div className="grid gap-4 lg:grid-cols-2">
@@ -141,7 +141,7 @@ export default function ContactSettingsPage() {
                       value={values[key] ?? ''}
                       onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
                       className="min-h-24 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                      placeholder="Enter your address"
+                      placeholder="أدخل عنوانك"
                     />
                   ) : (
                     <Input
@@ -157,7 +157,7 @@ export default function ContactSettingsPage() {
           </div>
           <Button type="button" onClick={handleSave} disabled={isSaving}>
             <Save data-icon="inline-start" />
-            {isSaving ? 'Saving...' : 'Save contact details'}
+            {isSaving ? 'جارٍ الحفظ...' : 'حفظ بيانات التواصل'}
           </Button>
         </div>
       )}

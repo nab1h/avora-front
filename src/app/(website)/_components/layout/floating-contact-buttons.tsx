@@ -22,7 +22,7 @@ export default function FloatingContactButtons({
           href={`https://wa.me/${whatsappLink}`}
           target="_blank"
           rel="noreferrer"
-          aria-label="Contact us on WhatsApp"
+          aria-label="تواصل معنا عبر واتساب"
           title="WhatsApp"
           className="inline-flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
         >
@@ -32,8 +32,8 @@ export default function FloatingContactButtons({
       {phoneLink && (
         <a
           href={`tel:${phoneLink}`}
-          aria-label="Call us"
-          title="Call us"
+          aria-label="اتصل بنا"
+          title="اتصل بنا"
           className="inline-flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Phone className="size-5" />

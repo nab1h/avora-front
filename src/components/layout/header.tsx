@@ -42,7 +42,25 @@ const Header = () => {
             <BreadcrumbList>
               {segments.map((segment, index) => {
                 const isLast = index === segments.length - 1
-                const label = segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+                const breadcrumbLabels: Record<string, string> = {
+                  dashboard: 'لوحة التحكم',
+                  profile: 'الملف الشخصي',
+                  users: 'المستخدمون',
+                  roles: 'الأدوار',
+                  permissions: 'الصلاحيات',
+                  services: 'الخدمات',
+                  gallery: 'المعرض',
+                  'social-link': 'روابط التواصل',
+                  'website-settings': 'إعدادات الموقع',
+                  general: 'عام',
+                  branding: 'الهوية البصرية',
+                  contact: 'التواصل',
+                  maps: 'الخرائط',
+                  'site-scripts': 'سكريبتات الموقع',
+                  contents: 'الصفحات',
+                  seo: 'تحسين محركات البحث',
+                }
+                const label = breadcrumbLabels[segment] ?? segment
                 const href = '/' + segments.slice(0, index + 1).join('/')
 
                 return (

@@ -11,11 +11,11 @@ import {
 } from '@/lib/services/settings-api';
 
 const brandingFields = [
-  { key: 'site_logo', label: 'Site Logo', description: 'Main logo for the website.' },
-  { key: 'site_favicon', label: 'Favicon', description: 'Small icon shown in the browser tab.' },
-  { key: 'site_apple_icon', label: 'Apple Icon', description: 'Icon used for Apple devices.' },
-  { key: 'site_android_icon', label: 'Android Icon', description: 'Icon used for Android devices.' },
-  { key: 'site_maskable_icon', label: 'Maskable Icon', description: 'Android maskable app icon.' },
+  { key: 'site_logo', label: 'شعار الموقع', description: 'الشعار الرئيسي للموقع.' },
+  { key: 'site_favicon', label: 'أيقونة المتصفح', description: 'الأيقونة الصغيرة الظاهرة في علامة تبويب المتصفح.' },
+  { key: 'site_apple_icon', label: 'أيقونة Apple', description: 'الأيقونة المستخدمة لأجهزة Apple.' },
+  { key: 'site_android_icon', label: 'أيقونة Android', description: 'الأيقونة المستخدمة لأجهزة Android.' },
+  { key: 'site_maskable_icon', label: 'أيقونة قابلة للقناع', description: 'أيقونة تطبيق Android القابلة للقناع.' },
 ] as const;
 
 const storageUrl = (
@@ -65,7 +65,7 @@ export default function BrandingSettingsPage() {
     const selectedFile = fileMap[key] ?? null;
     if (!field || !selectedFile) return;
     if (!siteName) {
-      toast.error('Add the site name in General Settings before uploading an image.');
+      toast.error('أضف اسم الموقع في الإعدادات العامة قبل رفع الصورة.');
       return;
     }
 
@@ -94,16 +94,16 @@ export default function BrandingSettingsPage() {
   return (
     <div className="flex w-full flex-col gap-6 p-4 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium">Branding</h1>
+        <h1 className="text-3xl font-medium">الهوية البصرية</h1>
         <p className="text-sm text-muted-foreground">
-          Upload and manage your site logo, favicon and app icons.
+          رفع وإدارة شعار الموقع وأيقونة المتصفح وأيقونات التطبيقات.
         </p>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading branding assets...</p>
+        <p className="text-sm text-muted-foreground">جارٍ تحميل عناصر الهوية البصرية...</p>
       ) : isError ? (
-        <p className="text-sm text-red-500">Failed to load branding settings.</p>
+        <p className="text-sm text-red-500">تعذر تحميل إعدادات الهوية البصرية.</p>
       ) : (
         <div className="divide-y rounded-lg border">
           {brandingFields.map(({ key, label, description }) => {
@@ -141,7 +141,7 @@ export default function BrandingSettingsPage() {
                   >
                     <ImagePlus className="size-4 shrink-0 text-muted-foreground" />
                     <span className="truncate">
-                      {selectedFile?.name ?? 'Choose an image'}
+                      {selectedFile?.name ?? 'اختر صورة'}
                     </span>
                   </label>
                   <Button
@@ -150,7 +150,7 @@ export default function BrandingSettingsPage() {
                     disabled={isSaving || !selectedFile}
                   >
                     <Save data-icon="inline-start" />
-                    {isSaving ? 'Uploading...' : 'Save image'}
+                    {isSaving ? 'جارٍ الرفع...' : 'حفظ الصورة'}
                   </Button>
                 </div>
               </div>

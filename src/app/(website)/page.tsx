@@ -39,18 +39,18 @@ export default async function HomePage() {
 				</p>
 
 				<h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-					{title?.value ?? "Welcome to Avora"}
+					{title?.value ?? "مرحباً بك في أفورا"}
 				</h1>
 
 				<p className="mt-6 max-w-xl text-lg text-muted-foreground">
-					{subtitle?.value ?? "Manage your work simply"}
+					{subtitle?.value ?? "أدر أعمالك بكل سهولة"}
 				</p>
 
 				<Link
 					href="/auth/register"
 					className="mt-8 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
 				>
-					Start now
+					ابدأ الآن
 				</Link>
 			</div>
 		</section>

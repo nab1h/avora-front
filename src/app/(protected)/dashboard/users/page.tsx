@@ -60,12 +60,12 @@ export default function UsersPage() {
                 <div>
 
                 <h1 className="text-3xl font-medium">
-                    Users
+                    المستخدمون
                 </h1>
 
 
                 <p className="text-muted-foreground">
-                    Manage users and access controls.
+                    إدارة المستخدمين وحقوق الوصول.
                 </p>
 
 

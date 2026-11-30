@@ -10,8 +10,8 @@ export default function Login() {
     <GuestRoute>
       <div className="mx-auto flex w-full flex-col justify-center space-y-8 sm:w-[350px]">
         <div className="space-y-2 text-center">
-          <h1 className="font-medium text-3xl">Login to your account</h1>
-          <p className="text-muted-foreground text-sm">Please enter your details to login.</p>
+          <h1 className="font-medium text-3xl">تسجيل الدخول إلى حسابك</h1>
+          <p className="text-muted-foreground text-sm">يرجى إدخال بياناتك لتسجيل الدخول.</p>
         </div>
         <div className="space-y-4">
           <LoginForm />
@@ -20,9 +20,9 @@ export default function Login() {
 
       <div className="absolute top-5 flex w-full justify-end px-10">
         <div className="text-muted-foreground text-sm">
-          Don&apos;t have an account?{" "}
+          ليس لديك حساب؟{" "}
           <Link prefetch={false} className="text-foreground" href="register">
-            Register
+            إنشاء حساب
           </Link>
         </div>
       </div>
@@ -31,7 +31,7 @@ export default function Login() {
         <div className="text-sm">{APP_CONFIG.copyright}</div>
         <div className="flex items-center gap-1 text-sm">
           <Globe className="size-4 text-muted-foreground" />
-          ENG
+          العربية
         </div>
       </div>
       </GuestRoute>
