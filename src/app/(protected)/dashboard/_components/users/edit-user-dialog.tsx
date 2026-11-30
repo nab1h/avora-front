@@ -52,7 +52,7 @@ const userSchema = z.object({
 
     name: z
         .string()
-        .min(2, "Name must be at least 2 characters"),
+        .min(2, "يجب أن يتكون الاسم من حرفين على الأقل"),
 
 
     email: z
@@ -203,14 +203,14 @@ export default function EditUserDialog({
 
 
             form.reset();
-            toast.success("User updated successfully.");
+            toast.success("تم تحديث المستخدم بنجاح.");
 
 
 
         } catch {
 
 
-            toast.error("Failed to update user. Please try again.");
+            toast.error("تعذر تحديث المستخدم. يرجى المحاولة مرة أخرى.");
 
 
         }
@@ -248,7 +248,7 @@ export default function EditUserDialog({
 
                     <DialogTitle>
 
-                        Edit User
+                        تعديل المستخدم
 
                     </DialogTitle>
 
@@ -297,7 +297,7 @@ export default function EditUserDialog({
 
                                 <FieldLabel>
 
-                                    Name
+                                    الاسم
 
                                 </FieldLabel>
 
@@ -363,7 +363,7 @@ export default function EditUserDialog({
 
                                 <FieldLabel>
 
-                                    Email
+                                    البريد الإلكتروني
 
                                 </FieldLabel>
 
@@ -424,7 +424,7 @@ export default function EditUserDialog({
 
                                 <FieldLabel>
 
-                                    Password
+                                    كلمة المرور
 
                                 </FieldLabel>
 
@@ -489,7 +489,7 @@ export default function EditUserDialog({
 
                                     />
 
-                                    Saving...
+                                    جارٍ الحفظ...
 
 
                                 </>
@@ -498,7 +498,7 @@ export default function EditUserDialog({
                             ):(
 
 
-                                "Save Changes"
+                                "حفظ التغييرات"
 
 
                             )

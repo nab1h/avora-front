@@ -23,7 +23,7 @@ const ProfileDropdown = () => {
 
   const user = useAppSelector((state) => state.auth.user)
 
-  const fullName = user?.name ?? 'User'
+  const fullName = user?.name ?? 'مستخدم'
   const email = user?.email ?? ''
   const initials = getInitials(fullName)
 
@@ -80,7 +80,7 @@ const ProfileDropdown = () => {
           onClick={() => router.push('/dashboard/profile')}
         >
           <UserIcon />
-          Profile
+          الملف الشخصي
         </DropdownMenuItem>
 
         {/* Settings */}
@@ -88,7 +88,7 @@ const ProfileDropdown = () => {
           onClick={() => router.push('/dashboard/settings')}
         >
           <SettingsIcon />
-          Settings
+          الإعدادات
         </DropdownMenuItem>
 
         <div className='my-1 h-px bg-border' />
@@ -96,7 +96,7 @@ const ProfileDropdown = () => {
         {/* Logout */}
         <DropdownMenuItem onClick={handleLogout}>
           <LogOutIcon />
-          Logout
+          تسجيل الخروج
         </DropdownMenuItem>
 
       </DropdownMenuContent>

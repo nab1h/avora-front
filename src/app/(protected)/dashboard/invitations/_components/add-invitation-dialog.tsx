@@ -49,12 +49,12 @@ const schema = z.object({
 
     email: z
         .string()
-        .email("Please enter a valid email"),
+        .email("يرجى إدخال بريد إلكتروني صحيح"),
 
 
     role_id: z
         .string()
-        .min(1, "Please select a role"),
+        .min(1, "يرجى اختيار دور"),
 
 });
 
@@ -135,12 +135,12 @@ export default function AddInvitationDialog() {
 
             setOpen(false);
 
-            toast.success("Invitation sent successfully");
+            toast.success("تم إرسال الدعوة بنجاح");
 
 
 
         } catch (error: any) {
-            toast.error(error?.data?.message || "Failed to send invitation. Please try again.");
+            toast.error(error?.data?.message || "تعذر إرسال الدعوة. يرجى المحاولة مرة أخرى.");
         }
 
 
@@ -164,7 +164,7 @@ export default function AddInvitationDialog() {
             <DialogTrigger
                 render={
                     <Button>
-                        + Add Invitation
+                        + إضافة دعوة
                     </Button>
                 }
             />
@@ -177,7 +177,7 @@ export default function AddInvitationDialog() {
                 <DialogHeader>
 
                     <DialogTitle>
-                        Send Invitation
+                        إرسال دعوة
                     </DialogTitle>
 
                 </DialogHeader>
@@ -212,7 +212,7 @@ export default function AddInvitationDialog() {
                             >
 
                                 <FieldLabel>
-                                    Email
+                                    البريد الإلكتروني
                                 </FieldLabel>
 
 
@@ -256,7 +256,7 @@ export default function AddInvitationDialog() {
                             >
 
                                 <FieldLabel>
-                                    Role
+                                    الدور
                                 </FieldLabel>
 
 
@@ -267,7 +267,7 @@ export default function AddInvitationDialog() {
 
                                     <SelectTrigger>
 
-                                        <SelectValue placeholder="Select role">
+                                        <SelectValue placeholder="اختر دوراً">
                                             {
                                                 roles.find(
                                                     (role) =>
@@ -344,12 +344,12 @@ export default function AddInvitationDialog() {
                                         "
                                     />
 
-                                    Sending...
+                                    جارٍ الإرسال...
 
                                 </>
 
                             ) : (
-                                "Send Invitation"
+                                "إرسال الدعوة"
                             )
                         }
 

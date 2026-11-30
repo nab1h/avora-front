@@ -173,16 +173,16 @@ export default function SeoPage({ page }: Props) {
     }
 
     if (isPagesError || isPageError) {
-        return <div role='alert' className='m-4 rounded-lg border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive'>Could not load SEO settings. Refresh the page and try again.</div>
+        return <div role='alert' className='m-4 rounded-lg border border-destructive/30 bg-destructive/5 p-6 text-sm text-destructive'>تعذر تحميل إعدادات تحسين البحث. حدّث الصفحة وحاول مرة أخرى.</div>
     }
 
     if (isPageNotFound && !isCreateMode) {
         return (
             <div className='m-4 flex min-h-64 flex-col items-center justify-center rounded-lg border border-dashed bg-card px-6 text-center'>
                 <FileImage className='size-8 text-muted-foreground' />
-                <h1 className='mt-4 text-lg font-semibold capitalize'>SEO settings not found for {displayPage}.</h1>
-                <p className='mt-1 text-sm text-muted-foreground'>Create SEO settings for this page to manage its metadata.</p>
-                <Button className='mt-5' onClick={() => setCreateMode({ page, active: true })}>Create SEO settings</Button>
+                <h1 className='mt-4 text-lg font-semibold capitalize'>لا توجد إعدادات تحسين بحث للصفحة {displayPage}.</h1>
+                <p className='mt-1 text-sm text-muted-foreground'>أنشئ إعدادات تحسين البحث لهذه الصفحة لإدارة بياناتها الوصفية.</p>
+                <Button className='mt-5' onClick={() => setCreateMode({ page, active: true })}>إنشاء إعدادات تحسين البحث</Button>
             </div>
         )
     }
@@ -191,19 +191,19 @@ export default function SeoPage({ page }: Props) {
         <div className='w-full min-w-0 max-w-full space-y-6 overflow-hidden p-3 md:p-6'>
             <header className='flex flex-col justify-between gap-4 border-b pb-5 sm:flex-row sm:items-end'>
                 <div className='min-w-0 flex-1'>
-                    <p className='text-xs font-semibold uppercase text-muted-foreground'>Search appearance</p>
-                    <h1 className='mt-1 text-2xl font-semibold capitalize'>SEO settings · {displayPage}</h1>
+                    <p className='text-xs font-semibold uppercase text-muted-foreground'>المظهر في نتائج البحث</p>
+                    <h1 className='mt-1 text-2xl font-semibold capitalize'>إعدادات تحسين البحث · {displayPage}</h1>
                 </div>
                 <div className='flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto'>
                     {seoPage && (
                         <Button type='button' variant='outline' className='text-destructive hover:text-destructive' onClick={() => setIsDeleteDialogOpen(true)} disabled={isBusy}>
                             <Trash2 className='mr-2 size-4' />
-                            Delete
+                            حذف
                         </Button>
                     )}
                     <Button type='submit' form='seo-settings-form' disabled={isBusy}>
                         <Save className='mr-2 size-4' />
-                        {isCreating ? 'Creating...' : isUpdating ? 'Saving...' : seoPage ? 'Save changes' : 'Create SEO settings'}
+                        {isCreating ? 'جارٍ الإنشاء...' : isUpdating ? 'جارٍ الحفظ...' : seoPage ? 'حفظ التغييرات' : 'إنشاء إعدادات تحسين البحث'}
                     </Button>
                 </div>
             </header>
@@ -211,49 +211,49 @@ export default function SeoPage({ page }: Props) {
             <form id='seo-settings-form' onSubmit={submit} className='space-y-6'>
                 <section className='min-w-0 overflow-hidden rounded-lg border bg-card'>
                     <div className='border-b bg-muted/30 px-4 py-3.5'>
-                        <h2 className='text-sm font-semibold'>Search metadata</h2>
+                        <h2 className='text-sm font-semibold'>بيانات البحث</h2>
                     </div>
                     <div className='grid gap-4 p-4 md:grid-cols-2'>
                         <label className='space-y-1.5 text-xs font-medium text-muted-foreground'>
-                            Page
+                            الصفحة
                             <Input value={displayPage} readOnly disabled className='capitalize text-sm text-foreground' />
                         </label>
                         <label className='space-y-1.5 text-xs font-medium text-muted-foreground'>
-                            Title
-                            <Input value={form.title} onChange={(event) => updateField('title', event.target.value)} placeholder='Page title' />
+                            العنوان
+                            <Input value={form.title} onChange={(event) => updateField('title', event.target.value)}                             placeholder='عنوان الصفحة' />
                         </label>
                         <label className='space-y-1.5 text-xs font-medium text-muted-foreground md:col-span-2'>
-                            Description
-                            <Textarea value={form.description} onChange={(event) => updateField('description', event.target.value)} rows={3} placeholder='Describe this page for search results' />
+                            الوصف
+                            <Textarea value={form.description} onChange={(event) => updateField('description', event.target.value)} rows={3}                             placeholder='اكتب وصفاً لهذه الصفحة في نتائج البحث' />
                         </label>
                         <label className='space-y-1.5 text-xs font-medium text-muted-foreground md:col-span-2'>
-                            Keywords
-                            <Input value={form.keywords} onChange={(event) => updateField('keywords', event.target.value)} placeholder='keyword one, keyword two' />
+                            الكلمات المفتاحية
+                            <Input value={form.keywords} onChange={(event) => updateField('keywords', event.target.value)}                             placeholder='كلمة مفتاحية، كلمة مفتاحية' />
                         </label>
                     </div>
                 </section>
 
                 <section className='min-w-0 overflow-hidden rounded-lg border bg-card'>
                     <div className='border-b bg-muted/30 px-4 py-3.5'>
-                        <h2 className='text-sm font-semibold'>Social sharing</h2>
+                        <h2 className='text-sm font-semibold'>المشاركة الاجتماعية</h2>
                     </div>
                     <div className='min-w-0 space-y-4 p-4'>
                         <label className='block min-w-0 space-y-1.5 text-xs font-medium text-muted-foreground'>
-                            OG Title
-                            <Input value={form.og_title} onChange={(event) => updateField('og_title', event.target.value)} placeholder='Social sharing title' />
+                            عنوان المشاركة
+                            <Input value={form.og_title} onChange={(event) => updateField('og_title', event.target.value)}                             placeholder='عنوان المشاركة الاجتماعية' />
                         </label>
                         <label className='block min-w-0 space-y-1.5 text-xs font-medium text-muted-foreground'>
-                            OG Description
-                            <Textarea value={form.og_description} onChange={(event) => updateField('og_description', event.target.value)} rows={4} placeholder='Social sharing description' />
+                            وصف المشاركة
+                            <Textarea value={form.og_description} onChange={(event) => updateField('og_description', event.target.value)} rows={4}                             placeholder='وصف المشاركة الاجتماعية' />
                         </label>
                         <div className='min-w-0 space-y-2'>
-                            <p className='text-xs font-medium text-muted-foreground'>OG Image</p>
+                            <p className='text-xs font-medium text-muted-foreground'>صورة المشاركة</p>
                             <label className='flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-dashed bg-muted/30 px-3 py-2 text-sm transition-colors hover:border-foreground/30 hover:bg-muted/50'>
                                 <Upload className='size-4 shrink-0 text-muted-foreground' />
                                 <span className='min-w-0 text-muted-foreground'>
-                                    {ogImageFile?.name ?? (seoPage?.og_image ? 'Replace image' : 'Choose an image')}
+                                    {ogImageFile?.name ?? (seoPage?.og_image ? 'استبدال الصورة' : 'اختر صورة')}
                                 </span>
-                                <span className='shrink-0 text-xs font-medium text-foreground'>Browse</span>
+                                <span className='shrink-0 text-xs font-medium text-foreground'>تصفح</span>
                                 <Input
                                     type='file'
                                     accept='image/*'
@@ -285,7 +285,7 @@ export default function SeoPage({ page }: Props) {
                                     setImagePreview(null)
                                 }}>
                                     <X className='mr-2 size-4' />
-                                    Remove selected image
+                                    إزالة الصورة المحددة
                                 </Button>
                             )}
                         </div>
@@ -294,14 +294,14 @@ export default function SeoPage({ page }: Props) {
 
                 <section className='min-w-0 overflow-hidden rounded-lg border bg-card'>
                     <div className='border-b bg-muted/30 px-4 py-3.5'>
-                        <h2 className='text-sm font-semibold'>Indexing and canonical URL</h2>
+                        <h2 className='text-sm font-semibold'>الفهرسة والرابط الأساسي</h2>
                     </div>
                     <div className='grid gap-4 p-4 md:grid-cols-2'>
                         <label className='space-y-1.5 text-xs font-medium text-muted-foreground'>
                             Robots
                             <Select value={form.robots} onValueChange={(value) => value && updateField('robots', value)}>
                                 <SelectTrigger className='h-10 w-full bg-background text-sm font-normal text-foreground'>
-                                    <SelectValue placeholder='Choose robots policy' />
+                                    <SelectValue placeholder='اختر سياسة الروبوتات' />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value='index,follow'>index,follow</SelectItem>
@@ -312,7 +312,7 @@ export default function SeoPage({ page }: Props) {
                             </Select>
                         </label>
                         <label className='space-y-1.5 text-xs font-medium text-muted-foreground'>
-                            Canonical URL
+                            الرابط الأساسي
                             <Input type='url' value={form.canonical_url} onChange={(event) => updateField('canonical_url', event.target.value)} placeholder='https://example.com/page' />
                         </label>
                     </div>
@@ -322,13 +322,13 @@ export default function SeoPage({ page }: Props) {
             <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Delete SEO settings?</AlertDialogTitle>
+                        <AlertDialogTitle>حذف إعدادات تحسين البحث؟</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This removes SEO settings for {displayPage}. It does not delete the page or its content.
+                            سيؤدي ذلك إلى حذف إعدادات تحسين البحث للصفحة {displayPage} فقط دون حذف الصفحة أو محتواها.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel disabled={isDeleting}>إلغاء</AlertDialogCancel>
                         <AlertDialogAction
                             variant='destructive'
                             disabled={isDeleting}
@@ -338,7 +338,7 @@ export default function SeoPage({ page }: Props) {
                             }}
                         >
                             <Trash2 className='mr-2 size-4' />
-                            {isDeleting ? 'Deleting...' : 'Delete SEO settings'}
+                            {isDeleting ? 'جارٍ الحذف...' : 'حذف إعدادات تحسين البحث'}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

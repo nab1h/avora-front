@@ -2,7 +2,7 @@
 
 // React Imports
 import { type ComponentType } from 'react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
 // Next Imports
 import Link from 'next/link'
@@ -10,7 +10,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 
 // Third-party Imports
 import * as Icon from 'lucide-react'
-import { ChevronRightIcon } from 'lucide-react'
+import { ChevronLeftIcon } from 'lucide-react'
 
 // Type Imports
 import type {
@@ -141,18 +141,18 @@ const FlyoutMenuLink = ({
 }) => (
   <DropdownMenuItem
     className={cn(
-      'justify-between gap-2',
+      'justify-between gap-2 text-start',
       isActive && 'bg-primary/10 text-accent-foreground font-medium'
     )}
     render={<Link href={item.href} target={getLinkTarget(item.href, item.target)} />}
   >
-    <span className='truncate'>{item.label}</span>
+    <span className='truncate text-start'>{item.label}</span>
 
     <div className='flex items-center gap-2'>
       {item.badge && (
         <span
           className={cn(
-            'bg-primary/10 ml-auto rounded-full px-1.5 text-xs font-normal',
+            'bg-primary/10 ms-auto rounded-full px-1.5 text-xs font-normal',
             item.badgeClassName
           )}
         >
@@ -163,9 +163,7 @@ const FlyoutMenuLink = ({
   </DropdownMenuItem>
 )
 
-// Icon-mode stand-in for a collapsible menu item. The rail is too narrow to show the
-// inline sub-menu, so the children open in a dropdown to the right of the rail — with
-// nested sub-groups rendered as submenus so every leaf stays reachable.
+// Icon-mode stand-in for a collapsible menu item.
 const FlyoutMenuItem = ({
   item,
   childItems,
@@ -188,17 +186,19 @@ const FlyoutMenuItem = ({
           render={
             <SidebarMenuButton
               isActive={isChildActive}
-              className='data-active:bg-primary/5!'
+              className='gap-2 text-start data-active:bg-primary/5!'
             />
           }
         >
           {Tag && <Tag />}
-          <span className='min-w-0 flex-1 truncate'>{item.label}</span>
-          <ChevronRightIcon className='ml-auto' />
+          <span className='text-foreground min-w-0 flex-1 truncate text-start text-sm'>
+            {item.label}
+          </span>
+          <ChevronLeftIcon className='ms-auto' />
         </DropdownMenuTrigger>
 
         <DropdownMenuContent
-          side='right'
+          side='left'
           align='start'
           sideOffset={12}
           className='w-auto min-w-52'
@@ -206,7 +206,7 @@ const FlyoutMenuItem = ({
           {/* The label must live inside a Group — Base UI's GroupLabel throws without one. */}
           <DropdownMenuGroup>
             <DropdownMenuLabel className='text-foreground flex items-center gap-2 text-sm'>
-              <span className='truncate'>{item.label}</span>
+              <span>{item.label}</span>
 
               {item.badge && (
                 <span
@@ -227,6 +227,7 @@ const FlyoutMenuItem = ({
                 <DropdownMenuSub key={subItem.label}>
                   <DropdownMenuSubTrigger
                     className={cn(
+                      'text-start',
                       subItem.childItems.some(leaf =>
                         isLinkActive(
                           leaf.href,
@@ -238,7 +239,7 @@ const FlyoutMenuItem = ({
                         'bg-primary/10 text-accent-foreground font-medium'
                     )}
                   >
-                    <span className='truncate'>{subItem.label}</span>
+                    <span className='truncate text-start'>{subItem.label}</span>
                   </DropdownMenuSubTrigger>
 
                   <DropdownMenuSubContent
@@ -299,7 +300,7 @@ const SidebarGroupedMenuItems = ({
   return (
     <SidebarGroup>
       {groupLabel && (
-        <SidebarGroupLabel className='text-sidebar-foreground/50 tracking-wider uppercase'>
+        <SidebarGroupLabel className='text-sidebar-foreground/50 text-start tracking-wider uppercase'>
           {groupLabel}
         </SidebarGroupLabel>
       )}
@@ -354,7 +355,7 @@ const SidebarGroupedMenuItems = ({
                       <SidebarMenuButton
                         tooltip={item.label}
                         isActive={isChildActive}
-                        className='data-active:bg-primary/5!'
+                        className='gap-2 text-start data-active:bg-primary/5!'
                       />
                     }
                   >
@@ -362,8 +363,8 @@ const SidebarGroupedMenuItems = ({
 
                     <span
                       className={cn(
-                        'min-w-0 flex-1 truncate',
-                        item.badge && 'pr-14'
+                        'min-w-0 flex-1 truncate text-start',
+                        item.badge && 'pe-14'
                       )}
                     >
                       {item.label}
@@ -380,7 +381,7 @@ const SidebarGroupedMenuItems = ({
                       </SidebarMenuBadge>
                     )}
 
-                    <ChevronRightIcon className='ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90' />
+                    <ChevronLeftIcon className='ms-auto transition-transform duration-200 group-data-open/collapsible:-rotate-90' />
                   </CollapsibleTrigger>
 
                   <CollapsibleContent className='h-(--collapsible-panel-height) overflow-hidden transition-all duration-200 data-ending-style:h-0 data-starting-style:h-0'>
@@ -405,7 +406,7 @@ const SidebarGroupedMenuItems = ({
                                 nativeButton={false}
                                 render={
                                   <SidebarMenuSubButton
-                                    className='data-active:bg-primary/10! justify-between'
+                                    className='data-active:bg-primary/10! justify-between gap-2 text-start'
                                     isActive={subItem.childItems.some(leaf =>
                                       isLinkActive(
                                         leaf.href,
@@ -417,9 +418,11 @@ const SidebarGroupedMenuItems = ({
                                   />
                                 }
                               >
-                                {subItem.label}
+                                <span className='min-w-0 flex-1 truncate text-start'>
+                                  {subItem.label}
+                                </span>
 
-                                <ChevronRightIcon className='ml-auto shrink-0 transition-transform duration-200 group-data-open/subcollapsible:rotate-90' />
+                                <ChevronLeftIcon className='ms-auto shrink-0 transition-transform duration-200 group-data-open/subcollapsible:-rotate-90' />
                               </CollapsibleTrigger>
 
                               <CollapsibleContent className='h-(--collapsible-panel-height) overflow-hidden transition-all duration-200 data-ending-style:h-0 data-starting-style:h-0'>
@@ -427,7 +430,7 @@ const SidebarGroupedMenuItems = ({
                                   {subItem.childItems.map(leaf => (
                                     <SidebarMenuSubItem key={leaf.label}>
                                       <SidebarMenuSubButton
-                                        className='data-active:bg-primary/10! justify-between'
+                                        className='data-active:bg-primary/10! justify-between gap-2 text-start'
                                         render={
                                           <Link
                                             href={leaf.href}
@@ -446,16 +449,16 @@ const SidebarGroupedMenuItems = ({
                                       >
                                         <span
                                           className={cn(
-                                            'min-w-0 flex-1 truncate',
+                                            'min-w-0 flex-1 truncate text-start',
                                             leaf.badge &&
                                               isExternalLink(leaf.href) &&
-                                              'pr-8',
+                                              'pe-8',
                                             leaf.badge &&
                                               !isExternalLink(leaf.href) &&
-                                              'pr-14',
+                                              'pe-14',
                                             !leaf.badge &&
                                               isExternalLink(leaf.href) &&
-                                              'pr-6'
+                                              'pe-6'
                                           )}
                                         >
                                           {leaf.label}
@@ -466,7 +469,7 @@ const SidebarGroupedMenuItems = ({
                                             className={cn(
                                               'bg-primary/10 max-w-24 truncate rounded-full px-1.5 font-normal',
                                               isExternalLink(leaf.href) &&
-                                                'right-6',
+                                                'end-6',
                                               leaf.badgeClassName
                                             )}
                                           >
@@ -483,7 +486,7 @@ const SidebarGroupedMenuItems = ({
                         ) : (
                           <SidebarMenuSubItem key={subItem.label}>
                             <SidebarMenuSubButton
-                              className='data-active:bg-primary/10! justify-between'
+                              className='data-active:bg-primary/10! justify-between gap-2 text-start'
                               render={
                                 <Link
                                   href={subItem.href}
@@ -502,16 +505,16 @@ const SidebarGroupedMenuItems = ({
                             >
                               <span
                                 className={cn(
-                                  'min-w-0 flex-1 truncate',
+                                  'min-w-0 flex-1 truncate text-start',
                                   subItem.badge &&
                                     isExternalLink(subItem.href) &&
-                                    'pr-8',
+                                    'pe-8',
                                   subItem.badge &&
                                     !isExternalLink(subItem.href) &&
-                                    'pr-14',
+                                    'pe-14',
                                   !subItem.badge &&
                                     isExternalLink(subItem.href) &&
-                                    'pr-6'
+                                    'pe-6'
                                 )}
                               >
                                 {subItem.label}
@@ -522,7 +525,7 @@ const SidebarGroupedMenuItems = ({
                                   className={cn(
                                     'bg-primary/10 max-w-24 truncate rounded-full px-1.5 font-normal',
                                     isExternalLink(subItem.href) &&
-                                      'right-6',
+                                      'end-6',
                                     subItem.badgeClassName
                                   )}
                                 >
@@ -548,22 +551,22 @@ const SidebarGroupedMenuItems = ({
                     />
                   }
                   isActive={pathname === item.href}
-                  className='data-active:bg-primary/10!'
+                  className='gap-2 text-start data-active:bg-primary/10!'
                 >
                   {Tag && <Tag />}
 
                   <span
                     className={cn(
-                      'min-w-0 flex-1 truncate',
+                      'min-w-0 flex-1 truncate text-start',
                       item.badge &&
                         isExternalLink(item.href) &&
-                        'pr-8',
+                        'pe-8',
                       item.badge &&
                         !isExternalLink(item.href) &&
-                        'pr-14',
+                        'pe-14',
                       !item.badge &&
                         isExternalLink(item.href) &&
-                        'pr-6'
+                        'pe-6'
                     )}
                   >
                     {item.label}
@@ -573,7 +576,7 @@ const SidebarGroupedMenuItems = ({
                     <SidebarMenuBadge
                       className={cn(
                         'bg-primary/10 max-w-24 truncate rounded-full px-1.5 font-normal',
-                        isExternalLink(item.href) && 'right-6',
+                        isExternalLink(item.href) && 'end-6',
                         item.badgeClassName
                       )}
                     >
@@ -606,19 +609,10 @@ const SidebarLayout = () => {
     [pages]
   )
 
-  // Remove this state when the nav-apps API is removed.
-  // Until then, this state is used to hold the external nav-apps fetched from the API JSON.
   const [externalApps, setExternalApps] = useState<MenuItem[]>([])
-
-  // Branches the user has explicitly opened or closed, keyed by label.
-  // It lives here rather than inside each Collapsible so it survives the swap
-  // between the inline sub-menu and the icon-mode flyout.
-  // Anything absent from this map falls back to "open if it holds the active route".
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({})
 
-  // Nav groups rendered in the sidebar.
-  // First merge external apps, then filter everything according to user permissions.
-    const navGroups = useMemo(() => {
+  const navGroups = useMemo(() => {
     const groups =
       externalApps.length > 0
         ? navItems.map(item =>
@@ -639,7 +633,6 @@ const SidebarLayout = () => {
     [navGroups, pathname, searchParams]
   )
 
-  // A user toggle wins; otherwise the branch mirrors whether it holds the active route.
   const isBranchOpen = useCallback(
     (key: string) => openItems[key] ?? activeBranchKeys.has(key),
     [openItems, activeBranchKeys]
@@ -649,30 +642,14 @@ const SidebarLayout = () => {
     setOpenItems(prev => ({ ...prev, [key]: open }))
   }, [])
 
-  // Only the icon rail is too narrow for the inline sub-menu.
-  // Mobile renders the full-width sheet, so it keeps the normal tree.
   const isIconMode = state === 'collapsed' && !isMobile
 
   return (
-    <Sidebar collapsible='icon' variant='sidebar'>
+    <Sidebar side='right' dir='rtl' collapsible='icon' variant='sidebar'>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            {/* <SidebarMenuButton
-              size='lg'
-              className='gap-2.5 bg-transparent! [&>svg]:size-8'
-              render={<Link href={`${themeConfig.homePageUrl}`} />}
-            >
-              <LogoSvg className='[&_rect]:fill-sidebar [&_rect:first-child]:fill-primary' />
-              <div className='flex flex-col items-start'>
-                <span className='text-lg font-semibold text-nowrap'>
-                  {themeConfig.templateName}
-                </span>
-                <span className='text-xs font-light text-nowrap'>
-                  Dashboard Template
-                </span>
-              </div>
-            </SidebarMenuButton> */}
+            {/* Logo */}
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>

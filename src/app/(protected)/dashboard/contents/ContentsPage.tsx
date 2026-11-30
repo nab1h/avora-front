@@ -154,7 +154,7 @@ export default function ContentsPage({ page }: Props) {
           : newContent.value
 
     if (newContent.type === 'image' && !newContent.galleryId) {
-      toast.error('Choose an image from the gallery first.')
+      toast.error('اختر صورة من المعرض أولاً.')
       return
     }
 
@@ -192,7 +192,7 @@ export default function ContentsPage({ page }: Props) {
 
   const handleSaveEdit = async (content: Content) => {
     if (content.type === 'image' && !editingGalleryId) {
-      toast.error('Choose an image from the gallery first.')
+      toast.error('اختر صورة من المعرض أولاً.')
       return
     }
 
@@ -256,7 +256,7 @@ export default function ContentsPage({ page }: Props) {
         <div className='space-y-2'>
           <Button type='button' variant='outline' className='w-full justify-start' onClick={() => openGalleryPicker('create')}>
             <Images className='mr-2 size-4' />
-            {selectedNewGalleryItem ? 'Change gallery image' : 'Choose from gallery'}
+            {selectedNewGalleryItem ? 'تغيير صورة المعرض' : 'اختيار من المعرض'}
           </Button>
           {selectedNewGalleryItem && (
             <div className='relative aspect-video overflow-hidden rounded-md border bg-muted/30'>
@@ -388,7 +388,7 @@ export default function ContentsPage({ page }: Props) {
             )}
             <Button type='button' variant='outline' className='w-full justify-start' disabled={disabled} onClick={() => openGalleryPicker('edit')}>
               <Images className='mr-2 size-4' />
-              {selectedEditingGalleryItem ? 'Change gallery image' : 'Choose from gallery'}
+              {selectedEditingGalleryItem ? 'تغيير صورة المعرض' : 'اختيار من المعرض'}
             </Button>
           </div>
         )
@@ -435,8 +435,8 @@ export default function ContentsPage({ page }: Props) {
             <Plus className='size-4' />
           </div>
           <div>
-            <h2 className='text-sm font-semibold'>Add content</h2>
-            <p className='text-xs text-muted-foreground'>Create a field for this page</p>
+            <h2 className='text-sm font-semibold'>إضافة محتوى</h2>
+            <p className='text-xs text-muted-foreground'>إنشاء حقل لهذه الصفحة</p>
           </div>
         </div>
 
@@ -481,13 +481,13 @@ export default function ContentsPage({ page }: Props) {
             </select>
           </label>
           <div className='space-y-1.5 text-xs font-medium text-muted-foreground'>
-            {newContent.type === 'image' ? 'Gallery image' : 'Value'}
+            {newContent.type === 'image' ? 'صورة المعرض' : 'القيمة'}
             {renderNewValueField()}
           </div>
           <div className='flex justify-end sm:col-span-2 xl:col-span-4'>
             <Button onClick={handleCreate} disabled={isCreating || !newContent.key.trim()}>
               <Plus className='mr-2 size-4' />
-              {isCreating ? 'Saving...' : 'Add field'}
+              {isCreating ? 'جارٍ الحفظ...' : 'إضافة حقل'}
             </Button>
           </div>
         </div>
@@ -497,7 +497,7 @@ export default function ContentsPage({ page }: Props) {
         <div className='flex items-center justify-between'>
           <div>
             <h2 className='text-base font-semibold'>Page content</h2>
-            <p className='mt-0.5 text-sm text-muted-foreground'>Edit the values displayed across this page.</p>
+            <p className='mt-0.5 text-sm text-muted-foreground'>تعديل القيم المعروضة في هذه الصفحة.</p>
           </div>
           <span className='text-xs font-medium tabular-nums text-muted-foreground'>
             {contents.length} {contents.length === 1 ? 'field' : 'fields'}
@@ -520,7 +520,7 @@ export default function ContentsPage({ page }: Props) {
                 onClick={() => setSectionToDelete({ name: sectionName, contents: items })}
               >
                 <Trash2 className='size-4 sm:mr-2' />
-                <span className='hidden sm:inline'>Delete section</span>
+                <span className='hidden sm:inline'>حذف القسم</span>
               </Button>
             </div>
 
@@ -546,7 +546,7 @@ export default function ContentsPage({ page }: Props) {
                   {!isEditing && (
                     <Button variant='ghost' size='sm' onClick={() => startEdit(content)} className='shrink-0'>
                       <PencilLine className='size-4 sm:mr-2' />
-                      <span className='hidden sm:inline'>Edit</span>
+                      <span className='hidden sm:inline'>تعديل</span>
                     </Button>
                   )}
                 </div>
@@ -573,7 +573,7 @@ export default function ContentsPage({ page }: Props) {
                           : content.value ? (
                             <p className='line-clamp-3 whitespace-pre-wrap break-words'>{content.value}</p>
                           ) : (
-                            <span className='italic'>No value</span>
+                            <span className='italic'>لا توجد قيمة</span>
                           )}
                       </div>
                     )}
@@ -597,11 +597,11 @@ export default function ContentsPage({ page }: Props) {
                     <div className='flex justify-end gap-2 pt-1'>
                       <Button variant='outline' onClick={() => setEditingId(null)}>
                         <X className='mr-2 size-4' />
-                        Cancel
+                        إلغاء
                       </Button>
                       <Button onClick={() => handleSaveEdit(content)} disabled={isUpdating}>
                         <Save className='mr-2 size-4' />
-                        {isUpdating ? 'Saving...' : 'Save changes'}
+                        {isUpdating ? 'جارٍ الحفظ...' : 'حفظ التغييرات'}
                       </Button>
                     </div>
                   </div>
@@ -620,20 +620,20 @@ export default function ContentsPage({ page }: Props) {
           <div className='flex size-11 items-center justify-center rounded-lg bg-background text-muted-foreground shadow-sm'>
             <ImageIcon className='size-5' />
           </div>
-          <p className='mt-3 text-sm font-medium'>No content yet</p>
-          <p className='mt-1 text-sm text-muted-foreground'>New fields for this page will appear here.</p>
+          <p className='mt-3 text-sm font-medium'>لا يوجد محتوى بعد</p>
+          <p className='mt-1 text-sm text-muted-foreground'>ستظهر حقول جديدة لهذه الصفحة هنا.</p>
         </div>
       )}
 
       <Dialog open={isGalleryPickerOpen} onOpenChange={setIsGalleryPickerOpen}>
         <DialogContent className='max-h-[85vh] overflow-y-auto sm:max-w-3xl'>
           <DialogHeader>
-            <DialogTitle>Choose an image</DialogTitle>
-            <DialogDescription>Select an image already stored in the gallery.</DialogDescription>
+            <DialogTitle>اختر صورة</DialogTitle>
+            <DialogDescription>اختر صورة موجودة مسبقاً في المعرض.</DialogDescription>
           </DialogHeader>
 
           {isGalleryLoading ? (
-            <div className='py-12 text-center text-sm text-muted-foreground'>Loading gallery...</div>
+            <div className='py-12 text-center text-sm text-muted-foreground'>جارٍ تحميل المعرض...</div>
           ) : gallery.length > 0 ? (
             <div className='grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4'>
               {gallery.map((item) => {
@@ -645,7 +645,7 @@ export default function ContentsPage({ page }: Props) {
                     key={item.id}
                     type='button'
                     onClick={() => handleGallerySelect(item)}
-                    aria-label={`Select gallery image ${item.id}`}
+                    aria-label={`اختيار صورة المعرض ${item.id}`}
                     aria-pressed={isSelected}
                     className={`group relative aspect-square overflow-hidden rounded-md border-2 bg-muted transition-colors ${
                       isSelected ? 'border-primary ring-2 ring-primary/30' : 'border-transparent hover:border-foreground/30'
@@ -653,7 +653,7 @@ export default function ContentsPage({ page }: Props) {
                   >
                     <Image
                       src={getContentImageUrl(item.image)}
-                      alt={`Gallery image ${item.id}`}
+                      alt={`صورة المعرض ${item.id}`}
                       fill
                       sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw'
                       unoptimized
@@ -672,7 +672,7 @@ export default function ContentsPage({ page }: Props) {
             <div className='flex min-h-40 flex-col items-center justify-center gap-2 rounded-md border border-dashed text-center'>
               <Images className='size-6 text-muted-foreground' />
               <p className='text-sm font-medium'>The gallery is empty</p>
-              <p className='text-xs text-muted-foreground'>Add an image to the gallery before selecting it here.</p>
+              <p className='text-xs text-muted-foreground'>أضف صورة إلى المعرض قبل اختيارها هنا.</p>
             </div>
           )}
         </DialogContent>
@@ -686,13 +686,13 @@ export default function ContentsPage({ page }: Props) {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete section?</AlertDialogTitle>
+            <AlertDialogTitle>حذف القسم؟</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete {sectionToDelete?.contents.length ?? 0} content fields from “{sectionToDelete?.name}”. Gallery images will not be deleted.
+              سيؤدي هذا إلى حذف {sectionToDelete?.contents.length ?? 0} حقلاً نهائياً من “{sectionToDelete?.name}”. لن يتم حذف صور المعرض.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeletingContent}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeletingContent}>إلغاء</AlertDialogCancel>
             <AlertDialogAction
               variant='destructive'
               disabled={isDeletingContent}
@@ -702,7 +702,7 @@ export default function ContentsPage({ page }: Props) {
               }}
             >
               <Trash2 className='mr-2 size-4' />
-              {isDeletingContent ? 'Deleting...' : 'Delete section'}
+              {isDeletingContent ? 'جارٍ الحذف...' : 'حذف القسم'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

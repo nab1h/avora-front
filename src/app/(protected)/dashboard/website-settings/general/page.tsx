@@ -39,36 +39,36 @@ export default function GeneralSettingsPage() {
           site_description: siteDescription,
         },
       }).unwrap();
-      toast.success(response.message ?? 'Settings updated successfully.');
+      toast.success(response.message ?? 'تم تحديث الإعدادات بنجاح.');
     } catch {
-      toast.error('Failed to save settings. Please try again.');
+      toast.error('تعذر حفظ الإعدادات. يرجى المحاولة مرة أخرى.');
     }
   };
 
   return (
     <div className="flex w-full flex-col gap-6 p-4 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium">General Settings</h1>
+        <h1 className="text-3xl font-medium">الإعدادات العامة</h1>
         <p className="text-sm text-muted-foreground">
-          Manage the website name and description.
+          إدارة اسم الموقع ووصفه.
         </p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Website Details</CardTitle>
-          <CardDescription>These values are loaded from /admin/settings.</CardDescription>
+          <CardTitle>بيانات الموقع</CardTitle>
+          <CardDescription>هذه القيم محملة من إعدادات لوحة الإدارة.</CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-5">
           {isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading...</p>
+            <p className="text-sm text-muted-foreground">جارٍ التحميل...</p>
           ) : isError ? (
-            <p className="text-sm text-red-500">Failed to load settings.</p>
+            <p className="text-sm text-red-500">تعذر تحميل الإعدادات.</p>
           ) : (
             <>
               <div className="space-y-2">
-                <label className="text-sm font-medium">Website Name</label>
+                <label className="text-sm font-medium">اسم الموقع</label>
                 <Input
                   value={siteName}
                   onChange={(e) => setSiteName(e.target.value)}
@@ -77,17 +77,17 @@ export default function GeneralSettingsPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Website Description</label>
+                <label className="text-sm font-medium">وصف الموقع</label>
                 <textarea
                   value={siteDescription}
                   onChange={(e) => setSiteDescription(e.target.value)}
                   className="min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none"
-                  placeholder="Digital Card Platform"
+                  placeholder="منصة بطاقات رقمية"
                 />
               </div>
 
               <Button type="button" onClick={handleSave} disabled={isSaving}>
-                {isSaving ? 'Saving...' : 'Save Changes'}
+                {isSaving ? 'جارٍ الحفظ...' : 'حفظ التغييرات'}
               </Button>
             </>
           )}

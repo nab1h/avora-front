@@ -15,13 +15,13 @@ import { useCreateUserMutation } from "@/lib/services/users-api";
 
 const userSchema = z
   .object({
-    name: z.string().min(2, "Name must be at least 2 characters"),
+    name: z.string().min(2, "يجب أن يتكون الاسم من حرفين على الأقل"),
     email: z.string().email("Enter a valid email address"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    password: z.string().min(8, "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"),
     password_confirmation: z.string(),
   })
   .refine((values) => values.password === values.password_confirmation, {
-    message: "Passwords do not match",
+    message: "كلمتا المرور غير متطابقتين",
     path: ["password_confirmation"],
   });
 
@@ -45,26 +45,26 @@ export default function AddUserButton() {
       await createUser(values).unwrap();
       form.reset();
       setOpen(false);
-      toast.success("User created successfully.");
+      toast.success("تم إنشاء المستخدم بنجاح.");
     } catch {
-      toast.error("Failed to create user. Please try again.");
+      toast.error("تعذر إنشاء المستخدم. يرجى المحاولة مرة أخرى.");
     }
   }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button>Add User</Button>} />
+      <DialogTrigger render={<Button>إضافة مستخدم</Button>} />
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create New User</DialogTitle>
+          <DialogTitle>إنشاء مستخدم جديد</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={form.handleSubmit(onSubmit)} className="mt-4 space-y-4">
           {([
-            ["name", "Name", "Enter user name", "text"],
-            ["email", "Email", "user@example.com", "email"],
-            ["password", "Password", "Enter password", "password"],
-            ["password_confirmation", "Confirm Password", "Repeat password", "password"],
+            ["name", "الاسم", "أدخل اسم المستخدم", "text"],
+            ["email", "البريد الإلكتروني", "user@example.com", "email"],
+            ["password", "كلمة المرور", "أدخل كلمة المرور", "password"],
+            ["password_confirmation", "تأكيد كلمة المرور", "أعد إدخال كلمة المرور", "password"],
           ] as const).map(([name, label, placeholder, type]) => (
             <Controller
               key={name}
@@ -89,7 +89,7 @@ export default function AddUserButton() {
 
           <Button type="submit" className="w-full" disabled={isLoading}>
             {isLoading && <Loader2 className="animate-spin" />}
-            {isLoading ? "Creating..." : "Create User"}
+            {isLoading ? "جارٍ الإنشاء..." : "إنشاء مستخدم"}
           </Button>
         </form>
       </DialogContent>

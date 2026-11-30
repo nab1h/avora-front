@@ -38,8 +38,8 @@ export default function EditServiceDialog({ open, onOpenChange, service }: Props
 
         name: z
             .string()
-            .min(1, "Name is required")
-            .max(255, "Name must not exceed 255 characters"),
+            .min(1, "الاسم مطلوب")
+            .max(255, "يجب ألا يتجاوز الاسم 255 حرفاً"),
 
         slug: z
             .string()
@@ -125,10 +125,10 @@ export default function EditServiceDialog({ open, onOpenChange, service }: Props
 
             onOpenChange(false);
 
-            toast.success("Service updated successfully.");
+            toast.success("تم تحديث الخدمة بنجاح.");
         } catch {
             toast.error(
-                "Failed to update service. Please try again."
+                "تعذر تحديث الخدمة. يرجى المحاولة مرة أخرى."
             );
         }
     }
@@ -139,11 +139,11 @@ export default function EditServiceDialog({ open, onOpenChange, service }: Props
             <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-h-[80vh] sm:max-w-[600px]">
                 <DialogHeader>
                     <DialogTitle>
-                        Edit Service
+                        تعديل الخدمة
                     </DialogTitle>
 
                     <DialogDescription>
-                        {`Edit the ${service?.name}.`}
+                        {`تعديل ${service?.name}.`}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -160,7 +160,7 @@ export default function EditServiceDialog({ open, onOpenChange, service }: Props
                                 fieldState
                             }) => (
                                 <Field data-invalid={fieldState.invalid} >
-                                    <FieldLabel> Name </FieldLabel>
+                                    <FieldLabel> الاسم </FieldLabel>
                                     <Input
                                         {...field}
                                         placeholder="Enter service name"
@@ -230,7 +230,7 @@ export default function EditServiceDialog({ open, onOpenChange, service }: Props
                                             imagePreview ? (
                                                 <img
                                                     src={imagePreview}
-                                                    alt="Service image preview"
+                                                    alt="معاينة صورة الخدمة"
                                                     className="size-full object-cover"
                                                 />
                                             ) : (
@@ -272,18 +272,18 @@ export default function EditServiceDialog({ open, onOpenChange, service }: Props
                             onClick={() => onOpenChange(false)}
                             disabled={isLoading}
                         >
-                            Cancel
+                            إلغاء
                         </Button>
 
                         {
                             isLoading ? (
                                 <Button variant="secondary" disabled>
-                                    Saving
+                                    جارٍ الحفظ
                                     <Spinner data-icon="inline-start" />
                                 </Button>
                             ) : (
                                 <Button type="submit">
-                                    Save changes
+                                    حفظ التغييرات
                                 </Button>
                             )
                         }

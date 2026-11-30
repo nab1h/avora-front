@@ -78,9 +78,9 @@ export default function ManageAccessDialog({ user, open, setOpen }: Props) {
                 permissions: selectedPermissions,
             }).unwrap();
             setOpen(false);
-            toast.success("User roles and permissions updated successfully.");
+            toast.success("تم تحديث أدوار وصلاحيات المستخدم بنجاح.");
         } catch {
-            toast.error("Failed to update user access. Please try again.");
+            toast.error("تعذر تحديث صلاحيات المستخدم. يرجى المحاولة مرة أخرى.");
         }
     }
 
@@ -90,12 +90,12 @@ export default function ManageAccessDialog({ user, open, setOpen }: Props) {
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-h-[80vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>Manage User Access</DialogTitle>
+                    <DialogTitle>إدارة صلاحيات المستخدم</DialogTitle>
                 </DialogHeader>
 
                 <div className="mt-4 space-y-6">
                     <div className="space-y-3">
-                        <FieldLabel>Roles</FieldLabel>
+                        <FieldLabel>الأدوار</FieldLabel>
                         <div className="grid gap-3">
                             {roles.map((role) => (
                                 <div key={role.id} className="flex items-center gap-3">
@@ -110,7 +110,7 @@ export default function ManageAccessDialog({ user, open, setOpen }: Props) {
                     </div>
 
                     <div className="space-y-3">
-                        <FieldLabel>Permissions</FieldLabel>
+                        <FieldLabel>الصلاحيات</FieldLabel>
                         <div className="grid gap-3">
                             {permissions.map((permission) => (
                                 <div key={permission.id} className="flex items-center gap-3">
@@ -128,10 +128,10 @@ export default function ManageAccessDialog({ user, open, setOpen }: Props) {
                         {loading ? (
                             <>
                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Saving...
+                                جارٍ الحفظ...
                             </>
                         ) : (
-                            "Save Changes"
+                            "حفظ التغييرات"
                         )}
                     </Button>
                 </div>

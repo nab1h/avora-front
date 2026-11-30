@@ -92,10 +92,10 @@ export default function ServicesTable() {
 
         try {
             await deleteService(serviceToDelete.id).unwrap();
-            toast.success("Service deleted successfully.");
+            toast.success("تم حذف الخدمة بنجاح.");
             setServiceToDelete(null);
         } catch {
-            toast.error("Failed to delete service. Please try again.");
+            toast.error("تعذر حذف الخدمة. يرجى المحاولة مرة أخرى.");
         }
     }
 
@@ -110,7 +110,7 @@ export default function ServicesTable() {
                                 <TableRow>
                                     <TableHead className="w-20">ID</TableHead>
                                     <TableHead className="w-20">Image</TableHead>
-                                    <TableHead>Service</TableHead>
+                                    <TableHead>الخدمة</TableHead>
                                     <TableHead className="w-20 text-right">
                                         Actions
                                     </TableHead>
@@ -147,7 +147,7 @@ export default function ServicesTable() {
                                     <TableRow>
                                         <TableCell colSpan={4} className="h-48 text-center">
                                             <div className="flex flex-col items-center gap-3 text-muted-foreground">
-                                                <p>Services could not be loaded.</p>
+                                                <p>تعذر تحميل الخدمات.</p>
                                                 <Button variant="outline" size="sm" onClick={() => refetch()}>
                                                     <RefreshCw className="size-4" />
                                                     Try again
@@ -161,8 +161,8 @@ export default function ServicesTable() {
                                         <TableCell colSpan={4} className="h-48 text-center">
                                             <div className="flex flex-col items-center gap-2 text-muted-foreground">
                                                 <PackageOpen className="size-8" />
-                                                <p className="font-medium text-foreground">No services yet</p>
-                                                <p className="text-sm">Add a service to see it listed here.</p>
+                                                <p className="font-medium text-foreground">لا توجد خدمات بعد</p>
+                                                <p className="text-sm">أضف خدمة لتظهر في هذه القائمة.</p>
                                             </div>
                                         </TableCell>
                                     </TableRow>
@@ -189,7 +189,7 @@ export default function ServicesTable() {
                                                 </span>
 
                                                 <span className="max-w-xl truncate text-sm text-muted-foreground">
-                                                    {service.description || "No description provided"}
+                                                    {service.description || "لا يوجد وصف"}
                                                 </span>
                                             </div>
                                         </TableCell>
@@ -215,14 +215,14 @@ export default function ServicesTable() {
                                                     <DropdownMenuItem
                                                         onClick={() => setServiceToEdit(service)}
                                                     >
-                                                        Edit
+                                                        تعديل
                                                     </DropdownMenuItem>
 
                                                     <DropdownMenuItem
                                                         variant="destructive"
                                                         onClick={() => setServiceToDelete(service)}
                                                     >
-                                                        Delete
+                                                        حذف
                                                     </DropdownMenuItem>
                                                 </DropdownMenuContent>
                                             </DropdownMenu>
@@ -252,19 +252,19 @@ export default function ServicesTable() {
             >
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Delete service?</AlertDialogTitle>
+                        <AlertDialogTitle>حذف الخدمة؟</AlertDialogTitle>
                         <AlertDialogDescription>
                             Are you sure you want to delete {serviceToDelete?.name}? This action cannot be undone.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel disabled={isDeleting}>إلغاء</AlertDialogCancel>
                         <Button
                             variant="destructive"
                             onClick={handleDeleteService}
                             disabled={isDeleting}
                         >
-                            {isDeleting ? "Deleting..." : "Delete service"}
+                            {isDeleting ? "جارٍ الحذف..." : "حذف الخدمة"}
                         </Button>
                     </AlertDialogFooter>
                 </AlertDialogContent>

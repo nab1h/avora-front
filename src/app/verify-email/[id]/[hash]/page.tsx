@@ -29,7 +29,7 @@ export default function EmailVerifyPage() {
       if (!id || !hash || !expires || !signature) {
         router.push(
           `/dashboard/profile?message=${encodeURIComponent(
-            "Invalid verification link."
+            "رابط التحقق غير صالح."
           )}`
         );
         return;
@@ -65,7 +65,7 @@ export default function EmailVerifyPage() {
       } catch (error: any) {
         router.push(
           `/dashboard/profile?message=${encodeURIComponent(
-            error?.data?.message || "Verification failed."
+            error?.data?.message || "تعذر التحقق من البريد الإلكتروني."
           )}`
         );
       }
@@ -83,7 +83,7 @@ export default function EmailVerifyPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center">
-      <p>Verifying your email...</p>
+      <p>جارٍ التحقق من بريدك الإلكتروني...</p>
     </div>
   );
 }

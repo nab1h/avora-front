@@ -50,7 +50,7 @@ const roleSchema = z.object({
 
     name: z
         .string()
-        .min(2, "Role name must be at least 2 characters"),
+        .min(2, "يجب أن يتكون اسم الدور من حرفين على الأقل"),
 
 });
 
@@ -236,14 +236,14 @@ export default function ManagePermissionsDialog({
 
             setOpen(false);
 
-            toast.success("Role and permissions updated successfully.");
+            toast.success("تم تحديث الدور والصلاحيات بنجاح.");
 
 
 
         } catch (error) {
 
 
-            toast.error("Failed to save role changes. Please try again.");
+            toast.error("تعذر حفظ تغييرات الدور. يرجى المحاولة مرة أخرى.");
 
 
         }
@@ -283,7 +283,7 @@ export default function ManagePermissionsDialog({
 
                     <DialogTitle>
 
-                        Manage Role Permissions
+                        إدارة صلاحيات الدور
 
                     </DialogTitle>
 
@@ -341,7 +341,7 @@ export default function ManagePermissionsDialog({
 
                                 <FieldLabel>
 
-                                    Role Name
+                                    اسم الدور
 
                                 </FieldLabel>
 
@@ -401,7 +401,7 @@ export default function ManagePermissionsDialog({
 
                         <FieldLabel>
 
-                            Permissions
+                            الصلاحيات
 
                         </FieldLabel>
 
@@ -548,7 +548,7 @@ export default function ManagePermissionsDialog({
                             ) : (
 
 
-                                "Save Changes"
+                                "حفظ التغييرات"
 
 
                             )

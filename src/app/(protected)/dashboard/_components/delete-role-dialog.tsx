@@ -115,7 +115,7 @@ export default function DeleteRoleDialog({
 
                     <AlertDialogTitle>
 
-                        Delete Role?
+                        حذف الدور؟
 
                     </AlertDialogTitle>
 
@@ -156,7 +156,7 @@ export default function DeleteRoleDialog({
 
                     <AlertDialogCancel>
 
-                        Cancel
+                        إلغاء
 
                     </AlertDialogCancel>
 
@@ -186,7 +186,7 @@ export default function DeleteRoleDialog({
 
                                     />
 
-                                    Deleting...
+                                    جارٍ الحذف...
 
 
                                 </>
@@ -195,7 +195,7 @@ export default function DeleteRoleDialog({
                             ) : (
 
 
-                                "Delete"
+                                "حذف"
 
 
                             )

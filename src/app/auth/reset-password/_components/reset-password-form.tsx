@@ -15,13 +15,13 @@ import { Input } from "@/components/ui/input";
 const formSchema = z
   .object({
     password: z.string().min(8, {
-      message: "Password must be at least 8 characters.",
+      message: "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
     }),
 
     password_confirmation: z.string(),
   })
   .refine((data) => data.password === data.password_confirmation, {
-    message: "Passwords do not match.",
+    message: "كلمتا المرور غير متطابقتين.",
     path: ["password_confirmation"],
   });
 
@@ -64,7 +64,7 @@ export function ResetPasswordForm({
     } catch (error: any) {
       toast.error(
         error?.data?.message ||
-          "Unable to reset password. Please try again."
+          "تعذر إعادة تعيين كلمة المرور. يرجى المحاولة مرة أخرى."
       );
     }
   }
@@ -77,7 +77,7 @@ export function ResetPasswordForm({
       <div className="space-y-2">
         <Input
           type="password"
-          placeholder="New password"
+          placeholder="كلمة المرور الجديدة"
           {...form.register("password")}
         />
 
@@ -91,7 +91,7 @@ export function ResetPasswordForm({
       <div className="space-y-2">
         <Input
           type="password"
-          placeholder="Confirm password"
+          placeholder="تأكيد كلمة المرور"
           {...form.register("password_confirmation")}
         />
 
@@ -103,7 +103,7 @@ export function ResetPasswordForm({
       </div>
 
       <Button type="submit" disabled={isLoading}>
-        {isLoading ? "Resetting..." : "Reset password"}
+        {isLoading ? "جارٍ إعادة التعيين..." : "إعادة تعيين كلمة المرور"}
       </Button>
     </form>
   );

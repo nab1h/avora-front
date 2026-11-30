@@ -28,7 +28,7 @@ export function LogoutButton() {
       type="button"
       onClick={handleLogout}
     >
-      Logout
+      تسجيل الخروج
     </Button>
   );
 }

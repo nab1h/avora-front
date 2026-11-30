@@ -155,7 +155,7 @@ onOpenChange={setOpen}
 variant="ghost"
 onClick={()=>setOpen(true)}
 >
-Manage Permissions
+إدارة الصلاحيات
 </Button>
 
 
@@ -166,7 +166,7 @@ Manage Permissions
 <DialogHeader>
 
 <DialogTitle>
-Manage Role
+إدارة الدور
 </DialogTitle>
 
 </DialogHeader>
@@ -182,7 +182,7 @@ value={name}
 
 onChange={(e)=>setName(e.target.value)}
 
-placeholder="Role name"
+placeholder="اسم الدور"
 
 />
 
@@ -191,7 +191,7 @@ placeholder="Role name"
 <div className="space-y-3">
 
 <h3 className="font-medium">
-Permissions
+الصلاحيات
 </h3>
 
 
@@ -247,7 +247,7 @@ permissionLoading
 
 >
 
-Save Changes
+حفظ التغييرات
 
 </Button>
 

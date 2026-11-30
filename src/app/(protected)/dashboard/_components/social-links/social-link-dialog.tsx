@@ -123,29 +123,25 @@ export default function SocialLinkDialog({
                     data,
                 }).unwrap();
 
-                toast.success(
-                    "Social link updated successfully."
-                );
+                toast.success("تم تحديث رابط التواصل بنجاح.");
             } else {
                 await createSocialLink(data).unwrap();
 
-                toast.success(
-                    "Social link created successfully."
-                );
+                toast.success("تم إنشاء رابط التواصل بنجاح.");
             }
 
             onOpenChange(false);
             form.reset();
         } catch (error: any) {
             console.error(
-                "Social link error:",
+                "خطأ في رابط التواصل:",
                 error
             );
 
             toast.error(
                 error?.data?.message ||
                 error?.data?.error ||
-                "Something went wrong."
+                "حدث خطأ ما."
             );
         }
     };
@@ -159,14 +155,14 @@ export default function SocialLinkDialog({
                 <DialogHeader>
                     <DialogTitle>
                         {isEdit
-                            ? "Edit Social Link"
-                            : "Add Social Link"}
+                            ? "تعديل رابط التواصل"
+                            : "إضافة رابط تواصل"}
                     </DialogTitle>
 
                     <DialogDescription>
                         {isEdit
-                            ? "Update the social link details."
-                            : "Add a new social media link."}
+                            ? "تحديث تفاصيل رابط التواصل."
+                            : "إضافة رابط تواصل اجتماعي جديد."}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -177,7 +173,7 @@ export default function SocialLinkDialog({
                     {/* Platform */}
                     <Field>
                         <FieldLabel>
-                            Platform
+                            المنصة
                         </FieldLabel>
 
                         <Select
@@ -200,7 +196,7 @@ export default function SocialLinkDialog({
                         >
                             <SelectTrigger className="size-11 p-0 justify-center">
                                 <SelectValue
-                                    placeholder="Select platform"
+                                    placeholder="اختر المنصة"
                                 />
                             </SelectTrigger>
 
@@ -286,11 +282,11 @@ export default function SocialLinkDialog({
                 <div className="flex items-center justify-between rounded-lg border p-4">
                     <div className="space-y-1">
                         <p className="text-sm font-medium">
-                            Active
+                            نشط
                         </p>
 
                         <p className="text-sm text-muted-foreground">
-                            Show this social link
+                            إظهار رابط التواصل هذا
                         </p>
                     </div>
 
@@ -317,7 +313,7 @@ export default function SocialLinkDialog({
                         }
                         disabled={isSubmitting}
                     >
-                        Cancel
+                        إلغاء
                     </Button>
 
                     <Button
@@ -332,8 +328,8 @@ export default function SocialLinkDialog({
                         )}
 
                         {isEdit
-                            ? "Update"
-                            : "Create"}
+                            ? "تحديث"
+                            : "إنشاء"}
                     </Button>
                 </DialogFooter>
             </form>

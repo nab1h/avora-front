@@ -14,11 +14,11 @@ export default function InvitationsPage(){
                 <div className="space-y-2">
 
                     <h1 className="text-3xl font-medium">
-                        Invitations
+                        الدعوات
                     </h1>
 
                     <p className="text-muted-foreground text-sm">
-                        Manage user invitations and access.
+                        إدارة دعوات المستخدمين والوصول.
                     </p>
 
                 </div>

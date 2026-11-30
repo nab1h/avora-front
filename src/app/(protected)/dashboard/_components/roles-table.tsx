@@ -80,17 +80,17 @@ export default function RolesTable() {
 
 
                             <TableHead>
-                                Role Name
+                                اسم الدور
                             </TableHead>
 
 
                             <TableHead>
-                                Permissions
+                                الصلاحيات
                             </TableHead>
 
 
                             <TableHead className="text-right">
-                                Actions
+                                الإجراءات
                             </TableHead>
 
 
@@ -181,7 +181,7 @@ export default function RolesTable() {
                                     ) : (
 
                                         <span className="text-muted-foreground">
-                                            No permissions
+                                            لا توجد صلاحيات
                                         </span>
 
                                     )}

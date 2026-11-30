@@ -18,7 +18,7 @@ import { useForgotPasswordMutation } from "@/lib/services/auth-api";
 
 const formSchema = z.object({
   email: z.email({
-    message: "Please enter a valid email address.",
+    message: "يرجى إدخال بريد إلكتروني صحيح.",
   }),
 });
 
@@ -39,7 +39,7 @@ export function ForgetPasswordForm() {
       const response = await forgotPassword(data).unwrap();
 
       toast.success(
-        response.message || "Password reset link sent successfully."
+        response.message || "تم إرسال رابط إعادة تعيين كلمة المرور بنجاح."
       );
 
       form.reset();
@@ -47,7 +47,7 @@ export function ForgetPasswordForm() {
     } catch (error: any) {
       toast.error(
         error?.data?.message ||
-          "Something went wrong. Please try again."
+          "حدث خطأ ما. يرجى المحاولة مرة أخرى."
       );
     }
   }
@@ -74,13 +74,12 @@ export function ForgetPasswordForm() {
 
         <div className="space-y-2">
           <h2 className="text-xl font-semibold">
-            Check your email
+            تحقق من بريدك الإلكتروني
           </h2>
 
           <p className="text-sm text-muted-foreground">
-            We&apos;ve sent you a password reset link.
-            Please check your email and follow the link to reset
-            your password.
+            لقد أرسلنا إليك رابط إعادة تعيين كلمة المرور.
+            يرجى التحقق من بريدك الإلكتروني واتباع الرابط لإعادة تعيين كلمة المرور.
           </p>
         </div>
       </div>
@@ -103,7 +102,7 @@ export function ForgetPasswordForm() {
               data-invalid={fieldState.invalid}
             >
               <FieldLabel htmlFor="login-email">
-                Email Address
+                البريد الإلكتروني
               </FieldLabel>
 
               <Input
@@ -128,7 +127,7 @@ export function ForgetPasswordForm() {
         type="submit"
         disabled={isLoading}
       >
-        {isLoading ? "Sending..." : "Reset Password"}
+        {isLoading ? "جارٍ الإرسال..." : "إعادة تعيين كلمة المرور"}
       </Button>
     </form>
   );

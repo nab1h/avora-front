@@ -39,7 +39,7 @@ export default function PermissionsTable() {
 
     const { data, isLoading } = useGetPermissionsQuery();
 
-    console.log("Permissions data:", data);
+    console.log("بيانات الصلاحيات:", data);
 
     const permissions: Permission[] = data?.data ?? [];
 
@@ -52,10 +52,10 @@ export default function PermissionsTable() {
 
                     <TableHeader>
                         <TableRow>
-                            <TableHead>id</TableHead>
-                            <TableHead>name</TableHead>
+                            <TableHead>المعرف</TableHead>
+                            <TableHead>الاسم</TableHead>
                             <TableHead className="text-right">
-                                Actions
+                                الإجراءات
                             </TableHead>
                         </TableRow>
                     </TableHeader>
@@ -114,7 +114,7 @@ export default function PermissionsTable() {
                                                     <MoreHorizontalIcon />
 
                                                     <span className="sr-only">
-                                                        Open menu
+                                                        فتح القائمة
                                                     </span>
 
                                                 </Button>
@@ -125,12 +125,12 @@ export default function PermissionsTable() {
                                         <DropdownMenuContent align="end">
 
                                             <DropdownMenuItem>
-                                                Edit
+                                                تعديل
                                             </DropdownMenuItem>
 
 
                                             <DropdownMenuItem>
-                                                Duplicate
+                                                تكرار
                                             </DropdownMenuItem>
 
 
@@ -138,7 +138,7 @@ export default function PermissionsTable() {
 
 
                                             <DropdownMenuItem variant="destructive">
-                                                Delete
+                                                حذف
                                             </DropdownMenuItem>
 
 

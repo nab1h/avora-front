@@ -47,8 +47,8 @@ const serviceSchema = z.object({
 
     name: z
         .string()
-        .min(1, "Name is required")
-        .max(255, "Name must not exceed 255 characters"),
+        .min(1, "الاسم مطلوب")
+        .max(255, "يجب ألا يتجاوز الاسم 255 حرفاً"),
 
     slug: z
         .string()
@@ -219,14 +219,14 @@ export default function AddServiceDialog({
 
 
             toast.success(
-                "Service created successfully."
+                "تم إنشاء الخدمة بنجاح."
             );
 
 
         } catch {
 
             toast.error(
-                "Failed to create service. Please try again."
+                "تعذر إنشاء الخدمة. يرجى المحاولة مرة أخرى."
             );
 
         }
@@ -286,14 +286,14 @@ export default function AddServiceDialog({
 
                     <DialogTitle>
 
-                        Add Service
+                        إضافة خدمة
 
                     </DialogTitle>
 
 
                     <DialogDescription>
 
-                        Create a new service.
+                        إنشاء خدمة جديدة.
 
                     </DialogDescription>
 
@@ -332,7 +332,7 @@ export default function AddServiceDialog({
 
                                 <FieldLabel>
 
-                                    Name
+                                    الاسم
 
                                 </FieldLabel>
 
@@ -521,7 +521,7 @@ export default function AddServiceDialog({
                                                     imagePreview
                                                 }
 
-                                                alt="Service preview"
+                                                alt="معاينة الخدمة"
 
                                                 width={160}
 
@@ -585,7 +585,7 @@ export default function AddServiceDialog({
 
                                             <span className="text-sm font-medium">
 
-                                                Choose an image
+                                                اختر صورة
 
                                             </span>
 
@@ -670,7 +670,7 @@ export default function AddServiceDialog({
 
                         >
 
-                            Cancel
+                            إلغاء
 
                         </Button>
 
@@ -697,13 +697,13 @@ export default function AddServiceDialog({
                                             "
                                         />
 
-                                        Creating...
+                                        جارٍ الإنشاء...
 
                                     </>
 
                                 ) : (
 
-                                    "Create Service"
+                                    "إنشاء خدمة"
 
                                 )
                             }

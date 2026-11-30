@@ -51,7 +51,7 @@ export default function UsersFilters({
 
             <Input
 
-                placeholder="Search by name or email..."
+                placeholder="البحث بالاسم أو البريد الإلكتروني..."
 
                 value={search}
 
@@ -92,7 +92,7 @@ export default function UsersFilters({
 
 
                     <SelectItem value="all">
-                        All Roles
+                        جميع الأدوار
                     </SelectItem>
 
 
@@ -146,12 +146,12 @@ export default function UsersFilters({
 
 
                     <SelectItem value="name">
-                        Name A-Z
+                        الاسم تصاعدياً
                     </SelectItem>
 
 
                     <SelectItem value="-name">
-                        Name Z-A
+                        الاسم تنازلياً
                     </SelectItem>
 
 

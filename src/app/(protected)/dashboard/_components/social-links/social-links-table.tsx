@@ -68,21 +68,19 @@ export default function SocialLinksTable({
                 selectedLink.id
             ).unwrap();
 
-            toast.success(
-                "Social link deleted successfully."
-            );
+            toast.success("تم حذف رابط التواصل بنجاح.");
 
             setSelectedLink(null);
         } catch (error: any) {
             console.error(
-                "Delete social link error:",
+                "خطأ في حذف رابط التواصل:",
                 error
             );
 
             toast.error(
                 error?.data?.message ||
                 error?.data?.error ||
-                "Failed to delete social link."
+                "تعذر حذف رابط التواصل."
             );
         }
     };
@@ -113,7 +111,7 @@ export default function SocialLinksTable({
             <Card>
                 <CardHeader>
                     <CardTitle>
-                        Social Links
+                        روابط التواصل
                     </CardTitle>
                 </CardHeader>
 
@@ -196,8 +194,8 @@ export default function SocialLinksTable({
                                                         }
                                                     >
                                                         {socialLink.is_active
-                                                            ? "Active"
-                                                            : "Inactive"}
+                                                            ? "نشط"
+                                                            : "غير نشط"}
                                                     </span>
                                                 </TableCell>
 
@@ -261,11 +259,11 @@ export default function SocialLinksTable({
                 <AlertDialogContent>
                     <AlertDialogHeader>
                         <AlertDialogTitle>
-                            Delete social link?
+                            حذف رابط التواصل؟
                         </AlertDialogTitle>
 
                         <AlertDialogDescription>
-                            This action cannot be undone.
+                            لا يمكن التراجع عن هذا الإجراء.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
 
@@ -273,7 +271,7 @@ export default function SocialLinksTable({
                         <AlertDialogCancel
                             disabled={isDeleting}
                         >
-                            Cancel
+                            إلغاء
                         </AlertDialogCancel>
 
                         <AlertDialogAction
@@ -282,8 +280,8 @@ export default function SocialLinksTable({
                             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                         >
                             {isDeleting
-                                ? "Deleting..."
-                                : "Delete"}
+                                ? "جارٍ الحذف..."
+                                : "حذف"}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

@@ -14,14 +14,14 @@ import {
 const mapFields = [
   {
     key: 'google_maps_url',
-    label: 'Google Maps link',
-    description: 'The link that opens your location in Google Maps.',
+    label: 'رابط خرائط Google',
+    description: 'الرابط الذي يفتح موقعك في خرائط Google.',
     icon: MapPin,
   },
   {
     key: 'google_maps_embed_url',
-    label: 'Google Maps embed link',
-    description: 'The embed URL used to show the map on your website.',
+    label: 'رابط تضمين خرائط Google',
+    description: 'عنوان التضمين المستخدم لإظهار الخريطة في موقعك.',
     icon: ExternalLink,
   },
 ] as const;
@@ -52,7 +52,7 @@ export default function MapsSettingsPage() {
 
   const handleSave = async () => {
     if (!siteName) {
-      toast.error('Add the site name in General Settings before saving map links.');
+      toast.error('أضف اسم الموقع في الإعدادات العامة قبل حفظ روابط الخريطة.');
       return;
     }
 
@@ -65,7 +65,7 @@ export default function MapsSettingsPage() {
         },
       }).unwrap();
 
-      toast.success(response.message ?? 'Map links updated successfully.');
+      toast.success(response.message ?? 'تم تحديث روابط الخريطة بنجاح.');
     } catch (error) {
       const errorData =
         typeof error === 'object' && error !== null && 'data' in error
@@ -80,7 +80,7 @@ export default function MapsSettingsPage() {
         (typeof errorData === 'object' && errorData !== null && 'message' in errorData &&
         typeof errorData.message === 'string'
           ? errorData.message
-          : 'Failed to save map links. Please try again.');
+          : 'تعذر حفظ روابط الخريطة. يرجى المحاولة مرة أخرى.');
 
       toast.error(message);
     }
@@ -89,14 +89,14 @@ export default function MapsSettingsPage() {
   return (
     <div className="flex w-full flex-col gap-6 p-4 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium">Maps</h1>
-        <p className="text-sm text-muted-foreground">Set the Google Maps links shown on your website.</p>
+        <h1 className="text-3xl font-medium">الخرائط</h1>
+        <p className="text-sm text-muted-foreground">حدد روابط خرائط Google الظاهرة في موقعك.</p>
       </div>
 
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading map settings...</p>
+        <p className="text-sm text-muted-foreground">جارٍ تحميل إعدادات الخريطة...</p>
       ) : isError ? (
-        <p className="text-sm text-red-500">Failed to load map settings.</p>
+        <p className="text-sm text-red-500">تعذر تحميل إعدادات الخريطة.</p>
       ) : (
         <div className="space-y-4">
           <div className="grid gap-4 lg:grid-cols-2">
@@ -126,7 +126,7 @@ export default function MapsSettingsPage() {
           </div>
           <Button type="button" onClick={handleSave} disabled={isSaving}>
             <Save data-icon="inline-start" />
-            {isSaving ? 'Saving...' : 'Save map links'}
+            {isSaving ? 'جارٍ الحفظ...' : 'حفظ روابط الخريطة'}
           </Button>
         </div>
       )}

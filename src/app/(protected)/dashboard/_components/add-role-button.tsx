@@ -33,8 +33,8 @@ import { toast } from "sonner";
 const roleSchema = z.object({
     name: z
         .string()
-        .min(2, "Role name must be at least 2 characters")
-        .max(50, "Role name must be less than 50 characters"),
+        .min(2, "يجب أن يتكون اسم الدور من حرفين على الأقل")
+        .max(50, "يجب أن يكون اسم الدور أقل من 50 حرفاً"),
 });
 
 
@@ -81,11 +81,11 @@ export default function AddRoleButton() {
 
             setOpen(false);
 
-            toast.success("Role created successfully!");
+            toast.success("تم إنشاء الدور بنجاح!");
 
         } catch (error) {
 
-            toast.error("Failed to create role. Please try again.");
+            toast.error("تعذر إنشاء الدور. يرجى المحاولة مرة أخرى.");
 
         }
 
@@ -106,7 +106,7 @@ export default function AddRoleButton() {
             <DialogTrigger
                 render={
                     <Button>
-                        + Add Role
+                        + إضافة دور
                     </Button>
                 }
             />
@@ -119,7 +119,7 @@ export default function AddRoleButton() {
                 <DialogHeader>
 
                     <DialogTitle>
-                        Create New Role
+                        إنشاء دور جديد
                     </DialogTitle>
 
                 </DialogHeader>
@@ -159,7 +159,7 @@ export default function AddRoleButton() {
 
 
                                 <FieldLabel>
-                                    Role Name
+                                    اسم الدور
                                 </FieldLabel>
 
 
@@ -168,7 +168,7 @@ export default function AddRoleButton() {
 
                                     {...field}
 
-                                    placeholder="Enter role name"
+                                    placeholder="أدخل اسم الدور"
 
                                     disabled={isLoading}
 
@@ -233,14 +233,14 @@ export default function AddRoleButton() {
 
                                     />
 
-                                    Creating...
+                                    جارٍ الإنشاء...
 
                                 </>
 
 
                             ) : (
 
-                                "Create Role"
+                                "إنشاء دور"
 
                             )
                         }

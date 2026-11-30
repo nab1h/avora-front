@@ -83,7 +83,7 @@ function AddContentFormSkeleton() {
 export function ContentsPageSkeleton({ page }: { page?: string }) {
   return (
     <div role='status' aria-busy='true' className='space-y-6 p-3 md:p-6'>
-      <span className='sr-only'>Loading content...</span>
+      <span className='sr-only'>جارٍ تحميل المحتوى...</span>
 
       {/* Header */}
       <header className='flex flex-col justify-between gap-4 border-b pb-5 sm:flex-row sm:items-end'>

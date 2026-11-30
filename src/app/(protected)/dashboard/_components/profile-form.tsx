@@ -35,7 +35,7 @@ export function ProfileForm() {
       const response = await sendVerificationNotification().unwrap();
       toast.success(response.message || "Verification email sent successfully.");
     } catch {
-      toast.error("Failed to send verification email. Please try again.");
+      toast.error("تعذر إرسال بريد التحقق. يرجى المحاولة مرة أخرى.");
     }
   };
 
@@ -53,7 +53,7 @@ export function ProfileForm() {
         email,
       }).unwrap();
 
-      toast.success("Profile updated successfully");
+      toast.success("تم تحديث الملف الشخصي بنجاح");
 
     } catch (error) {
       console.error(error);
@@ -69,7 +69,7 @@ export function ProfileForm() {
       <CardHeader>
         <CardTitle>Personal Information</CardTitle>
         <CardDescription>
-          Update your name and email address.
+          تحديث الاسم والبريد الإلكتروني.
         </CardDescription>
       </CardHeader>
 
@@ -77,11 +77,11 @@ export function ProfileForm() {
         <form onSubmit={handleSubmit} className="space-y-5">
           {isSuccess && (
             <p className="text-sm text-green-500">
-              Profile updated successfully
+              تم تحديث الملف الشخصي بنجاح
             </p>
           )}
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">الاسم</Label>
 
             <Input
               id="name"
@@ -92,7 +92,7 @@ export function ProfileForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">البريد الإلكتروني</Label>
 
             <Input
               id="email"
@@ -112,7 +112,7 @@ export function ProfileForm() {
                   onClick={handleSendVerification}
                   disabled={isSendingVerification}
                 >
-                  {isSendingVerification ? "Sending..." : "Verify email"}
+                  {isSendingVerification ? "جارٍ الإرسال..." : "التحقق من البريد"}
                 </Button>
               </div>
             )}
@@ -136,7 +136,7 @@ export function ProfileForm() {
             </Button>
           ) : (
             <Button type="submit">
-              Change information
+              تغيير البيانات
             </Button>
           )}
         </form>

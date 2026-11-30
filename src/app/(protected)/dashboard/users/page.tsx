@@ -38,10 +38,10 @@ export default function UsersPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                 <h1 className="text-3xl font-medium">
-                    Users
+                    المستخدمون
                 </h1>
                 <p className="text-muted-foreground">
-                    Manage users and access controls.
+                    إدارة المستخدمين وحقوق الوصول.
                 </p>
                 </div>
                 <AddUserButton />

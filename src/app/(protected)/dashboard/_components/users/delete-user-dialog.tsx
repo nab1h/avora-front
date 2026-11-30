@@ -133,7 +133,7 @@ export default function DeleteUserDialog({
 
                     <AlertDialogTitle>
 
-                        Delete User?
+                        حذف المستخدم؟
 
                     </AlertDialogTitle>
 
@@ -183,7 +183,7 @@ export default function DeleteUserDialog({
 
                     >
 
-                        Cancel
+                        إلغاء
 
                     </AlertDialogCancel>
 
@@ -217,7 +217,7 @@ export default function DeleteUserDialog({
                                     />
 
 
-                                    Deleting...
+                                    جارٍ الحذف...
 
 
                                 </>
@@ -226,7 +226,7 @@ export default function DeleteUserDialog({
                             ) : (
 
 
-                                "Delete"
+                                "حذف"
 
 
                             )

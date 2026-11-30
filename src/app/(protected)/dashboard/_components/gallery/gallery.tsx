@@ -94,7 +94,7 @@ export default function ShowGallery() {
             toast.error(
                 error?.data?.message ||
                 error?.data?.error ||
-                "Failed to upload images."
+                "تعذر رفع الصور."
             );
 
         } finally {
@@ -133,7 +133,7 @@ export default function ShowGallery() {
             toast.error(
                 error?.data?.message ||
                 error?.data?.error ||
-                "Failed to delete images."
+                "تعذر حذف الصور."
             );
         }
     };
@@ -154,7 +154,7 @@ export default function ShowGallery() {
                             onClick={handleDeleteSelected}
                         >
                             <Trash2 className="mr-2 size-4" />
-                            Delete Selected
+                            حذف المحدد
                         </Button>
                     </div>
                 )}
@@ -170,7 +170,7 @@ export default function ShowGallery() {
                 />
 
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                    {/* Add Photo Card */}
+                    {/* بطاقة إضافة صورة */}
                     <button
                         type="button"
                         disabled={isUploading}
@@ -181,12 +181,12 @@ export default function ShowGallery() {
                             <Plus className="size-8" />
 
                             <span className="text-sm font-medium">
-                                {isUploading ? "Uploading..." : "Add Photo"}
+                                {isUploading ? "جارٍ الرفع..." : "إضافة صورة"}
                             </span>
                         </div>
                     </button>
 
-                    {/* Gallery */}
+                    {/* المعرض */}
                     {gallery?.map((photo) => {
                         const isSelected = selectedPhotos.includes(photo.id);
 
@@ -201,7 +201,7 @@ export default function ShowGallery() {
                             >
                                 <img
                                     src={getGalleryImageUrl(photo.image)}
-                                    alt="Gallery photo"
+                                    alt="صورة المعرض"
                                     className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${isSelected ? "scale-105" : ""
                                         }`}
                                 />

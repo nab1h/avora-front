@@ -65,9 +65,9 @@ export default function UsersTable({
 
         try {
             await updateStatus({ id: userId, is_active: !isActive }).unwrap();
-            toast.success(isActive ? "User disabled successfully." : "User enabled successfully.");
+            toast.success(isActive ? "تم تعطيل المستخدم بنجاح." : "تم تفعيل المستخدم بنجاح.");
         } catch {
-            toast.error("Failed to update user status. Please try again.");
+            toast.error("تعذر تحديث حالة المستخدم. يرجى المحاولة مرة أخرى.");
         } finally {
             setUpdatingUserId(null);
         }
@@ -79,24 +79,24 @@ export default function UsersTable({
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>
-                                User
+                            <TableHead className="text-right">
+                                المستخدم
                             </TableHead>
-                            <TableHead>
-                                Email
+                            <TableHead className="text-right">
+                                البريد الإلكتروني
                             </TableHead>
-                            <TableHead>
-                                Roles
+                            <TableHead className="text-right">
+                                الأدوار
                             </TableHead>
-                            <TableHead>
-                                Permissions
+                            <TableHead className="text-right">
+                                الصلاحيات
                             </TableHead>
-                            <TableHead>
-                                Status
+                            <TableHead className="text-right">
+                                الحالة
                             </TableHead>
 
                             <TableHead className="text-right">
-                                Actions
+                                الإجراءات
                             </TableHead>
                         </TableRow>
                     </TableHeader>
@@ -181,7 +181,7 @@ export default function UsersTable({
                                                     </Badge>
                                                 ))
                                             ) : (
-                                                <span className="text-muted-foreground">No roles</span>
+                                                <span className="text-muted-foreground">لا توجد أدوار</span>
                                             )}
                                         </div>
                                     </TableCell>
@@ -195,7 +195,7 @@ export default function UsersTable({
                                                     </Badge>
                                                 ))
                                             ) : (
-                                                <span className="text-muted-foreground">No permissions</span>
+                                                <span className="text-muted-foreground">لا توجد صلاحيات</span>
                                             )}
                                         </div>
                                     </TableCell>
@@ -212,7 +212,7 @@ export default function UsersTable({
                                             onClick={() => handleStatusChange(user.id, user.is_active)}
                                         >
                                             {updatingUserId === user.id && <Loader2 className="animate-spin" />}
-                                            {user.is_active ? "Disable" : "Enable"}
+                                            {user.is_active ? "تعطيل" : "تفعيل"}
                                         </Button>
                                     </TableCell>
 

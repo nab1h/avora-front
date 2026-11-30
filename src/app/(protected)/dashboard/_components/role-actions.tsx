@@ -73,7 +73,7 @@ export default function RoleActions({
                     <DropdownMenuItem
                         onClick={() => setOpenManage(true)}
                     >
-                        Manage Permissions
+                        إدارة الصلاحيات
                     </DropdownMenuItem>
 
 
@@ -86,7 +86,7 @@ export default function RoleActions({
                         variant="destructive"
                         onClick={() => setOpenDelete(true)}
                     >
-                        Delete
+                        حذف
                     </DropdownMenuItem>
 
 

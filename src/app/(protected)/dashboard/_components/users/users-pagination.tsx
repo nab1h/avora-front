@@ -45,7 +45,7 @@ export default function UsersPagination({
 
             >
 
-                Previous
+                السابق
 
             </Button>
 
@@ -74,7 +74,7 @@ export default function UsersPagination({
 
             >
 
-                Next
+                التالي
 
             </Button>
 

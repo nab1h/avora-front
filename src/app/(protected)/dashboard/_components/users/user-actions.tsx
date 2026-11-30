@@ -68,7 +68,7 @@ export default function UserActions({
 
                     >
 
-                        Edit User
+                        تعديل المستخدم
 
                     </DropdownMenuItem>
 
@@ -82,7 +82,7 @@ export default function UserActions({
 
                     >
 
-                        Manage Roles & Permissions
+                        إدارة الأدوار والصلاحيات
 
                     </DropdownMenuItem>
 
@@ -104,7 +104,7 @@ export default function UserActions({
 
                     >
 
-                        Delete User
+                        حذف المستخدم
 
                     </DropdownMenuItem>
 

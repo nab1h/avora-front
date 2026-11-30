@@ -49,34 +49,34 @@ export type NavItem = {
 
 export const getNavItems = (pages: string[]): NavItem[] => [
   {
-    groupLabel: 'Dashboard & Layouts',
+    groupLabel: 'لوحة التحكم',
     items: [
       {
         icon: 'Package',
-        label: 'Orders',
+        label: 'الملف الشخصي',
         href: '/dashboard/profile',
         permission: 'manage-roles',
       },
       {
         icon: 'LayoutTemplate',
-        label: 'Services',
+        label: 'الخدمات',
         // badge: 'Pro',
         badgeClassName: 'right-8',
         childItems: [
           {
-            label: 'Services',
+            label: 'الخدمات',
             href: '/dashboard/services',
             target: '_blank',
             permission: 'manage-roles',
           },
           {
-            label: 'Gallery',
+            label: 'المعرض',
             href: '/dashboard/gallery',
             target: '_blank',
             permission: 'manage-roles',
           },
           {
-            label: 'Social Link',
+            label: 'روابط التواصل',
             href: '/dashboard/social-link',
             target: '_blank',
             permission: 'manage-roles',
@@ -87,33 +87,33 @@ export const getNavItems = (pages: string[]): NavItem[] => [
     ]
   },
   {
-    groupLabel: 'Apps',
+    groupLabel: 'التطبيقات',
     items: [
       {
         icon: 'UsersIcon',
-        label: 'Users',
+        label: 'المستخدمون',
         childItems: [
-          { label: 'List', href: '/dashboard/users', permission: 'manage-roles' },
-          { label: 'View', href: '/apps/users/view', permission: 'manage-roles' }
+          { label: 'القائمة', href: '/dashboard/users', permission: 'manage-roles' },
+          { label: 'عرض', href: '/apps/users/view', permission: 'manage-roles' }
         ],
         permission: 'manage-roles',
       },
       {
         icon: 'ShieldCheckIcon',
-        label: 'Roles & Permissions',
+        label: 'الأدوار والصلاحيات',
         // badge: 'Pro',
         badgeClassName: 'right-8',
         permission: 'manage-roles',
         childItems: [
           {
-            label: 'Roles',
+            label: 'الأدوار',
             href: '/dashboard/roles',
             permission: 'manage-roles',
 
 
           },
           {
-            label: 'Permissions',
+            label: 'الصلاحيات',
             href: '/dashboard/permissions',
             permission: 'manage-roles',
 
@@ -124,27 +124,29 @@ export const getNavItems = (pages: string[]): NavItem[] => [
     ]
   },
   {
-    groupLabel: 'settings',
+    groupLabel: 'الإعدادات',
     items: [
       {
         icon: 'Settings',
-        label: 'Settings',
+        label: 'الإعدادات',
         childItems: [
-          { label: 'General', href: '/dashboard/website-settings/general', permission: 'manage-roles' },
-          { label: 'Branding', href: '/dashboard/website-settings/branding', permission: 'manage-roles' },
-          { label: 'Contact Information', href: '/dashboard/website-settings/contact', permission: 'manage-roles' },
-          { label: 'Maps', href: '/dashboard/website-settings/maps', permission: 'manage-roles' },
+          { label: 'عام', href: '/dashboard/website-settings/general', permission: 'manage-roles' },
+          { label: 'الهوية البصرية', href: '/dashboard/website-settings/branding', permission: 'manage-roles' },
+          { label: 'معلومات التواصل', href: '/dashboard/website-settings/contact', permission: 'manage-roles' },
+          { label: 'الخرائط', href: '/dashboard/website-settings/maps', permission: 'manage-roles' },
+          { label: 'الدعوات', href: '/dashboard/invitations', permission: 'manage-roles' },
+          { label: 'سكريبتات الموقع', href: '/dashboard/site-scripts', permission: 'manage-settings' },
         ],
         permission: 'manage-roles',
       },
     ]
   },
   {
-    groupLabel: 'Pages & Seo',
+    groupLabel: 'الصفحات وتحسين محركات البحث',
     items: [
       {
         icon: "StickyNote",
-        label: "Pages",
+        label: "الصفحات",
         permission: "manage-settings",
         childItems: pages.map((page) => ({
           label: page,
@@ -155,7 +157,7 @@ export const getNavItems = (pages: string[]): NavItem[] => [
 
       {
         icon: "SearchCheck",
-        label: "SEO Settings",
+        label: "إعدادات تحسين البحث",
         permission: "manage-settings",
         childItems: pages.map((page) => ({
           label: page,
