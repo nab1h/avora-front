@@ -53,7 +53,7 @@ export default function FacebookCallbackPage(){
     return (
 
         <div>
-            Signing in...
+            جارٍ تسجيل الدخول...
         </div>
 
     );

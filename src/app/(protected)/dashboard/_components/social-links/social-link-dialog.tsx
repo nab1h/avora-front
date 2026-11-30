@@ -123,29 +123,25 @@ export default function SocialLinkDialog({
                     data,
                 }).unwrap();
 
-                toast.success(
-                    "Social link updated successfully."
-                );
+                toast.success("تم تحديث رابط التواصل بنجاح.");
             } else {
                 await createSocialLink(data).unwrap();
 
-                toast.success(
-                    "Social link created successfully."
-                );
+                toast.success("تم إنشاء رابط التواصل بنجاح.");
             }
 
             onOpenChange(false);
             form.reset();
         } catch (error: any) {
             console.error(
-                "Social link error:",
+                "خطأ في رابط التواصل:",
                 error
             );
 
             toast.error(
                 error?.data?.message ||
                 error?.data?.error ||
-                "Something went wrong."
+                "حدث خطأ ما."
             );
         }
     };
@@ -159,14 +155,14 @@ export default function SocialLinkDialog({
                 <DialogHeader>
                     <DialogTitle>
                         {isEdit
-                            ? "Edit Social Link"
-                            : "Add Social Link"}
+                            ? "تعديل رابط التواصل"
+                            : "إضافة رابط تواصل"}
                     </DialogTitle>
 
                     <DialogDescription>
                         {isEdit
-                            ? "Update the social link details."
-                            : "Add a new social media link."}
+                            ? "تحديث تفاصيل رابط التواصل."
+                            : "إضافة رابط تواصل اجتماعي جديد."}
                     </DialogDescription>
                 </DialogHeader>
 

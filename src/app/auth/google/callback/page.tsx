@@ -79,7 +79,7 @@ export default function GoogleCallbackPage(){
 
     return (
         <div>
-            Signing in...
+            جارٍ تسجيل الدخول...
         </div>
     );
 

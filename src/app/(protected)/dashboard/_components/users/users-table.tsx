@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import {
     Card,
     CardContent,
 } from "@/components/ui/card";
-
-
 import {
     Table,
     TableBody,
@@ -16,21 +13,13 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-
-
 import {
     Badge
 } from "@/components/ui/badge";
-
-
 import {
     Skeleton
 } from "@/components/ui/skeleton";
-
-
 import UserAvatar from "./user-avatar";
-
-
 import type {
     User
 } from "@/types/users";
@@ -40,10 +29,6 @@ import { toast } from "sonner";
 import { useUpdateUserStatusMutation } from "@/lib/services/users-api";
 import { Loader2 } from "lucide-react";
 
-
-
-
-
 interface Props {
 
     users: User[];
@@ -51,15 +36,8 @@ interface Props {
     isLoading: boolean;
 
 }
-
-
-
-
-
 export default function UsersTable({
-
     users,
-
     isLoading
 
 }: Props) {
@@ -87,252 +65,113 @@ export default function UsersTable({
 
         try {
             await updateStatus({ id: userId, is_active: !isActive }).unwrap();
-            toast.success(isActive ? "User disabled successfully." : "User enabled successfully.");
+            toast.success(isActive ? "تم تعطيل المستخدم بنجاح." : "تم تفعيل المستخدم بنجاح.");
         } catch {
-            toast.error("Failed to update user status. Please try again.");
+            toast.error("تعذر تحديث حالة المستخدم. يرجى المحاولة مرة أخرى.");
         } finally {
             setUpdatingUserId(null);
         }
     }
 
     return (
-
-
         <Card>
-
-
             <CardContent>
-
-
-
                 <Table>
-
-
-
                     <TableHeader>
-
-
                         <TableRow>
-
-
-                            <TableHead>
-                                User
+                            <TableHead className="text-right">
+                                المستخدم
                             </TableHead>
-
-
-                            <TableHead>
-                                Email
+                            <TableHead className="text-right">
+                                البريد الإلكتروني
                             </TableHead>
-
-
-                            <TableHead>
-                                Roles
+                            <TableHead className="text-right">
+                                الأدوار
                             </TableHead>
-
-
-                            <TableHead>
-                                Permissions
+                            <TableHead className="text-right">
+                                الصلاحيات
                             </TableHead>
-
-
-                            <TableHead>
-                                Status
+                            <TableHead className="text-right">
+                                الحالة
                             </TableHead>
-
 
                             <TableHead className="text-right">
-                                Actions
+                                الإجراءات
                             </TableHead>
-
-
                         </TableRow>
-
-
                     </TableHeader>
-
-
-
-
-
                     <TableBody>
-
-
-
-
-
                         {
                             isLoading &&
-
                             Array.from({
                                 length: 5
                             }).map((_, index) => (
-
-
                                 <TableRow key={index}>
-
-
                                     <TableCell>
-
                                         <div className="flex items-center gap-3">
-
                                             <Skeleton
                                                 className="h-10 w-10 rounded-full"
                                             />
-
-
                                             <Skeleton
                                                 className="h-5 w-32"
                                             />
-
                                         </div>
-
                                     </TableCell>
-
-
-
-
                                     <TableCell>
-
                                         <Skeleton
                                             className="h-5 w-40"
                                         />
-
                                     </TableCell>
 
-
-
-
-
                                     <TableCell>
-
                                         <Skeleton
                                             className="h-5 w-24"
                                         />
-
                                     </TableCell>
 
-
-
-
-
                                     <TableCell>
-
                                         <Skeleton
                                             className="h-5 w-24"
                                         />
-
                                     </TableCell>
 
-
-
-
-
                                     <TableCell>
-
                                         <Skeleton
                                             className="h-5 w-20"
                                         />
-
                                     </TableCell>
 
-
-
-
-
                                     <TableCell>
-
                                         <Skeleton
                                             className="h-8 w-8 ml-auto"
                                         />
-
                                     </TableCell>
-
-
-
                                 </TableRow>
-
-
                             ))
-
                         }
-
-
-
-
-
-
-
-
                         {
                             !isLoading && users.map((user) => (
-
-
-
                                 <TableRow
                                     key={user.id}
                                     className={user.id === currentUserId ? "bg-primary/5" : undefined}
                                 >
-
-
-
-
-
                                     <TableCell>
-
-
-
                                         <div className="flex items-center gap-3">
-
-
-
                                             <UserAvatar
-
                                                 name={user.name}
-
                                                 image={user.avatar}
-
                                             />
-
-
-
                                             <span className="font-medium">
-
                                                 {user.name}
-
                                             </span>
-
                                             {user.id === currentUserId && (
                                                 <Badge variant="outline">You</Badge>
                                             )}
-
-
-
                                         </div>
-
-
-
                                     </TableCell>
-
-
-
-
-
-
-
-
                                     <TableCell>
-
                                         {user.email}
-
                                     </TableCell>
-
-
-
-
-
-
-
-
                                     <TableCell>
                                         <div className="flex flex-wrap gap-2">
                                             {user.roles.length > 0 ? (
@@ -342,7 +181,7 @@ export default function UsersTable({
                                                     </Badge>
                                                 ))
                                             ) : (
-                                                <span className="text-muted-foreground">No roles</span>
+                                                <span className="text-muted-foreground">لا توجد أدوار</span>
                                             )}
                                         </div>
                                     </TableCell>
@@ -356,7 +195,7 @@ export default function UsersTable({
                                                     </Badge>
                                                 ))
                                             ) : (
-                                                <span className="text-muted-foreground">No permissions</span>
+                                                <span className="text-muted-foreground">لا توجد صلاحيات</span>
                                             )}
                                         </div>
                                     </TableCell>
@@ -373,71 +212,31 @@ export default function UsersTable({
                                             onClick={() => handleStatusChange(user.id, user.is_active)}
                                         >
                                             {updatingUserId === user.id && <Loader2 className="animate-spin" />}
-                                            {user.is_active ? "Disable" : "Enable"}
+                                            {user.is_active ? "تعطيل" : "تفعيل"}
                                         </Button>
                                     </TableCell>
 
                                     <TableCell className="text-right">
-
                                         <UserActions user={user} />
-
                                     </TableCell>
                                 </TableRow>
                             ))
-
                         }
-
-
-
-
-
-
                         {
                             !isLoading && users.length === 0 && (
-
-
                                 <TableRow>
-
-
                                     <TableCell
-
                                         colSpan={6}
-
                                         className="text-center text-muted-foreground"
-
                                     >
-
                                         No users found
-
-
                                     </TableCell>
-
-
                                 </TableRow>
-
-
                             )
                         }
-
-
-
-
-
                     </TableBody>
-
-
-
                 </Table>
-
-
-
             </CardContent>
-
-
-
         </Card>
-
-
     );
-
 }

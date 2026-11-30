@@ -21,10 +21,10 @@ type HeaderProps = {
 
 export default function Header({ siteName, siteLogo }: HeaderProps) {
 	const links = [
-		{  label: "Home", href: "/" },
-		{ label: "Services", href: "/services"},
-		{ label: "About us", href: "/about" },
-		{ label: "Contact", href: "/contact" },
+		{ label: "الرئيسية", href: "/" },
+		{ label: "الخدمات", href: "/services"},
+		{ label: "من نحن", href: "/about" },
+		{ label: "اتصل بنا", href: "/contact" },
 	];
 
 	return (
@@ -53,13 +53,13 @@ export default function Header({ siteName, siteLogo }: HeaderProps) {
 						href="/auth/login"
 						className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
 					>
-						Login
+						تسجيل الدخول
 					</Link>
 					<Link
 						href="/auth/register"
 						className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground transition-opacity hover:opacity-90"
 					>
-						Get started
+						ابدأ الآن
 					</Link>
 				</div>
 
@@ -68,7 +68,7 @@ export default function Header({ siteName, siteLogo }: HeaderProps) {
 					<Sheet>
 						<SheetTrigger
 							render={
-								<Button variant="outline" size="icon" aria-label="Open menu" />
+								<Button variant="outline" size="icon" aria-label="فتح القائمة" />
 							}
 						>
 							<Menu className="size-5" />
@@ -94,20 +94,20 @@ export default function Header({ siteName, siteLogo }: HeaderProps) {
 							<div className="mt-auto flex flex-col gap-3 border-t p-4">
 								<div className="flex items-center justify-between">
 									<span className="text-sm text-muted-foreground">
-										Language
+										اللغة
 									</span>
 								</div>
 								<Link
 									href="/auth/login"
 									className="rounded-md border px-3 py-2 text-center text-sm transition-colors hover:bg-muted"
 								>
-									Login
+									تسجيل الدخول
 								</Link>
 								<Link
 									href="/auth/register"
 									className="rounded-md bg-primary px-3 py-2 text-center text-sm text-primary-foreground transition-opacity hover:opacity-90"
 								>
-									Get started
+									ابدأ الآن
 								</Link>
 							</div>
 						</SheetContent>

@@ -18,14 +18,14 @@ type LaravelError = {
 
 const changePasswordSchema = z
   .object({
-    current_password: z.string().min(1, "Current password is required"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    current_password: z.string().min(1, "كلمة المرور الحالية مطلوبة"),
+    password: z.string().min(8, "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"),
     password_confirmation: z
       .string()
-      .min(1, "Please confirm your password"),
+      .min(1, "يرجى تأكيد كلمة المرور"),
   })
   .refine((data) => data.password === data.password_confirmation, {
-    message: "Passwords do not match",
+    message: "كلمتا المرور غير متطابقتين",
     path: ["password_confirmation"],
   });
 
@@ -67,7 +67,7 @@ export function ChangePasswordForm() {
       toast.error(
         apiError.data?.errors?.password?.[0] ??
         apiError.data?.message ??
-        "Something went wrong"
+        "حدث خطأ ما"
       );
     }
   };
@@ -76,9 +76,9 @@ export function ChangePasswordForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Change Password</CardTitle>
+        <CardTitle>تغيير كلمة المرور</CardTitle>
         <CardDescription>
-          Update your password to keep your account secure.
+          حدّث كلمة المرور للحفاظ على أمان حسابك.
         </CardDescription>
       </CardHeader>
 
@@ -87,11 +87,11 @@ export function ChangePasswordForm() {
           <div className="space-y-2">
             {isSuccess && (
             <p className="text-sm text-green-500">
-              Password changed successfully
+              تم تغيير كلمة المرور بنجاح
             </p>
           )}
             <Label htmlFor="current_password">
-              Current Password
+              كلمة المرور الحالية
             </Label>
 
             <Input
@@ -109,7 +109,7 @@ export function ChangePasswordForm() {
 
           <div className="space-y-2">
             <Label htmlFor="password">
-              New Password
+              كلمة المرور الجديدة
             </Label>
 
             <Input
@@ -127,7 +127,7 @@ export function ChangePasswordForm() {
 
           <div className="space-y-2">
             <Label htmlFor="password_confirmation">
-              Confirm New Password
+              تأكيد كلمة المرور الجديدة
             </Label>
 
             <Input
@@ -144,12 +144,12 @@ export function ChangePasswordForm() {
           </div>
           {isLoading ? (
             <Button variant="secondary" disabled>
-              Changing...
+              جارٍ التغيير...
               <Spinner data-icon="inline-start" />
             </Button>
           ) : (
             <Button type="submit">
-              Change password
+              تغيير كلمة المرور
             </Button>
           )}
         </form>

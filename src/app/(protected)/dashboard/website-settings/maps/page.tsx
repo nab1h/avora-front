@@ -14,14 +14,14 @@ import {
 const mapFields = [
   {
     key: 'google_maps_url',
-    label: 'Google Maps link',
-    description: 'The link that opens your location in Google Maps.',
+    label: 'رابط خرائط Google',
+    description: 'الرابط الذي يفتح موقعك في خرائط Google.',
     icon: MapPin,
   },
   {
     key: 'google_maps_embed_url',
-    label: 'Google Maps embed link',
-    description: 'The embed URL used to show the map on your website.',
+    label: 'رابط تضمين خرائط Google',
+    description: 'عنوان التضمين المستخدم لإظهار الخريطة في موقعك.',
     icon: ExternalLink,
   },
 ] as const;
@@ -89,7 +89,7 @@ export default function MapsSettingsPage() {
   return (
     <div className="flex w-full flex-col gap-6 p-4 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium">Maps</h1>
+        <h1 className="text-3xl font-medium">الخرائط</h1>
         <p className="text-sm text-muted-foreground">Set the Google Maps links shown on your website.</p>
       </div>
 

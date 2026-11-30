@@ -36,11 +36,11 @@ export function SeoPageSkeleton({ page }: { page?: string }) {
 
   return (
     <div role='status' aria-busy='true' className='w-full min-w-0 max-w-full space-y-6 overflow-x-clip p-3 md:p-6'>
-      <span className='sr-only'>Loading SEO settings...</span>
+      <span className='sr-only'>جارٍ تحميل إعدادات تحسين محركات البحث...</span>
 
       <header className='flex flex-col justify-between gap-4 border-b pb-5 sm:flex-row sm:flex-wrap sm:items-end'>
         <div className='min-w-0 flex-1'>
-          <p className='text-xs font-semibold uppercase text-muted-foreground'>Search appearance</p>
+          <p className='text-xs font-semibold uppercase text-muted-foreground'>المظهر في نتائج البحث</p>
           {displayPage ? (
             <h1 className='mt-1 text-2xl font-semibold capitalize'>SEO settings · {displayPage}</h1>
           ) : (
@@ -55,7 +55,7 @@ export function SeoPageSkeleton({ page }: { page?: string }) {
       </header>
 
       <div className='space-y-6'>
-        <SeoSectionSkeleton title='Search metadata'>
+        <SeoSectionSkeleton title='بيانات البحث'>
           <label className='space-y-1.5 text-xs font-medium text-muted-foreground'>
             Page
             <Input value={displayPage} readOnly disabled className='capitalize text-sm text-foreground' />
@@ -65,7 +65,7 @@ export function SeoPageSkeleton({ page }: { page?: string }) {
           <FieldSkeleton className='md:col-span-2' />
         </SeoSectionSkeleton>
 
-        <SeoSectionSkeleton title='Social sharing'>
+        <SeoSectionSkeleton title='المشاركة الاجتماعية'>
           <FieldSkeleton className='md:col-span-2' />
           <TextareaFieldSkeleton className='md:col-span-2' />
           <div className='min-w-0 space-y-2 md:col-span-2'>

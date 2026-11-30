@@ -286,14 +286,14 @@ export default function AddServiceDialog({
 
                     <DialogTitle>
 
-                        Add Service
+                        إضافة خدمة
 
                     </DialogTitle>
 
 
                     <DialogDescription>
 
-                        Create a new service.
+                        إنشاء خدمة جديدة.
 
                     </DialogDescription>
 
@@ -332,7 +332,7 @@ export default function AddServiceDialog({
 
                                 <FieldLabel>
 
-                                    Name
+                                    الاسم
 
                                 </FieldLabel>
 

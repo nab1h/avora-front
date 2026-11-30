@@ -32,9 +32,9 @@ import { TopPagesTable, TopPagesTableSkeleton } from "@/components/dashboard/top
  * parameter — only "7 Days" is enabled until the backend supports filtering.
  */
 const PERIODS = [
-  { value: "today", label: "Today", enabled: false },
-  { value: "7d", label: "7 Days", enabled: true },
-  { value: "30d", label: "30 Days", enabled: false },
+  { value: "today", label: "اليوم", enabled: false },
+  { value: "7d", label: "7 أيام", enabled: true },
+  { value: "30d", label: "30 يوماً", enabled: false },
 ] as const;
 
 export default function Dashboard() {
@@ -50,7 +50,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (isSuccess) {
       setUpdatedAt(
-        new Date().toLocaleTimeString("en-US", {
+        new Date().toLocaleTimeString("ar", {
           hour: "2-digit",
           minute: "2-digit",
         })
@@ -60,33 +60,33 @@ export default function Dashboard() {
 
   const stats: StatCardProps[] = [
     {
-      title: "Total Views",
+      title: "إجمالي المشاهدات",
       value: analytics?.total_views,
-      description: "All page views in the last 7 days",
+      description: "جميع مشاهدات الصفحات خلال آخر 7 أيام",
       icon: Eye,
     },
     {
-      title: "Unique Visitors",
+      title: "الزوار الفريدون",
       value: analytics?.unique_visitors,
-      description: "Distinct visitors in the last 7 days",
+      description: "عدد الزوار الفريدين خلال آخر 7 أيام",
       icon: Users,
     },
     {
-      title: "Total Sessions",
+      title: "إجمالي الجلسات",
       value: analytics?.total_sessions,
-      description: "Total browsing sessions",
+      description: "إجمالي جلسات التصفح",
       icon: MousePointerClick,
     },
     {
-      title: "Today's Views",
+      title: "مشاهدات اليوم",
       value: analytics?.today_views,
-      description: "Page views recorded today",
+      description: "مشاهدات الصفحات المسجلة اليوم",
       icon: CalendarDays,
     },
     {
-      title: "Today's Visitors",
+      title: "زوار اليوم",
       value: analytics?.today_visitors,
-      description: "Unique visitors recorded today",
+      description: "الزوار الفريدون المسجلون اليوم",
       icon: UserCheck,
     },
   ];
@@ -98,24 +98,24 @@ export default function Dashboard() {
           {/* Header */}
           <header className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500 space-y-4">
             <nav
-              aria-label="Breadcrumb"
+              aria-label="مسار التنقل"
               className="flex items-center gap-1.5 text-sm text-muted-foreground"
             >
               <Link href="/" className="transition-colors hover:text-foreground">
-                Dashboard
+                لوحة التحكم
               </Link>
               <ChevronRight className="size-3.5" aria-hidden="true" />
-              <span className="font-medium text-foreground">Analytics</span>
+              <span className="font-medium text-foreground">الإحصاءات</span>
             </nav>
 
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                  Analytics
+                  الإحصاءات
                 </h1>
                 <p className="mt-1.5 text-sm text-muted-foreground">
-                  Overview of your website traffic and engagement
-                  {updatedAt && ` · Updated ${updatedAt}`}.
+                  نظرة عامة على زيارات موقعك وتفاعله
+                  {updatedAt && ` · تم التحديث ${updatedAt}`}.
                 </p>
               </div>
 
@@ -150,7 +150,7 @@ export default function Dashboard() {
                           {trigger}
                         </TooltipTrigger>
                         <TooltipContent side="bottom">
-                          Period filtering is not available yet
+                          تصفية الفترة غير متاحة حالياً
                         </TooltipContent>
                       </Tooltip>
                     );
@@ -171,7 +171,7 @@ export default function Dashboard() {
                     )}
                     aria-hidden="true"
                   />
-                  {isFetching ? "Refreshing..." : "Refresh"}
+                  {isFetching ? "جارٍ التحديث..." : "تحديث"}
                 </Button>
               </div>
             </div>
@@ -185,10 +185,10 @@ export default function Dashboard() {
             >
               <div>
                 <p className="text-sm font-medium text-destructive">
-                  Failed to load analytics
+                  تعذر تحميل الإحصاءات
                 </p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Something went wrong while fetching analytics data. Please try again.
+                  حدث خطأ أثناء جلب بيانات الإحصاءات. يرجى المحاولة مرة أخرى.
                 </p>
               </div>
               <Button
@@ -205,7 +205,7 @@ export default function Dashboard() {
                   )}
                   aria-hidden="true"
                 />
-                Try again
+                حاول مرة أخرى
               </Button>
             </div>
           )}
@@ -216,7 +216,7 @@ export default function Dashboard() {
               <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                 <Eye className="size-5 text-muted-foreground" aria-hidden="true" />
               </div>
-              <p className="text-sm font-medium">No analytics data yet</p>
+              <p className="text-sm font-medium">لا توجد بيانات إحصائية بعد</p>
               <p className="text-xs text-muted-foreground">
                 Metrics will appear here once visitors start browsing your site.
               </p>
@@ -227,7 +227,7 @@ export default function Dashboard() {
             <>
               {/* Statistics */}
               <section
-                aria-label="Analytics statistics"
+                aria-label="إحصاءات التحليلات"
                 aria-busy={showSkeletons}
                 className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5"
               >
@@ -241,7 +241,7 @@ export default function Dashboard() {
               </section>
 
               {/* Daily views chart */}
-              <section aria-label="Daily views chart" aria-busy={showSkeletons}>
+              <section aria-label="رسم بياني للمشاهدات اليومية" aria-busy={showSkeletons}>
                 {showSkeletons ? (
                   <AnalyticsChartSkeleton />
                 ) : (
@@ -250,7 +250,7 @@ export default function Dashboard() {
               </section>
 
               {/* Top pages */}
-              <section aria-label="Top pages" aria-busy={showSkeletons}>
+              <section aria-label="أكثر الصفحات زيارة" aria-busy={showSkeletons}>
                 {showSkeletons ? (
                   <TopPagesTableSkeleton />
                 ) : (

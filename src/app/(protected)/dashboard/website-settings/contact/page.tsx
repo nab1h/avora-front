@@ -14,29 +14,29 @@ import {
 const contactFields = [
   {
     key: 'contact_email',
-    label: 'Email address',
-    description: 'The email address customers can use to contact you.',
+    label: 'البريد الإلكتروني',
+    description: 'البريد الإلكتروني الذي يستخدمه العملاء للتواصل معك.',
     icon: Mail,
     type: 'email',
   },
   {
     key: 'contact_phone',
-    label: 'Phone number',
-    description: 'The phone number shown on your website.',
+    label: 'رقم الهاتف',
+    description: 'رقم الهاتف الظاهر في موقعك.',
     icon: Phone,
     type: 'tel',
   },
   {
     key: 'contact_whatsapp',
-    label: 'WhatsApp number',
-    description: 'The number customers can message you on WhatsApp.',
+    label: 'رقم واتساب',
+    description: 'الرقم الذي يمكن للعملاء مراسلتك عليه عبر واتساب.',
     icon: MessageCircle,
     type: 'tel',
   },
   {
     key: 'contact_address',
-    label: 'Address',
-    description: 'Your business or office address.',
+    label: 'العنوان',
+    description: 'عنوان نشاطك التجاري أو مكتبك.',
     icon: MapPin,
     type: 'textarea',
   },
@@ -111,7 +111,7 @@ export default function ContactSettingsPage() {
   return (
     <div className="flex w-full flex-col gap-6 p-4 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-medium">Contact</h1>
+        <h1 className="text-3xl font-medium">التواصل</h1>
         <p className="text-sm text-muted-foreground">Manage the contact details shown on your website.</p>
       </div>
 

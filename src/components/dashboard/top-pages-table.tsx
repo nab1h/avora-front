@@ -21,7 +21,7 @@ import {
 import { cn } from "@/lib/utils";
 import { TopPage } from "@/types/analytics";
 
-const numberFormatter = new Intl.NumberFormat("en-US");
+const numberFormatter = new Intl.NumberFormat("ar");
 
 function PageIcon({ path }: { path: string }) {
   const Icon = path === "/" ? Home : FileText;
@@ -41,8 +41,8 @@ export function TopPagesTable({ pages }: { pages: TopPage[] }) {
   return (
     <Card className="animate-in fade-in duration-300">
       <CardHeader>
-        <CardTitle>Top Pages</CardTitle>
-        <CardDescription>Most visited pages in the last 7 days</CardDescription>
+        <CardTitle>أكثر الصفحات زيارة</CardTitle>
+        <CardDescription>الصفحات الأكثر زيارة خلال آخر 7 أيام</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -51,7 +51,7 @@ export function TopPagesTable({ pages }: { pages: TopPage[] }) {
             <div className="flex size-12 items-center justify-center rounded-full bg-muted">
               <FileText className="size-5 text-muted-foreground" aria-hidden="true" />
             </div>
-            <p className="text-sm font-medium">No page views recorded</p>
+            <p className="text-sm font-medium">لا توجد مشاهدات للصفحات</p>
             <p className="text-xs text-muted-foreground">
               Top performing pages will appear here once visitors browse your site.
             </p>
@@ -62,10 +62,10 @@ export function TopPagesTable({ pages }: { pages: TopPage[] }) {
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="w-12">#</TableHead>
-                  <TableHead>Page Path</TableHead>
-                  <TableHead className="text-right">Views</TableHead>
+                  <TableHead>مسار الصفحة</TableHead>
+                  <TableHead className="text-right">المشاهدات</TableHead>
                   <TableHead className="hidden w-44 md:table-cell">
-                    Share of Top Page
+                    نسبة الصفحة الأعلى
                   </TableHead>
                 </TableRow>
               </TableHeader>

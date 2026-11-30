@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import type { ReactElement } from 'react'
 
 import {
@@ -18,15 +17,12 @@ type Props = {
 }
 
 const LanguageDropdown = ({ defaultOpen, align, trigger }: Props) => {
-  const [language, setLanguage] = useState('english')
-
   return (
     <DropdownMenu defaultOpen={defaultOpen}>
       <DropdownMenuTrigger render={trigger} />
       <DropdownMenuContent className='w-50' align={align || 'end'}>
-        <DropdownMenuRadioGroup value={language} onValueChange={setLanguage}>
-          <DropdownMenuRadioItem value='english'>English</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value='german'>العربية</DropdownMenuRadioItem>
+        <DropdownMenuRadioGroup value='arabic'>
+          <DropdownMenuRadioItem value='arabic'>العربية</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

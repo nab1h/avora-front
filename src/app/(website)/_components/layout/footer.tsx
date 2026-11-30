@@ -28,7 +28,7 @@ export default function Footer({ settings, siteLogo, socialLinks }: FooterProps)
 					</div>
 
 					<div>
-						<h2 className="font-semibold">Contact</h2>
+						<h2 className="font-semibold">التواصل</h2>
 						<div className="mt-3 space-y-2 text-sm leading-6 text-background/65">
 							{settings?.contact?.contact_email && (
 								<a className="block hover:text-background" href={`mailto:${settings.contact.contact_email}`}>
@@ -45,7 +45,7 @@ export default function Footer({ settings, siteLogo, socialLinks }: FooterProps)
 									href={`https://wa.me/${whatsappNumber}`}
 									target="_blank"
 									rel="noreferrer"
-									aria-label="Contact us on WhatsApp"
+									aria-label="تواصل معنا عبر واتساب"
 									className="inline-flex items-center gap-2 text-background/75 hover:text-background"
 								>
 									<SocialPlatformIcon icon="whatsapp" className="size-4" />
@@ -77,14 +77,14 @@ export default function Footer({ settings, siteLogo, socialLinks }: FooterProps)
 									rel="noreferrer"
 									className="inline-block text-background underline underline-offset-4"
 								>
-									Open map
+									فتح الخريطة
 								</a>
 							)}
 						</div>
 						{mapEmbedUrl?.includes("/maps/embed") && (
 							<iframe
 								src={mapEmbedUrl}
-								title="Google Maps location"
+								title="موقع خرائط Google"
 								loading="lazy"
 								referrerPolicy="no-referrer-when-downgrade"
 								className="mt-5 h-36 w-full rounded-md border-0"
@@ -95,7 +95,7 @@ export default function Footer({ settings, siteLogo, socialLinks }: FooterProps)
 
 				<div className="mt-14 flex flex-col gap-3 border-t border-background/15 pt-6 text-xs text-background/50 sm:flex-row sm:items-center sm:justify-between">
 					<span>© {new Date().getFullYear()} {siteName}</span>
-					<span>All rights reserved</span>
+					<span>جميع الحقوق محفوظة</span>
 				</div>
 			</div>
 		</footer>

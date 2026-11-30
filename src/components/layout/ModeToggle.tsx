@@ -18,7 +18,7 @@ const ModeToggle = () => {
     <Button variant='ghost' size='icon' className='relative' onClick={handleModeChange}>
       <MoonStarIcon className='scale-100 dark:scale-0' />
       <SunIcon className='absolute scale-0 dark:scale-100' />
-      <span className='sr-only'>Toggle theme</span>
+      <span className='sr-only'>تغيير المظهر</span>
     </Button>
   )
 }

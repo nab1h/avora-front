@@ -21,8 +21,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { DailyViewPoint } from "@/types/analytics";
 
-const numberFormatter = new Intl.NumberFormat("en-US");
-const compactFormatter = new Intl.NumberFormat("en-US", {
+const numberFormatter = new Intl.NumberFormat("ar");
+const compactFormatter = new Intl.NumberFormat("ar", {
   notation: "compact",
   maximumFractionDigits: 1,
 });
@@ -48,7 +48,7 @@ function ChartTooltip({ active, payload }: ChartTooltipProps) {
         {formatDateLabel(point.date)}
       </p>
       <p className="mt-0.5 text-sm font-semibold tabular-nums">
-        {numberFormatter.format(point.views)} views
+        {numberFormatter.format(point.views)} مشاهدة
       </p>
     </div>
   );
@@ -56,7 +56,7 @@ function ChartTooltip({ active, payload }: ChartTooltipProps) {
 
 function formatDateLabel(date: string): string {
   // Noon anchor avoids timezone shifts between the API date and the browser.
-  return new Date(`${date}T12:00:00`).toLocaleDateString("en-US", {
+  return new Date(`${date}T12:00:00`).toLocaleDateString("ar", {
     month: "short",
     day: "numeric",
   });
@@ -73,8 +73,8 @@ export function AnalyticsChart({ data }: { data: DailyViewPoint[] }) {
   return (
     <Card className="animate-in fade-in duration-300">
       <CardHeader>
-        <CardTitle>Daily Views</CardTitle>
-        <CardDescription>Page views over the last 7 days</CardDescription>
+        <CardTitle>المشاهدات اليومية</CardTitle>
+        <CardDescription>مشاهدات الصفحات خلال آخر 7 أيام</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -83,7 +83,7 @@ export function AnalyticsChart({ data }: { data: DailyViewPoint[] }) {
             <div className="flex size-12 items-center justify-center rounded-full bg-muted">
               <Activity className="size-5 text-muted-foreground" aria-hidden="true" />
             </div>
-            <p className="text-sm font-medium">No view data available</p>
+            <p className="text-sm font-medium">لا توجد بيانات مشاهدات متاحة</p>
             <p className="text-xs text-muted-foreground">
               Daily view trends will appear once traffic is recorded.
             </p>

@@ -58,7 +58,7 @@ const schema = z.object({
         .string()
         .min(
             2,
-            "Name must be at least 2 characters"
+            "يجب أن يتكون الاسم من حرفين على الأقل"
         ),
 
 
@@ -66,7 +66,7 @@ const schema = z.object({
         .string()
         .min(
             8,
-            "Password must be at least 8 characters"
+            "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل"
         ),
 
 
@@ -78,7 +78,7 @@ const schema = z.object({
     (data)=>
         data.password === data.password_confirmation,
     {
-        message:"Passwords do not match",
+        message:"كلمتا المرور غير متطابقتين",
         path:["password_confirmation"]
     }
 );
@@ -228,7 +228,7 @@ export default function AcceptInvitationPage(){
                         font-semibold
                     ">
 
-                        Accept Invitation
+                        قبول الدعوة
 
                     </h1>
 
@@ -238,7 +238,7 @@ export default function AcceptInvitationPage(){
                         text-muted-foreground
                     ">
 
-                        Complete your account setup
+                        أكمل إعداد حسابك
 
                     </p>
 
@@ -286,7 +286,7 @@ export default function AcceptInvitationPage(){
 
 
                                 <FieldLabel>
-                                    Name
+                                    الاسم
                                 </FieldLabel>
 
 
@@ -348,7 +348,7 @@ export default function AcceptInvitationPage(){
 
 
                                 <FieldLabel>
-                                    Password
+                                    كلمة المرور
                                 </FieldLabel>
 
 
@@ -412,7 +412,7 @@ export default function AcceptInvitationPage(){
 
 
                                 <FieldLabel>
-                                    Confirm Password
+                                    تأكيد كلمة المرور
                                 </FieldLabel>
 
 
@@ -484,14 +484,14 @@ export default function AcceptInvitationPage(){
 
                                     />
 
-                                    Creating Account...
+                                    جارٍ إنشاء الحساب...
 
                                 </>
 
 
                             ) : (
 
-                                "Create Account"
+                                "إنشاء حساب"
 
                             )
                         }

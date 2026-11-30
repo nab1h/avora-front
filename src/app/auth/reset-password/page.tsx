@@ -14,11 +14,11 @@ export default async function ResetPasswordPage({
     <div className="mx-auto flex w-full flex-col justify-center space-y-8 sm:w-[350px]">
       <div className="space-y-2 text-center">
         <h1 className="font-medium text-3xl">
-          Reset your password
+          إعادة تعيين كلمة المرور
         </h1>
 
         <p className="text-muted-foreground text-sm">
-          Enter your new password below.
+          أدخل كلمة المرور الجديدة أدناه.
         </p>
       </div>
 

@@ -85,14 +85,14 @@ export default function InvitationsTable() {
             setResendingId(id);
             await resendInvitation(id).unwrap();
 
-            toast.success("Invitation resent successfully!");
+            toast.success("تمت إعادة إرسال الدعوة بنجاح!");
 
         } catch (error: any) {
 
             console.log(error);
             toast.error(
                 error?.data?.message ||
-                "Failed to resend invitation. Please try again."
+                "تعذر إعادة إرسال الدعوة. يرجى المحاولة مرة أخرى."
             );
 
         }
@@ -112,7 +112,7 @@ export default function InvitationsTable() {
             return (
 
                 <Badge>
-                    Accepted
+                    مقبولة
                 </Badge>
 
             );
@@ -126,7 +126,7 @@ export default function InvitationsTable() {
             return (
 
                 <Badge variant="destructive">
-                    Revoked
+                    ملغاة
                 </Badge>
 
             );
@@ -138,7 +138,7 @@ export default function InvitationsTable() {
         return (
 
             <Badge variant="secondary">
-                Pending
+                قيد الانتظار
             </Badge>
 
         );
@@ -167,32 +167,32 @@ export default function InvitationsTable() {
 
 
                             <TableHead>
-                                Email
+                                البريد الإلكتروني
                             </TableHead>
 
 
                             <TableHead>
-                                Role
+                                الدور
                             </TableHead>
 
 
                             <TableHead>
-                                Invited By
+                                دعت بواسطة
                             </TableHead>
 
 
                             <TableHead>
-                                Status
+                                الحالة
                             </TableHead>
 
 
                             <TableHead>
-                                Created At
+                                تاريخ الإنشاء
                             </TableHead>
 
 
                             <TableHead className="text-right">
-                                Actions
+                                الإجراءات
                             </TableHead>
 
 
@@ -365,7 +365,7 @@ export default function InvitationsTable() {
 
                                                     ) : (
 
-                                                        "Resend"
+                                                        "إعادة إرسال"
 
                                                     )
                                                 }

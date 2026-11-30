@@ -110,7 +110,7 @@ export default function ServicesTable() {
                                 <TableRow>
                                     <TableHead className="w-20">ID</TableHead>
                                     <TableHead className="w-20">Image</TableHead>
-                                    <TableHead>Service</TableHead>
+                                    <TableHead>الخدمة</TableHead>
                                     <TableHead className="w-20 text-right">
                                         Actions
                                     </TableHead>
@@ -147,10 +147,10 @@ export default function ServicesTable() {
                                     <TableRow>
                                         <TableCell colSpan={4} className="h-48 text-center">
                                             <div className="flex flex-col items-center gap-3 text-muted-foreground">
-                                                <p>Services could not be loaded.</p>
+                                                <p>تعذر تحميل الخدمات.</p>
                                                 <Button variant="outline" size="sm" onClick={() => refetch()}>
                                                     <RefreshCw className="size-4" />
-                                                    Try again
+                                                    حاول مرة أخرى
                                                 </Button>
                                             </div>
                                         </TableCell>
@@ -161,8 +161,8 @@ export default function ServicesTable() {
                                         <TableCell colSpan={4} className="h-48 text-center">
                                             <div className="flex flex-col items-center gap-2 text-muted-foreground">
                                                 <PackageOpen className="size-8" />
-                                                <p className="font-medium text-foreground">No services yet</p>
-                                                <p className="text-sm">Add a service to see it listed here.</p>
+                                                <p className="font-medium text-foreground">لا توجد خدمات بعد</p>
+                                                <p className="text-sm">أضف خدمة لتظهر في هذه القائمة.</p>
                                             </div>
                                         </TableCell>
                                     </TableRow>

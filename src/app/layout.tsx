@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Nunito_Sans } from "next/font/google";
+import { Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from '@/providers/store-provider';
 import { ThemeProvider } from "@/components/theme-provider";
@@ -8,9 +8,9 @@ import { getPublicAssetUrl, getPublicSettings } from '@/lib/services/public-sett
 
 
 
-const nunitoSans = Nunito_Sans({
-  variable: '--font-nunito-sans',
-  subsets: ['latin']
+const notoSansArabic = Noto_Sans_Arabic({
+  variable: '--font-noto-sans-arabic',
+  subsets: ['arabic']
 })
 
 const geistMono = Geist_Mono({
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: settings?.data.general?.site_name || 'AVORA',
-    description: settings?.data.general?.site_description || 'Digital Card Platform',
+    description: settings?.data.general?.site_description || 'منصة بطاقات رقمية',
     icons: {
       icon: [
         ...(favicon ? [{ url: favicon }] : []),
@@ -43,8 +43,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${nunitoSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="ar"
+      dir="rtl"
+      className={`${notoSansArabic.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

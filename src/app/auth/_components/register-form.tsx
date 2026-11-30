@@ -17,13 +17,13 @@ import { api as rtkApi } from "@/lib/services/api";
 
 const formSchema = z
   .object({
-    name: z.string().min(2, { message: "Please enter a valid name." }),
-    email: z.email({ message: "Please enter a valid email address." }),
-    password: z.string().min(6, { message: "Password must be at least 6 characters." }),
-    confirmPassword: z.string().min(6, { message: "Confirm Password must be at least 6 characters." }),
+    name: z.string().min(2, { message: "يرجى إدخال اسم صحيح." }),
+    email: z.email({ message: "يرجى إدخال بريد إلكتروني صحيح." }),
+    password: z.string().min(6, { message: "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل." }),
+    confirmPassword: z.string().min(6, { message: "يجب تأكيد كلمة المرور وتتكون من 6 أحرف على الأقل." }),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match.",
+    message: "كلمتا المرور غير متطابقتين.",
     path: ["confirmPassword"],
   });
 
@@ -64,7 +64,7 @@ export function RegisterForm() {
       })
     );
 
-    toast.success("Registration successful");
+    toast.success("تم إنشاء الحساب بنجاح");
 
     router.push("/dashboard");
   } catch (error) {
@@ -87,7 +87,7 @@ export function RegisterForm() {
       }
     } else {
       console.error(error);
-      toast.error("Something went wrong");
+      toast.error("حدث خطأ ما");
     }
   }
 }
@@ -100,7 +100,7 @@ export function RegisterForm() {
           name="name"
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="register-email">Name</FieldLabel>
+              <FieldLabel htmlFor="register-email">الاسم</FieldLabel>
               <Input
                 {...field}
                 id="register-name"
@@ -118,7 +118,7 @@ export function RegisterForm() {
           name="email"
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="register-email">Email Address</FieldLabel>
+              <FieldLabel htmlFor="register-email">البريد الإلكتروني</FieldLabel>
               <Input
                 {...field}
                 id="register-email"
@@ -136,7 +136,7 @@ export function RegisterForm() {
           name="password"
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="register-password">Password</FieldLabel>
+              <FieldLabel htmlFor="register-password">كلمة المرور</FieldLabel>
               <Input
                 {...field}
                 id="register-password"
@@ -154,7 +154,7 @@ export function RegisterForm() {
           name="confirmPassword"
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="register-confirm-password">Confirm Password</FieldLabel>
+              <FieldLabel htmlFor="register-confirm-password">تأكيد كلمة المرور</FieldLabel>
               <Input
                 {...field}
                 id="register-confirm-password"
@@ -174,8 +174,8 @@ export function RegisterForm() {
         disabled={form.formState.isSubmitting}
       >
         {form.formState.isSubmitting
-          ? "Registering..."
-          : "Register"}
+          ? "جارٍ إنشاء الحساب..."
+          : "إنشاء حساب"}
       </Button>
     </form>
   );

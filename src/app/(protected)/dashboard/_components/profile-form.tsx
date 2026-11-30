@@ -72,12 +72,12 @@ function ProfileFormFields({ user }: { user: User }) {
     useSendVerificationNotificationMutation();
 
   const schema = z.object({
-    name: z.string().min(1, "Name is required"),
-    email: z.string().email("Invalid email address"),
-    phone: z.string().min(1, "Phone is required"),
-    birthday: z.string().min(1, "Birthday is required"),
-    national_id: z.string().min(1, "National ID is required"),
-    job: z.string().min(1, "Job is required"),
+    name: z.string().min(1, "الاسم مطلوب"),
+    email: z.string().email("البريد الإلكتروني غير صحيح"),
+    phone: z.string().min(1, "رقم الهاتف مطلوب"),
+    birthday: z.string().min(1, "تاريخ الميلاد مطلوب"),
+    national_id: z.string().min(1, "الرقم الوطني مطلوب"),
+    job: z.string().min(1, "المهنة مطلوبة"),
   });
 
   const birthdayValue = birthdayDate
@@ -89,9 +89,9 @@ function ProfileFormFields({ user }: { user: User }) {
   const handleSendVerification = async () => {
     try {
       const response = await sendVerificationNotification().unwrap();
-      toast.success(response.message || "Verification email sent successfully.");
+      toast.success(response.message || "تم إرسال بريد التحقق بنجاح.");
     } catch {
-      toast.error("Failed to send verification email. Please try again.");
+      toast.error("تعذر إرسال بريد التحقق. يرجى المحاولة مرة أخرى.");
     }
   };
 
@@ -127,10 +127,10 @@ function ProfileFormFields({ user }: { user: User }) {
       if (updatedUser) dispatch(setUser(updatedUser));
 
       setAvatarLoadError(false);
-      toast.success("Profile updated successfully");
+      toast.success("تم تحديث الملف الشخصي بنجاح");
 
     } catch {
-      toast.error("Failed to update profile");
+      toast.error("تعذر تحديث الملف الشخصي");
     }
   };
 
@@ -141,8 +141,8 @@ function ProfileFormFields({ user }: { user: User }) {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>Personal Information</CardTitle>
-        <CardDescription>Update your name and email address</CardDescription>
+        <CardTitle>المعلومات الشخصية</CardTitle>
+        <CardDescription>تحديث الاسم والبريد الإلكتروني</CardDescription>
       </CardHeader>
 
       <CardContent>

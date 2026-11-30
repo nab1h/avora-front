@@ -6,8 +6,8 @@ export default function ProfilePage() {
     <>
       <div className="flex w-full flex-col space-y-8 p-4 sm:px-6 lg:px-8">
         <div className="space-y-2 text-start">
-          <h1 className="font-medium text-3xl">Profile</h1>
-          <p className="text-muted-foreground text-sm">Please enter your details to update your profile.</p>
+          <h1 className="font-medium text-3xl">الملف الشخصي</h1>
+          <p className="text-muted-foreground text-sm">يرجى إدخال بياناتك لتحديث ملفك الشخصي.</p>
         </div>
         <div className="w-full space-y-4 ">
           <ProfileForm />

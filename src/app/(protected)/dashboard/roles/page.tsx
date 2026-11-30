@@ -11,11 +11,11 @@ export default function ProfilePage() {
 
           <div className="space-y-2 text-start">
             <h1 className="font-medium text-3xl">
-              Roles
+              الأدوار
             </h1>
 
             <p className="text-muted-foreground text-sm">
-              Manage your roles and access controls.
+              إدارة الأدوار وحقوق الوصول.
             </p>
           </div>
 
