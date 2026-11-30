@@ -46,8 +46,5 @@ export default function SiteScriptsLoader({
       ))}
     </>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> b4e0b07 (done scripts)
+

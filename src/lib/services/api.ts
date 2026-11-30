@@ -20,7 +20,6 @@ export const api = createApi({
   }),
 
   tagTypes: [
-<<<<<<< HEAD
     "Roles",
     "Permissions",
     "Users",
@@ -63,18 +62,3 @@ export interface AnalyticsResponse {
 
 export const { useGetAnalyticsQuery } = api;
 
-=======
-        "Roles",
-        "Permissions",
-        "Users",
-        "Services",
-        "Gallery",
-        "SocialLinks",
-        "Settings",
-        "Content",
-        "SeoPage",
-        "SiteScripts"
-    ],
-  endpoints: () => ({}),
-});
->>>>>>> b4e0b07 (done scripts)
