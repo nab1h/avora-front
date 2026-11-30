@@ -24,6 +24,7 @@ export const api = createApi({
     "Permissions",
     "Users",
     "User",
+    "Invitations",
     "Services",
     "Gallery",
     "SocialLinks",
