@@ -6,7 +6,7 @@ import { Fragment } from 'react'
 import { usePathname } from 'next/navigation'
 
 // Third-party Imports
-import { LanguagesIcon } from 'lucide-react'
+import { ChevronLeft, LanguagesIcon } from 'lucide-react'
 
 // Component Imports
 
@@ -26,11 +26,24 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 import LanguageDropdown from '../shared/LanguageDropdown'
 import { ModeToggle } from '../mode-toggle'
 import ProfileDropdown from '../shared/ProfileDropdown'
+import { useGetAdminArticleQuery } from '@/lib/services/articles-api'
+
 
 const Header = () => {
   const pathname = usePathname()
-
   const segments = pathname.split('/').filter(Boolean)
+  const articlesIndex = segments.lastIndexOf('articles')
+  const articleId =
+    articlesIndex >= 0 &&
+    segments[articlesIndex + 1] &&
+    segments[articlesIndex + 2] === 'edit' &&
+    /^\d+$/.test(segments[articlesIndex + 1])
+      ? segments[articlesIndex + 1]
+      : undefined
+  const { data: articleResponse } = useGetAdminArticleQuery(articleId ?? '', {
+    skip: !articleId,
+  })
+
 
   return (
     <header className='bg-card sticky top-0 z-50 border-b'>
@@ -61,7 +74,11 @@ const Header = () => {
                     <BreadcrumbItem>
                       {isLast ? <BreadcrumbPage>{label}</BreadcrumbPage> : <BreadcrumbLink>{label}</BreadcrumbLink>}
                     </BreadcrumbItem>
-                    {!isLast && <BreadcrumbSeparator />}
+                    {!isLast && (
+                      <BreadcrumbSeparator>
+                        <ChevronLeft />
+                      </BreadcrumbSeparator>
+                    )}
                   </Fragment>
                 )
               })}

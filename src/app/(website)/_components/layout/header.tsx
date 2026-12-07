@@ -24,6 +24,7 @@ export default function Header({ siteName, siteLogo }: HeaderProps) {
 		{  label: "Home", href: "/" },
 		{ label: "Services", href: "/services"},
 		{ label: "About us", href: "/about" },
+		{ label: "Blog", href: "/blog" },
 		{ label: "Contact", href: "/contact" },
 	];
 

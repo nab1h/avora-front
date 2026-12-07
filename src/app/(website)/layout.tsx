@@ -19,12 +19,7 @@ export default async function WebsiteLayout({
 	children,
 	params,
 }: WebsiteLayoutProps) {
-<<<<<<< HEAD
 	const [settings, socialLinks, siteScripts] = await Promise.all([
-=======
-
-	const [settings, socialLinks] = await Promise.all([
->>>>>>> 428df98 (articles)
 		getPublicSettings(),
 		getPublicSocialLinks(),
 		getPublicSiteScripts(),
