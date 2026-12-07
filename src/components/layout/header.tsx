@@ -6,7 +6,7 @@ import { Fragment } from 'react'
 import { usePathname } from 'next/navigation'
 
 // Third-party Imports
-import { LanguagesIcon } from 'lucide-react'
+import { ChevronLeft, LanguagesIcon } from 'lucide-react'
 
 // Component Imports
 
@@ -26,11 +26,24 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 import LanguageDropdown from '../shared/LanguageDropdown'
 import { ModeToggle } from '../mode-toggle'
 import ProfileDropdown from '../shared/ProfileDropdown'
+import { useGetAdminArticleQuery } from '@/lib/services/articles-api'
+
 
 const Header = () => {
   const pathname = usePathname()
-
   const segments = pathname.split('/').filter(Boolean)
+  const articlesIndex = segments.lastIndexOf('articles')
+  const articleId =
+    articlesIndex >= 0 &&
+    segments[articlesIndex + 1] &&
+    segments[articlesIndex + 2] === 'edit' &&
+    /^\d+$/.test(segments[articlesIndex + 1])
+      ? segments[articlesIndex + 1]
+      : undefined
+  const { data: articleResponse } = useGetAdminArticleQuery(articleId ?? '', {
+    skip: !articleId,
+  })
+
 
   return (
     <header className='bg-card sticky top-0 z-50 border-b'>
@@ -42,13 +55,12 @@ const Header = () => {
             <BreadcrumbList>
               {segments.map((segment, index) => {
                 const isLast = index === segments.length - 1
-                const labels: Record<string, string> = {
+                const breadcrumbLabels: Record<string, string> = {
                   dashboard: 'لوحة التحكم',
                   profile: 'الملف الشخصي',
                   users: 'المستخدمون',
                   roles: 'الأدوار',
                   permissions: 'الصلاحيات',
-                  invitations: 'الدعوات',
                   services: 'الخدمات',
                   gallery: 'المعرض',
                   'social-link': 'روابط التواصل',
@@ -57,11 +69,18 @@ const Header = () => {
                   branding: 'الهوية البصرية',
                   contact: 'التواصل',
                   maps: 'الخرائط',
+                  'site-scripts': 'سكريبتات الموقع',
                   contents: 'الصفحات',
                   seo: 'تحسين محركات البحث',
-                  'site-scripts': 'سكريبتات الموقع',
+                  articles: 'المقالات',
+                  edit: 'تعديل المقال',
+                  create: 'إنشاء مقال',
+                  trash: 'سلة المحذوفات',
                 }
-                const label = labels[segment] ?? segment
+                const label =
+                  segment === articleId
+                    ? articleResponse?.data.title ?? segment
+                    : breadcrumbLabels[segment] ?? segment
                 const href = '/' + segments.slice(0, index + 1).join('/')
 
                 return (
@@ -69,7 +88,11 @@ const Header = () => {
                     <BreadcrumbItem>
                       {isLast ? <BreadcrumbPage>{label}</BreadcrumbPage> : <BreadcrumbLink>{label}</BreadcrumbLink>}
                     </BreadcrumbItem>
-                    {!isLast && <BreadcrumbSeparator />}
+                    {!isLast && (
+                      <BreadcrumbSeparator>
+                        <ChevronLeft />
+                      </BreadcrumbSeparator>
+                    )}
                   </Fragment>
                 )
               })}
