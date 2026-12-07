@@ -23,6 +23,7 @@ export const api = createApi({
     "Roles",
     "Permissions",
     "Users",
+    "User",
     "Services",
     "Gallery",
     "SocialLinks",
@@ -31,6 +32,7 @@ export const api = createApi({
     "SeoPage",
     "SiteScripts",
     "Analytics",
+    "Articles",
   ],
 
   endpoints: (builder) => ({
