@@ -11,6 +11,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
 import { Image as ImageIcon } from "lucide-react";
+import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 
 
@@ -21,11 +22,7 @@ interface Props {
 }
 
 function getImageUrl(image: string | null | undefined) {
-    if (!image) return null;
-    if (/^https?:\/\//i.test(image)) return image;
-
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, "");
-    return apiUrl ? `${apiUrl}/storage/${image.replace(/^\/+/, "")}` : null;
+    return getPublicAssetUrl(image);
 }
 
 

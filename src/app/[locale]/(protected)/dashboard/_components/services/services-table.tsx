@@ -47,23 +47,7 @@ import { toast } from "sonner";
 
 import EditServiceDialog from "./edit-service-dialog";
 import { useLocale, useTranslations } from "next-intl";
-
-const storageUrl = (
-    process.env.NEXT_PUBLIC_STORAGE_URL ||
-    "http://localhost:8000/storage"
-).replace(/\/+$/, "");
-
-function getServiceImageUrl(image: string) {
-    if (/^https?:\/\//i.test(image)) {
-        return image;
-    }
-
-    const imagePath = image
-        .replace(/^\/+/, "")
-        .replace(/^storage\/+/, "");
-
-    return `${storageUrl}/${imagePath}`;
-}
+import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 function ServiceImage({
     image,
@@ -85,7 +69,7 @@ function ServiceImage({
     return (
         <div className="size-16 overflow-hidden rounded-md bg-muted">
             <Image
-                src={getServiceImageUrl(image)}
+                src={getPublicAssetUrl(image) ?? ""}
                 alt={name}
                 width={64}
                 height={64}

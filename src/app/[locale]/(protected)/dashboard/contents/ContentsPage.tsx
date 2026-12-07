@@ -33,28 +33,10 @@ import {
 } from '@/lib/services/contents-api'
 import { useGetGalleryQuery, type Gallery } from '@/lib/services/gallery'
 import { ContentsPageSkeleton } from '@/components/contents-page-skeleton'
-
-const storageUrl = (
-  process.env.NEXT_PUBLIC_STORAGE_URL ??
-  `${process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ?? 'http://localhost:8000'}/storage`
-).replace(/\/+$/, '')
+import { getPublicAssetUrl } from '@/lib/services/public-assets'
 
 function getContentImageUrl(value: string | null) {
-  if (!value) return ''
-
-  if (/^https?:\/\//i.test(value)) {
-    try {
-      const url = new URL(value)
-      if (!url.port && ['localhost', '127.0.0.1'].includes(url.hostname)) {
-        url.host = new URL(storageUrl).host
-      }
-      return url.toString()
-    } catch {
-      return value
-    }
-  }
-
-  return `${storageUrl}/${value.replace(/^\/+/, '').replace(/^storage\/+/, '')}`
+  return getPublicAssetUrl(value) ?? ''
 }
 
 function getMutationErrorMessage(error: unknown, fallbackMessage: string) {

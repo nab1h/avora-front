@@ -42,6 +42,10 @@ export default function Header({
 			href: `/${locale}/about`,
 		},
 		{
+			label: isArabic ? "المقالات" : "Blog",
+			href: `/${locale}/blog`,
+		},
+		{
 			label: isArabic ? "تواصل معنا" : "Contact",
 			href: `/${locale}/contact`,
 		},

@@ -35,19 +35,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import EditServiceDialog from "./edit-service-dialog";
-
-const storageUrl = (
-    process.env.NEXT_PUBLIC_STORAGE_URL || "http://localhost:8000/storage"
-).replace(/\/+$/, "");
-
-function getServiceImageUrl(image: string) {
-    if (/^https?:\/\//i.test(image)) {
-        return image;
-    }
-
-    const imagePath = image.replace(/^\/+/, "").replace(/^storage\//, "");
-    return `${storageUrl}/${imagePath}`;
-}
+import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 function ServiceImage({ image, name }: { image: string | null; name: string }) {
     const [hasError, setHasError] = useState(false);
@@ -63,7 +51,7 @@ function ServiceImage({ image, name }: { image: string | null; name: string }) {
     return (
         <div className="size-12 overflow-hidden rounded-md bg-muted">
             <Image
-                src={getServiceImageUrl(image)}
+                src={getPublicAssetUrl(image) ?? ""}
                 alt={name}
                 width={48}
                 height={48}

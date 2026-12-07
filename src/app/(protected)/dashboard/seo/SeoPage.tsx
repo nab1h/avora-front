@@ -15,17 +15,13 @@ import {
     type SeoPageInput,
 } from '@/lib/services/seo-api'
 import { SeoPageSkeleton } from '@/components/seo-page-skeleton'
+import { getPublicAssetUrl } from '@/lib/services/public-assets'
 
 type Props = {
     page: string
 }
 
 type SeoFormValues = Omit<SeoPageInput, 'og_image'>
-
-const storageUrl = (
-    process.env.NEXT_PUBLIC_STORAGE_URL ??
-    `${process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ?? 'http://localhost:8000'}/storage`
-).replace(/\/+$/, '')
 
 function createEmptyForm(page: string, locale: 'ar' | 'en'): SeoFormValues {
     return {
@@ -42,21 +38,7 @@ function createEmptyForm(page: string, locale: 'ar' | 'en'): SeoFormValues {
 }
 
 function getSeoImageUrl(image: string | null) {
-    if (!image) return ''
-
-    if (/^https?:\/\//i.test(image)) {
-        try {
-            const url = new URL(image)
-            if (!url.port && ['localhost', '127.0.0.1'].includes(url.hostname)) {
-                url.host = new URL(storageUrl).host
-            }
-            return url.toString()
-        } catch {
-            return image
-        }
-    }
-
-    return `${storageUrl}/${image.replace(/^\/+/, '').replace(/^storage\/+/, '')}`
+    return getPublicAssetUrl(image) ?? ''
 }
 
 function getErrorMessage(error: unknown, fallback: string) {

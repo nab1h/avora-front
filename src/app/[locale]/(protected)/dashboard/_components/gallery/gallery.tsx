@@ -15,22 +15,10 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslations } from "next-intl";
-
-const storageUrl = (
-    process.env.NEXT_PUBLIC_STORAGE_URL ||
-    "http://localhost:8000/storage"
-).replace(/\/+$/, "");
+import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 function getGalleryImageUrl(image: string) {
-    if (/^https?:\/\//i.test(image)) {
-        return image;
-    }
-
-    const imagePath = image
-        .replace(/^\/+/, "")
-        .replace(/^storage\/+/, "");
-
-    return `${storageUrl}/${imagePath}`;
+    return getPublicAssetUrl(image) ?? "";
 }
 
 export default function ShowGallery() {

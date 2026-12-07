@@ -42,7 +42,8 @@
     "page_about": "من نحن",
     "page_contact": "اتصل بنا",
     "page_services": "الخدمات",
-    "page_gallery": "المعرض"
+    "page_gallery": "المعرض",
+    "articles": "المقالات"
   },
   "websiteSettings": {
     "branding": {
@@ -315,7 +316,11 @@
     "register": "إنشاء حساب",
     "forgot-password": "نسيت كلمة المرور",
     "reset-password": "إعادة تعيين كلمة المرور",
-    "password":"تغيير كلمة المرور"
+    "password":"تغيير كلمة المرور",
+    "articles": "المقالات",
+    "edit": "تعديل",
+    "Create": "إنشاء"
+
   },
   "users": {
     "Users": "المستخدمون",
