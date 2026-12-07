@@ -1,0 +1,304 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { toast } from "sonner";
+
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
+import {
+    Eye,
+    Pencil,
+    Plus,
+    Search,
+    Trash2,
+} from "lucide-react";
+
+import { useDeleteArticleMutation, useGetAdminArticlesQuery, useGetCategoriesListQuery } from "@/lib/services/articles-api";
+import { getPublicAssetUrl } from "@/lib/services/public-settings";
+
+export default function DashboardArticlesPage() {
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState("");
+    const [filterStatus, setFilterStatus] = useState("");
+    const [filterCategory, setFilterCategory] = useState("");
+
+    const { data: categoriesRes } = useGetCategoriesListQuery();
+    const categories = categoriesRes?.data ?? [];
+
+    const { data, isLoading, isFetching } = useGetAdminArticlesQuery({
+        page,
+        search: search || undefined,
+        status: filterStatus || undefined,
+        category_id: filterCategory || undefined,
+    });
+
+    const [deleteArticle, { isLoading: isDeleting }] = useDeleteArticleMutation();
+
+    const articles = data?.data ?? [];
+    const meta = data?.meta;
+
+    const confirmDelete = (id: number, title: string) => {
+        toast.warning(
+            `Delete the article "${title}"?`,
+            {
+                duration: 10000,
+                action: {
+                    label: "Delete",
+                    onClick: () => {
+                        void deleteArticleNow(id);
+                    },
+                },
+                cancel: {
+                    label: "Cancel",
+                    onClick: () => {},
+                },
+            }
+        );
+    };
+
+    const deleteArticleNow = async (id: number) => {
+        try {
+            await deleteArticle(id).unwrap();
+            toast.success("Article deleted");
+        } catch {
+            toast.error("Failed to delete article");
+        }
+    };
+
+    const getStatusBadge = (status: string) => {
+        switch (status) {
+            case "published":
+                return <Badge>Published</Badge>;
+            case "scheduled":
+                return <Badge variant="secondary">Scheduled</Badge>;
+            default:
+                return <Badge variant="outline">Draft</Badge>;
+        }
+    };
+
+    return (
+        <div dir="ltr" className="space-y-6 p-4 md:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-2xl font-bold">
+                        Manage Articles
+                    </h1>
+                    <p className="text-muted-foreground text-sm">
+                        Create, edit, and manage articles in English
+                    </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                    <Link
+                        href="/dashboard/articles/trash"
+                        className={buttonVariants({ variant: "outline" })}
+                    >
+                        <Trash2 className="me-2 h-4 w-4" />
+                        Trash
+                    </Link>
+
+                    <Link
+                        href="/dashboard/articles/create"
+                        className={buttonVariants()}
+                    >
+                        <Plus className="me-2 h-4 w-4" />
+                        New Article
+                    </Link>
+                </div>
+            </div>
+
+            {/* Filters */}
+            <Card>
+                <CardContent className="grid gap-3 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="relative">
+                        <Search className="text-muted-foreground absolute top-3 start-3 h-4 w-4" />
+                        <Input
+                            value={search}
+                            onChange={(e) => {
+                                setSearch(e.target.value);
+                                setPage(1);
+                            }}
+                            placeholder="Search by title..."
+                            className="ps-9"
+                        />
+                    </div>
+
+                    <select
+                        value={filterStatus}
+                        onChange={(e) => {
+                            setFilterStatus(e.target.value);
+                            setPage(1);
+                        }}
+                        className="border-input bg-background h-10 rounded-md border px-3 text-sm"
+                    >
+                        <option value="">All statuses</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                        <option value="scheduled">Scheduled</option>
+                    </select>
+
+                    <select
+                        value={filterCategory}
+                        onChange={(e) => {
+                            setFilterCategory(e.target.value);
+                            setPage(1);
+                        }}
+                        className="border-input bg-background h-10 rounded-md border px-3 text-sm"
+                    >
+                        <option value="">All categories</option>
+                        {categories.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
+                                {cat.name}
+                            </option>
+                        ))}
+                    </select>
+                </CardContent>
+            </Card>
+
+            {/* Articles table */}
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <CardTitle className="text-base">
+                        Articles
+                        {meta && (
+                            <span className="text-muted-foreground ms-2 text-sm font-normal">
+                                ({meta.total})
+                            </span>
+                        )}
+                    </CardTitle>
+                    {isFetching && <Spinner />}
+                </CardHeader>
+
+                <CardContent>
+                    {isLoading ? (
+                        <div className="flex justify-center py-12">
+                            <Spinner />
+                        </div>
+                    ) : articles.length === 0 ? (
+                        <div className="text-muted-foreground py-12 text-center text-sm">
+                            No articles found
+                        </div>
+                    ) : (
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-sm">
+                                <thead className="border-b text-start">
+                                    <tr className="text-muted-foreground">
+                                        <th className="px-3 pb-3 text-start font-medium">
+                                            Article
+                                        </th>
+                                        <th className="px-3 pb-3 text-start font-medium">
+                                            Category
+                                        </th>
+                                        <th className="px-3 pb-3 text-start font-medium">
+                                            Status
+                                        </th>
+                                        <th className="px-3 pb-3 text-start font-medium">
+                                            Views
+                                        </th>
+                                        <th className="px-3 pb-3 text-end font-medium">
+                                            Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y">
+                                    {articles.map((article) => (
+                                            <tr key={article.id} className="hover:bg-muted/40">
+                                                <td className="px-3 py-3.5">
+                                                    <div className="flex items-center gap-3">
+                                                        {getPublicAssetUrl(article.featured_image) && (
+                                                            <img
+                                                                src={getPublicAssetUrl(article.featured_image) ?? ""}
+                                                                alt={article.title}
+                                                                className="h-11 w-16 rounded object-cover"
+                                                            />
+                                                        )}
+                                                        <div>
+                                                            <p className="line-clamp-1 font-medium">
+                                                                {article.title}
+                                                            </p>
+                                                            <p className="text-muted-foreground line-clamp-1 text-xs">
+                                                                /{article.slug}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                <td className="px-3 py-3.5">
+                                                    {article.category?.name ?? "-"}
+                                                </td>
+
+                                                <td className="px-3 py-3.5">
+                                                    {getStatusBadge(article.status)}
+                                                </td>
+
+                                                <td className="px-3 py-3.5">
+                                                    <span className="inline-flex items-center gap-1">
+                                                        <Eye className="text-muted-foreground h-3.5 w-3.5" />
+                                                        {article.views_count}
+                                                    </span>
+                                                </td>
+
+                                                <td className="px-3 py-3.5 text-end">
+                                                    <div className="inline-flex items-center gap-1">
+                                                        <Link
+                                                            href={`/dashboard/articles/${article.id}/edit`}
+                                                            className={buttonVariants({
+                                                                variant: "ghost",
+                                                                size: "icon",
+                                                            })}
+                                                        >
+                                                            <Pencil className="h-4 w-4" />
+                                                        </Link>
+
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            disabled={isDeleting}
+                                                            onClick={() =>
+                                                                confirmDelete(article.id, article.title)
+                                                            }
+                                                        >
+                                                            <Trash2 className="text-destructive h-4 w-4" />
+                                                        </Button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+
+                    {/* Pagination */}
+                    {meta && meta.last_page > 1 && (
+                        <div className="mt-4 flex items-center justify-end gap-2 border-t pt-4">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={page <= 1}
+                                onClick={() => setPage((p) => p - 1)}
+                            >
+                                Previous
+                            </Button>
+                            <span className="text-muted-foreground text-xs">
+                                {meta.current_page} / {meta.last_page}
+                            </span>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={page >= meta.last_page}
+                                onClick={() => setPage((p) => p + 1)}
+                            >
+                                Next
+                            </Button>
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+        </div>
+    );
+}
