@@ -6,6 +6,7 @@ import {
     AvatarFallback,
     AvatarImage,
 } from "@/components/ui/avatar";
+import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 
 
@@ -74,7 +75,7 @@ export default function UserAvatar({
                 image &&
 
                 <AvatarImage
-                    src={image}
+                    src={getPublicAssetUrl(image) ?? ""}
                     alt={name}
                 />
             }

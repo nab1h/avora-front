@@ -58,6 +58,7 @@ export const getNavItems = (pages: string[]): NavItem[] => [
         permission: 'manage-roles',
       },
       {
+<<<<<<< HEAD
         icon: 'LayoutTemplate',
         label: 'الخدمات',
         // badge: 'Pro',
@@ -89,6 +90,40 @@ export const getNavItems = (pages: string[]): NavItem[] => [
         ]
       }
     ]
+=======
+        icon: 'BriefcaseBusiness',
+        label: 'Services',
+        translationKey: 'services',
+        href: '/dashboard/services',
+        target: '_blank',
+        permission: 'manage-roles',
+      },
+      {
+        icon: 'Images',
+        label: 'Gallery',
+        translationKey: 'gallery',
+        href: '/dashboard/gallery',
+        target: '_blank',
+        permission: 'manage-roles',
+      },
+      {
+        icon: 'Share2',
+        label: 'Social Media',
+        translationKey: 'social',
+        href: '/dashboard/social-link',
+        target: '_blank',
+        permission: 'manage-roles',
+      },
+      {
+        icon: 'FileText',
+        label: 'Articles',
+        translationKey: 'articles',
+        href: '/dashboard/articles',
+        target: '_blank',
+        permission: 'manage-roles',
+      },
+    ],
+>>>>>>> 143dcf9 (articles ar & en)
   },
   {
     groupLabel: 'التطبيقات',

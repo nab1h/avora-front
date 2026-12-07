@@ -24,6 +24,7 @@ export default function Header({ siteName, siteLogo }: HeaderProps) {
 		{ label: "الرئيسية", href: "/" },
 		{ label: "الخدمات", href: "/services"},
 		{ label: "من نحن", href: "/about" },
+		{ label: "المقالات", href: "/blog" },
 		{ label: "اتصل بنا", href: "/contact" },
 	];
 

@@ -26,11 +26,30 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 import LanguageDropdown from '../shared/LanguageDropdown'
 import { ModeToggle } from '../mode-toggle'
 import ProfileDropdown from '../shared/ProfileDropdown'
+<<<<<<< HEAD
+=======
+import { LanguageSwitcher } from '../language-switcher'
+import { useGetAdminArticleQuery } from '@/lib/services/articles-api'
+>>>>>>> 143dcf9 (articles ar & en)
 
 const Header = () => {
   const pathname = usePathname()
 
+<<<<<<< HEAD
   const segments = pathname.split('/').filter(Boolean)
+=======
+  const segments = pathname.split('/').filter(Boolean).filter(segment => segment !== locale)
+  const articleId =
+    segments.length === 4 &&
+    segments[0] === 'dashboard' &&
+    segments[1] === 'articles' &&
+    segments[3] === 'edit'
+      ? segments[2]
+      : null
+  const { data: articleResponse } = useGetAdminArticleQuery(articleId ?? '', {
+    skip: !articleId,
+  })
+>>>>>>> 143dcf9 (articles ar & en)
 
   return (
     <header className='bg-card sticky top-0 z-50 border-b'>
@@ -42,6 +61,7 @@ const Header = () => {
             <BreadcrumbList>
               {segments.map((segment, index) => {
                 const isLast = index === segments.length - 1
+<<<<<<< HEAD
                 const breadcrumbLabels: Record<string, string> = {
                   dashboard: 'لوحة التحكم',
                   profile: 'الملف الشخصي',
@@ -61,6 +81,15 @@ const Header = () => {
                   seo: 'تحسين محركات البحث',
                 }
                 const label = breadcrumbLabels[segment] ?? segment
+=======
+                const fallbackLabel = segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+                const label =
+                  segment === articleId && articleResponse?.data.title
+                    ? articleResponse.data.title
+                    : t.has(segment)
+                      ? t(segment)
+                      : fallbackLabel
+>>>>>>> 143dcf9 (articles ar & en)
                 const href = '/' + segments.slice(0, index + 1).join('/')
 
                 return (
