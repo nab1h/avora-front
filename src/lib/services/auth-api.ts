@@ -57,6 +57,7 @@ export const authApi = api.injectEndpoints({
         url: "/me",
         method: "GET",
       }),
+      providesTags: ["User"],
     }),
 
     

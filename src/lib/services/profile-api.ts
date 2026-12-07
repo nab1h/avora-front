@@ -46,6 +46,8 @@ export const profileApi = api.injectEndpoints({
         method: "PUT",
         body: data,
       }),
+      invalidatesTags: ["User"],
+      
     }),
 
     changePassword: builder.mutation<

@@ -1,7 +1,9 @@
 "use client";
 
+import { useAppDispatch } from "@/lib/hooks";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/lib/store";
+import { setCredentials } from "@/lib/features/auth/auth-slice";
 
 import { useUpdateProfileMutation } from "@/lib/services/profile-api";
 
@@ -21,8 +23,9 @@ import { useTranslations } from "next-intl";
 
 export function ProfileForm() {
   const t = useTranslations("profile");
+  const dispatch = useAppDispatch();
 
-  const user = useSelector((state: RootState) => state.auth.user);
+  const { user, token } = useSelector((state: RootState) => state.auth);
 
   const [updateProfile, { isLoading, isSuccess }] =
     useUpdateProfileMutation();
@@ -31,6 +34,7 @@ export function ProfileForm() {
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    if (!user) return;
 
     const formData = new FormData(event.currentTarget);
 
@@ -38,10 +42,29 @@ export function ProfileForm() {
     const email = formData.get("email") as string;
 
     try {
-      await updateProfile({
+      const response = await updateProfile({
         name,
         email,
       }).unwrap();
+
+      const currentToken = token ?? localStorage.getItem("token") ?? "";
+
+      const updatedUser = {
+        ...user,
+        ...response.user,
+        roles: response.user.roles?.length ? response.user.roles : user.roles,
+        permissions: response.user.permissions?.length
+          ? response.user.permissions
+          : user.permissions,
+      };
+
+      dispatch(
+        setCredentials({
+          user: updatedUser,
+          token: currentToken,
+        })
+      );
+      localStorage.setItem("user", JSON.stringify(updatedUser));
 
       toast.success(t("updatedSuccessfully"));
     } catch (error) {
@@ -65,7 +88,11 @@ export function ProfileForm() {
       </CardHeader>
 
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form
+          key={`${user.name}-${user.email}`}
+          onSubmit={handleSubmit}
+          className="space-y-5"
+        >
           {isSuccess && (
             <p className="text-sm text-green-500">
               {t("updatedSuccessfully")}

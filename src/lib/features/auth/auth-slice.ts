@@ -38,6 +38,7 @@ const initialState: AuthState = {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
+  
   reducers: {
 
     // -------------------
@@ -54,6 +55,7 @@ const authSlice = createSlice({
       state.token = action.payload.token;
       state.isAuthenticated = true;
     },
+    
 
     // -------------------
     // Set User
