@@ -18,18 +18,20 @@ export const api = createApi({
 
 
   tagTypes: [
-        "Roles",
-        "Permissions",
-        "Users",
-        "Invitations",
-        "User",
-        "Services",
-        "Gallery",
-        "SocialLinks",
-        "Settings",
-        "Content",
-        "SeoPage",
+    "Roles",
+    "Permissions",
+    "Users",
+    "Invitations",
+    "User",
+    "Services",
+    "Gallery",
+    "SocialLinks",
+    "Settings",
+    "Content",
+    "SeoPage",
+    "SiteScripts",
     "Analytics",
+    "Articles",
   ],
 
   endpoints: (builder) => ({
