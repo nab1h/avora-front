@@ -88,6 +88,14 @@ export const getNavItems = (pages: string[]): NavItem[] => [
         target: '_blank',
         permission: 'manage-roles',
       },
+      {
+        icon: 'FileText',
+        label: 'Articles',
+        translationKey: 'articles',
+        href: '/dashboard/articles',
+        target: '_blank',
+        permission: 'manage-roles',
+      },
     ],
   },
   {

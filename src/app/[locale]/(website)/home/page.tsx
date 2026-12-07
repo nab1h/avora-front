@@ -7,6 +7,7 @@ import { getSeoMetadata } from "@/lib/seo";
 // Content
 import { getPublicContents } from "@/lib/services/public-contents";
 import { getLocalizedSiteDetails, getPublicSettings } from "@/lib/services/public-settings";
+import { TrendingArticlesSection } from "@/components/blog/trending-articles-section";
 
 type PageProps = {
 	params: Promise<{ locale: "ar" | "en" }>;
@@ -46,6 +47,7 @@ export default async function HomePage({
 	const pageSubtitle = locale === "ar" ? subtitle_ar?.value ?? subtitle?.value : subtitle?.value;
 
 	return (
+	<div>
 		<section className="mx-auto flex min-h-[calc(100vh-9rem)] w-full max-w-6xl items-center px-4 py-16 sm:px-6">
 			<div className="max-w-2xl">
 				<p className="mb-4 text-sm font-medium uppercase tracking-wider text-muted-foreground">
@@ -68,5 +70,7 @@ export default async function HomePage({
 				</Link>
 			</div>
 		</section>
+		<TrendingArticlesSection locale={locale} />
+	</div>
 	);
 }

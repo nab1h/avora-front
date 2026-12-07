@@ -1,23 +1,40 @@
 export function getPublicAssetUrl(path?: string | null) {
-  if (!path) return null;
+  const assetPath = path?.trim();
+  if (!assetPath) return null;
+  if (/^(?:blob|data):/i.test(assetPath)) return assetPath;
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '');
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL
+    ?.replace(/\/api\/?$/i, '')
+    .replace(/\/+$/, '');
   const storageUrl = (
-    process.env.NEXT_PUBLIC_STORAGE_URL ?? `${apiUrl ?? 'http://localhost:8000'}/storage`
+    process.env.NEXT_PUBLIC_STORAGE_URL?.trim() ||
+    `${apiUrl ?? 'http://localhost:8000'}/storage`
   ).replace(/\/+$/, '');
 
-  if (/^https?:\/\//i.test(path)) {
+  if (/^https?:\/\//i.test(assetPath)) {
     try {
-      const imageUrl = new URL(path);
+      const imageUrl = new URL(assetPath);
       const storageOrigin = new URL(storageUrl);
-      if (!imageUrl.port && ['localhost', '127.0.0.1'].includes(imageUrl.hostname)) {
-        imageUrl.host = storageOrigin.host;
+      if (['localhost', '127.0.0.1'].includes(imageUrl.hostname)) {
+        imageUrl.protocol = storageOrigin.protocol;
+        imageUrl.hostname = storageOrigin.hostname;
+        imageUrl.port = storageOrigin.port;
       }
       return imageUrl.toString();
     } catch {
-      return path;
+      return assetPath;
     }
   }
 
-  return `${storageUrl}/${path.replace(/^\/+/, '').replace(/^storage\/+/, '')}`;
+  return `${storageUrl}/${assetPath.replace(/^\/+/, '').replace(/^storage\/+/i, '')}`;
+}
+
+export function normalizePublicAssetUrlsInHtml(html: string) {
+  return html.replace(
+    /(<img\b[^>]*?\bsrc\s*=\s*)(["'])(.*?)\2/gi,
+    (match: string, prefix: string, quote: string, imagePath: string) => {
+      const imageUrl = getPublicAssetUrl(imagePath);
+      return imageUrl ? `${prefix}${quote}${imageUrl}${quote}` : match;
+    }
+  );
 }
