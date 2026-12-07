@@ -43,17 +43,17 @@ export default function DashboardArticlesPage() {
 
     const confirmDelete = (id: number, title: string) => {
         toast.warning(
-            `هل تريد حذف المقال "${title}"؟`,
+            `Delete the article "${title}"?`,
             {
                 duration: 10000,
                 action: {
-                    label: "حذف",
+                    label: "Delete",
                     onClick: () => {
                         void deleteArticleNow(id);
                     },
                 },
                 cancel: {
-                    label: "إلغاء",
+                    label: "Cancel",
                     onClick: () => {},
                 },
             }
@@ -63,32 +63,32 @@ export default function DashboardArticlesPage() {
     const deleteArticleNow = async (id: number) => {
         try {
             await deleteArticle(id).unwrap();
-            toast.success("تم حذف المقال");
+            toast.success("Article deleted");
         } catch {
-            toast.error("فشل حذف المقال");
+            toast.error("Failed to delete article");
         }
     };
 
     const getStatusBadge = (status: string) => {
         switch (status) {
             case "published":
-                return <Badge>منشور</Badge>;
+                return <Badge>Published</Badge>;
             case "scheduled":
-                return <Badge variant="secondary">مجدول</Badge>;
+                return <Badge variant="secondary">Scheduled</Badge>;
             default:
-                return <Badge variant="outline">مسودة</Badge>;
+                return <Badge variant="outline">Draft</Badge>;
         }
     };
 
     return (
-        <div className="space-y-6 p-4 md:p-6">
+        <div dir="ltr" className="space-y-6 p-4 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold">
-                        إدارة المقالات
+                        Manage Articles
                     </h1>
                     <p className="text-muted-foreground text-sm">
-                        إضافة وتعديل المقالات وإدارتها باللغة العربية
+                        Create, edit, and manage articles in English
                     </p>
                 </div>
 
@@ -98,7 +98,7 @@ export default function DashboardArticlesPage() {
                         className={buttonVariants({ variant: "outline" })}
                     >
                         <Trash2 className="me-2 h-4 w-4" />
-                        سلة المحذوفات
+                        Trash
                     </Link>
 
                     <Link
@@ -106,12 +106,12 @@ export default function DashboardArticlesPage() {
                         className={buttonVariants()}
                     >
                         <Plus className="me-2 h-4 w-4" />
-                        مقال جديد
+                        New Article
                     </Link>
                 </div>
             </div>
 
-            {/* شريط الفلاتر */}
+            {/* Filters */}
             <Card>
                 <CardContent className="grid gap-3 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                     <div className="relative">
@@ -122,7 +122,7 @@ export default function DashboardArticlesPage() {
                                 setSearch(e.target.value);
                                 setPage(1);
                             }}
-                            placeholder="بحث بالعنوان..."
+                            placeholder="Search by title..."
                             className="ps-9"
                         />
                     </div>
@@ -135,10 +135,10 @@ export default function DashboardArticlesPage() {
                         }}
                         className="border-input bg-background h-10 rounded-md border px-3 text-sm"
                     >
-                        <option value="">كل الحالات</option>
-                        <option value="published">منشور</option>
-                        <option value="draft">مسودة</option>
-                        <option value="scheduled">مجدول</option>
+                        <option value="">All statuses</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                        <option value="scheduled">Scheduled</option>
                     </select>
 
                     <select
@@ -149,7 +149,7 @@ export default function DashboardArticlesPage() {
                         }}
                         className="border-input bg-background h-10 rounded-md border px-3 text-sm"
                     >
-                        <option value="">كل الأقسام</option>
+                        <option value="">All categories</option>
                         {categories.map((cat) => (
                             <option key={cat.id} value={cat.id}>
                                 {cat.name}
@@ -159,11 +159,11 @@ export default function DashboardArticlesPage() {
                 </CardContent>
             </Card>
 
-            {/* جدول المقالات */}
+            {/* Articles table */}
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                     <CardTitle className="text-base">
-                        قائمة المقالات
+                        Articles
                         {meta && (
                             <span className="text-muted-foreground ms-2 text-sm font-normal">
                                 ({meta.total})
@@ -180,7 +180,7 @@ export default function DashboardArticlesPage() {
                         </div>
                     ) : articles.length === 0 ? (
                         <div className="text-muted-foreground py-12 text-center text-sm">
-                            لا توجد مقالات حالياً
+                            No articles found
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
@@ -188,19 +188,19 @@ export default function DashboardArticlesPage() {
                                 <thead className="border-b text-start">
                                     <tr className="text-muted-foreground">
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            المقال
+                                            Article
                                         </th>
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            القسم
+                                            Category
                                         </th>
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            الحالة
+                                            Status
                                         </th>
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            المشاهدات
+                                            Views
                                         </th>
                                         <th className="px-3 pb-3 text-end font-medium">
-                                            إجراءات
+                                            Actions
                                         </th>
                                     </tr>
                                 </thead>
@@ -282,7 +282,7 @@ export default function DashboardArticlesPage() {
                                 disabled={page <= 1}
                                 onClick={() => setPage((p) => p - 1)}
                             >
-                                السابق
+                                Previous
                             </Button>
                             <span className="text-muted-foreground text-xs">
                                 {meta.current_page} / {meta.last_page}
@@ -293,7 +293,7 @@ export default function DashboardArticlesPage() {
                                 disabled={page >= meta.last_page}
                                 onClick={() => setPage((p) => p + 1)}
                             >
-                                التالي
+                                Next
                             </Button>
                         </div>
                     )}

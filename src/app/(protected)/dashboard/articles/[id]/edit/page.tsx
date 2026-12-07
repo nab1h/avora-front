@@ -17,18 +17,18 @@ export default function EditArticlePage() {
     );
   }
 
-  if (isError || !data?.data || data.data.locale !== "ar") {
+  if (isError || !data?.data || data.data.locale !== "en") {
     return (
-      <div className="text-destructive py-12 text-center">
-        المقال غير موجود
+      <div dir="ltr" className="text-destructive py-12 text-center">
+        Article not found
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
+    <div dir="ltr" className="space-y-6 p-4 md:p-6">
       <h1 className="text-2xl font-bold">
-        تعديل المقال
+        Edit Article
       </h1>
 
       <ArticleForm initialData={data.data} />
