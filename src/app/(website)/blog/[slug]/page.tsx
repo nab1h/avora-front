@@ -13,7 +13,6 @@ import {
   Calendar,
   Clock,
   Eye,
-  Languages,
   User,
 } from "lucide-react";
 import { getArticleBySlug } from "@/lib/services/blog";
@@ -23,15 +22,15 @@ import {
 } from "@/lib/services/public-assets";
 
 type Props = {
-  params: Promise<{ locale: string; slug: string }>;
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params;
-  const response = await getArticleBySlug(locale, slug);
+  const { slug } = await params;
+  const response = await getArticleBySlug("ar", slug);
 
   if (!response) {
-    return { title: "Article Not Found" };
+    return { title: "المقال غير موجود" };
   }
 
   const { seo, featured_image } = response.data;
@@ -54,21 +53,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SingleArticlePage({ params }: Props) {
-  const { locale, slug } = await params;
-  const response = await getArticleBySlug(locale, slug);
+  const { slug } = await params;
+  const response = await getArticleBySlug("ar", slug);
 
   if (!response) {
     notFound();
   }
 
   const { data: article, related_articles } = response;
-  const isAr = locale === "ar";
-  const BackIcon = isAr ? ArrowRight : ArrowLeft;
+  const BackIcon = ArrowRight;
   const featuredImageUrl = getPublicAssetUrl(article.featured_image);
-  const ContinueIcon = isAr ? ArrowLeft : ArrowRight;
+  const ContinueIcon = ArrowLeft;
   const formattedDate = article.published_at
     ? new Date(article.published_at).toLocaleDateString(
-        isAr ? "ar-EG" : "en-US",
+        "ar-EG",
         { year: "numeric", month: "long", day: "numeric" }
       )
     : null;
@@ -95,38 +93,26 @@ export default async function SingleArticlePage({ params }: Props) {
       />
 
       <nav
-        aria-label={isAr ? "التنقل بين المقالات" : "Article navigation"}
+        aria-label="التنقل بين المقالات"
         className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4"
       >
         <Link
-          href={`/${locale}/blog`}
+          href="/blog"
           className={buttonVariants({ variant: "ghost", size: "sm", className: "rounded-xl" })}
         >
           <BackIcon className="me-1.5 h-4 w-4" />
-          {isAr ? "العودة للمدونة" : "Back to Blog"}
+          العودة للمدونة
         </Link>
 
         <div className="flex items-center gap-2">
-          <CopyLinkButton locale={locale} />
-
-          {article.translation && (
-            <Link
-              href={`/${article.translation.locale}/blog/${article.translation.slug}`}
-              className={buttonVariants({ variant: "outline", size: "sm", className: "rounded-xl" })}
-            >
-              <Languages className="me-1.5 h-4 w-4" />
-              {article.translation.locale === "en"
-                ? "Read in English"
-                : "اقرأ بالعربية"}
-            </Link>
-          )}
+          <CopyLinkButton />
         </div>
       </nav>
 
       <header className="mx-auto max-w-5xl space-y-6 py-10 text-center sm:py-14">
         <div className="flex flex-wrap items-center justify-center gap-2">
           {article.category && (
-            <Link href={`/${locale}/blog?category=${article.category.slug}`}>
+            <Link href={`/blog?category=${article.category.slug}`}>
               <Badge variant="secondary" className="rounded-full px-3 py-1">
                 {article.category.name}
               </Badge>
@@ -134,7 +120,7 @@ export default async function SingleArticlePage({ params }: Props) {
           )}
           {article.is_featured && (
             <Badge className="rounded-full px-3 py-1">
-              {isAr ? "مقال مميز" : "Featured"}
+              مقال مميز
             </Badge>
           )}
         </div>
@@ -166,11 +152,11 @@ export default async function SingleArticlePage({ params }: Props) {
           )}
           <span className="flex items-center gap-1.5">
             <Clock className="size-4" />
-            {article.reading_time} {isAr ? "دقائق للقراءة" : "min read"}
+            {article.reading_time} دقائق للقراءة
           </span>
           <span className="flex items-center gap-1.5">
             <Eye className="size-4" />
-            {article.views_count} {isAr ? "مشاهدة" : "views"}
+            {article.views_count} مشاهدة
           </span>
         </div>
       </header>
@@ -201,7 +187,7 @@ export default async function SingleArticlePage({ params }: Props) {
         <div className="mx-auto mt-10 flex max-w-[74ch] flex-col items-start justify-between gap-5 rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/10 via-card to-muted/70 p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              {isAr ? "الخطوة التالية" : "What’s next"}
+              الخطوة التالية
             </p>
             <p className="text-base font-semibold sm:text-lg">{article.cta.text}</p>
           </div>
@@ -211,7 +197,7 @@ export default async function SingleArticlePage({ params }: Props) {
             rel="noopener noreferrer"
             className={buttonVariants({ className: "h-11 shrink-0 rounded-xl px-5" })}
           >
-            {isAr ? "اكتشف المزيد" : "Learn More"}
+            اكتشف المزيد
             <ContinueIcon className="ms-2 size-4" />
           </a>
         </div>
@@ -220,10 +206,10 @@ export default async function SingleArticlePage({ params }: Props) {
       {article.tags.length > 0 && (
         <div className="mx-auto mt-10 flex max-w-[74ch] flex-wrap items-center gap-2 border-t border-border/70 pt-6">
           <span className="text-muted-foreground me-1 text-sm font-medium">
-            {isAr ? "الوسوم:" : "Topics:"}
+            الوسوم:
           </span>
           {article.tags.map((tag) => (
-            <Link key={tag.id} href={`/${locale}/blog?tag=${tag.slug}`}>
+            <Link key={tag.id} href={`/blog?tag=${tag.slug}`}>
               <Badge variant="outline" className="rounded-full px-3 py-1.5 transition-colors hover:border-primary/30 hover:bg-primary/5">
                 #{tag.name}
               </Badge>
@@ -236,15 +222,15 @@ export default async function SingleArticlePage({ params }: Props) {
         <section className="mt-16 space-y-6 border-t border-border/70 pt-10">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              {isAr ? "واصل القراءة" : "Keep exploring"}
+              واصل القراءة
             </p>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              {isAr ? "مقالات قد تعجبك" : "You might also like"}
+              مقالات قد تعجبك
             </h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related_articles.map((related) => (
-              <ArticleCard key={related.id} article={related} locale={locale} />
+              <ArticleCard key={related.id} article={related} />
             ))}
           </div>
         </section>

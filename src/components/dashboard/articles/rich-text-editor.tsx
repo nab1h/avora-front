@@ -17,7 +17,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import {
-  AlignLeft,
   AlignRight,
   Bold,
   Globe,
@@ -38,7 +37,7 @@ import {
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
     textDirection: {
-      setTextDirection: (direction: "auto" | "rtl" | "ltr") => ReturnType;
+      setTextDirection: (direction: "rtl") => ReturnType;
     };
   }
 }
@@ -67,7 +66,7 @@ const TextDirection = Extension.create({
   addCommands() {
     return {
       setTextDirection:
-        (direction: "auto" | "rtl" | "ltr") =>
+        (direction: "rtl") =>
         ({ commands }) => {
           const types = [
             "heading",
@@ -87,7 +86,7 @@ const TextDirection = Extension.create({
 type Props = {
   value: string;
   onChange: (html: string) => void;
-  defaultDir?: "rtl" | "ltr";
+  defaultDir?: "rtl";
   placeholder?: string;
 };
 
@@ -160,7 +159,7 @@ export function RichTextEditor({
 
   const handleSetLink = () => {
     const previousUrl = editor.getAttributes("link").href ?? "";
-    const url = window.prompt("أدخل الرابط (URL):", previousUrl);
+    const url = window.prompt("أدخل الرابط:", previousUrl);
     if (url === null) return;
 
     if (url.trim() === "") {
@@ -181,7 +180,7 @@ export function RichTextEditor({
     if (!file) return;
 
     const altText =
-      window.prompt("وصف الصورة (Alt Text - مفيد للـ SEO):", file.name) ||
+      window.prompt("وصف الصورة لتحسين ظهورها في نتائج البحث:", file.name) ||
       file.name;
 
     try {
@@ -198,7 +197,7 @@ export function RichTextEditor({
   };
 
   const handleImageByUrl = () => {
-    const url = window.prompt("أدخل رابط الصورة المباشر (Image URL):");
+    const url = window.prompt("أدخل رابط الصورة المباشر:");
     if (!url || !url.trim()) return;
 
     const altText = window.prompt("وصف الصورة (Alt Text):", "") || "";
@@ -248,7 +247,7 @@ export function RichTextEditor({
           variant={editor.isActive("bold") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          title="عريض Bold"
+          title="عريض"
         >
           <Bold className="h-4 w-4" />
         </Button>
@@ -258,7 +257,7 @@ export function RichTextEditor({
           variant={editor.isActive("italic") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          title="مائل Italic"
+          title="مائل"
         >
           <Italic className="h-4 w-4" />
         </Button>
@@ -268,7 +267,7 @@ export function RichTextEditor({
           variant={editor.isActive("underline") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleUnderline().run()}
-          title="تسطير Underline"
+          title="تسطير"
         >
           <UnderlineIcon className="h-4 w-4" />
         </Button>
@@ -348,7 +347,7 @@ export function RichTextEditor({
           variant="ghost"
           size="icon"
           onClick={handleImageByUrl}
-          title="إدراج صورة برابط URL"
+          title="إدراج صورة برابط"
         >
           <Globe className="h-4 w-4" />
         </Button>
@@ -363,7 +362,7 @@ export function RichTextEditor({
 
         <div className="bg-border mx-1 h-5 w-px" />
 
-        {/* اتجاه الفقرة RTL / LTR */}
+        {/* اتجاه الفقرة */}
         <Button
           type="button"
           variant={editor.isActive({ dir: "rtl" }) ? "secondary" : "ghost"}
@@ -372,16 +371,6 @@ export function RichTextEditor({
           title="اتجاه عربي (RTL)"
         >
           <AlignRight className="h-4 w-4" />
-        </Button>
-
-        <Button
-          type="button"
-          variant={editor.isActive({ dir: "ltr" }) ? "secondary" : "ghost"}
-          size="icon"
-          onClick={() => editor.chain().focus().setTextDirection("ltr").run()}
-          title="اتجاه إنجليزي (LTR)"
-        >
-          <AlignLeft className="h-4 w-4" />
         </Button>
 
         <div className="bg-border mx-1 h-5 w-px" />

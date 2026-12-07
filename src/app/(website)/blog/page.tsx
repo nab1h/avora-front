@@ -8,10 +8,9 @@ import {
 import { BlogFilters } from "@/components/blog/blog-filters";
 import { buttonVariants } from "@/components/ui/button";
 import { getArticles, getBlogCategories } from "@/lib/services/blog";
-import { ArrowDown, ArrowLeft, ArrowRight, BookOpenText, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowLeft, BookOpenText, Sparkles } from "lucide-react";
 
 type Props = {
-  params: Promise<{ locale: string }>;
   searchParams: Promise<{
     category?: string;
     tag?: string;
@@ -21,22 +20,16 @@ type Props = {
   }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const isAr = locale === "ar";
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: isAr ? "المدونة والمقالات" : "Blog & Articles",
-    description: isAr
-      ? "أحدث المقالات والأدلة والنصائح العملية."
-      : "Latest articles, guides, and practical insights.",
+    title: "المدونة والمقالات",
+    description: "أحدث المقالات والأدلة والنصائح العملية.",
   };
 }
 
-export default async function BlogPage({ params, searchParams }: Props) {
-  const { locale } = await params;
+export default async function BlogPage({ searchParams }: Props) {
+  const locale = "ar";
   const resolvedSearchParams = await searchParams;
-  const isAr = locale === "ar";
 
   const [categories, articlesResponse] = await Promise.all([
     getBlogCategories(locale),
@@ -48,7 +41,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
   const visibleArticles = featuredArticle
     ? articles.filter((article) => article.id !== featuredArticle.id)
     : articles;
-  const ContinueIcon = isAr ? ArrowLeft : ArrowRight;
+  const ContinueIcon = ArrowLeft;
 
   const buildPageHref = (page: number) => {
     const query = new URLSearchParams();
@@ -63,7 +56,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
       query.set("featured", resolvedSearchParams.featured);
     }
     query.set("page", String(page));
-    return `/${locale}/blog?${query.toString()}`;
+    return `/blog?${query.toString()}`;
   };
 
   return (
@@ -75,26 +68,24 @@ export default async function BlogPage({ params, searchParams }: Props) {
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-background/70 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-sm backdrop-blur">
               <Sparkles className="size-3.5" />
-              {isAr ? "مجلة أفورا" : "AVORA JOURNAL"}
+              مجلة أفورا
             </span>
             <div className="space-y-3">
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                {isAr ? "أفكار تستحق" : "Ideas worth"}
+                أفكار تستحق
                 <span className="block text-primary">
-                  {isAr ? "القراءة." : "reading."}
+                  القراءة.
                 </span>
               </h1>
               <p className="text-muted-foreground max-w-2xl text-base leading-8 sm:text-lg">
-                {isAr
-                  ? "رؤى عملية، وأفكار جديدة، وحكايات من عالمنا — اقرأ ما يلهم خطوتك القادمة."
-                  : "Fresh perspectives, practical guides, and stories from our world — find the insight for your next move."}
+                رؤى عملية، وأفكار جديدة، وحكايات من عالمنا — اقرأ ما يلهم خطوتك القادمة.
               </p>
             </div>
             <Link
               href="#latest-articles"
               className={buttonVariants({ className: "mt-2 h-11 rounded-xl px-5 shadow-sm" })}
             >
-              {isAr ? "تصفح المقالات" : "Explore articles"}
+              تصفح المقالات
               <ArrowDown className="ms-2 size-4" />
             </Link>
           </div>
@@ -105,23 +96,23 @@ export default async function BlogPage({ params, searchParams }: Props) {
             </div>
             <p className="text-3xl font-bold tracking-tight">{meta.total}</p>
             <p className="text-muted-foreground mt-1 text-sm">
-              {isAr ? "مقالًا لتكتشفه" : "articles to explore"}
+              مقالًا لتكتشفه
             </p>
           </div>
         </div>
       </section>
 
-      <BlogFilters locale={locale} categories={categories} />
+      <BlogFilters categories={categories} />
 
       {featuredArticle && (
         <section className="space-y-5">
           <div className="flex items-center gap-3">
             <span className="size-1.5 rounded-full bg-primary" />
             <p className="text-muted-foreground text-sm font-semibold">
-              {isAr ? "من اختيارنا" : "Handpicked for you"}
+              من اختيارنا
             </p>
           </div>
-          <FeaturedArticleCard article={featuredArticle} locale={locale} />
+          <FeaturedArticleCard article={featuredArticle} />
         </section>
       )}
 
@@ -129,14 +120,14 @@ export default async function BlogPage({ params, searchParams }: Props) {
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border/70 pb-4">
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              {isAr ? "من المكتبة" : "From the journal"}
+              من المكتبة
             </p>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              {isAr ? "أحدث المقالات" : "Latest articles"}
+              أحدث المقالات
             </h2>
           </div>
           <span className="text-muted-foreground text-sm">
-            {isAr ? `${meta.total} مقال` : `${meta.total} articles`}
+            {meta.total} مقال
           </span>
         </div>
 
@@ -146,30 +137,28 @@ export default async function BlogPage({ params, searchParams }: Props) {
               <BookOpenText className="size-6" />
             </div>
             <h3 className="text-lg font-semibold">
-              {isAr ? "لا توجد مقالات هنا بعد" : "No articles here yet"}
+              لا توجد مقالات هنا بعد
             </h3>
             <p className="text-muted-foreground mt-2 max-w-md text-sm leading-6">
-              {isAr
-                ? "جرّب تغيير كلمات البحث أو اختيار تصنيف آخر."
-                : "Try changing your search or choosing a different category."}
+              جرّب تغيير كلمات البحث أو اختيار تصنيف آخر.
             </p>
           </div>
         ) : visibleArticles.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visibleArticles.map((article) => (
-              <ArticleCard key={article.id} article={article} locale={locale} />
+              <ArticleCard key={article.id} article={article} />
             ))}
           </div>
         ) : (
           <p className="text-muted-foreground rounded-2xl border border-dashed py-8 text-center text-sm">
-            {isAr ? "هذا كل ما لدينا في هذه الصفحة." : "That’s all on this page."}
+            هذا كل ما لدينا في هذه الصفحة.
           </p>
         )}
       </section>
 
       {meta.last_page > 1 && (
         <nav
-          aria-label={isAr ? "صفحات المقالات" : "Article pages"}
+          aria-label="صفحات المقالات"
           className="flex items-center justify-center gap-3 pt-2"
         >
           {meta.current_page > 1 && (
@@ -177,7 +166,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
               href={buildPageHref(meta.current_page - 1)}
               className={buttonVariants({ variant: "outline", className: "rounded-xl" })}
             >
-              {isAr ? "السابق" : "Previous"}
+              السابق
             </Link>
           )}
 
@@ -191,7 +180,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
               href={buildPageHref(meta.current_page + 1)}
               className={buttonVariants({ variant: "outline", className: "rounded-xl" })}
             >
-              {isAr ? "التالي" : "Next"}
+              التالي
               <ContinueIcon className="ms-2 size-4" />
             </Link>
           )}

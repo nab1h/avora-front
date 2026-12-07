@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import {
     useDeleteArticleMutation,
@@ -16,7 +15,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import {
     Eye,
-    Languages,
     Pencil,
     Plus,
     Search,
@@ -25,12 +23,8 @@ import {
 import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 export default function DashboardArticlesPage() {
-    const { locale } = useParams<{ locale: string }>();
-    const isAr = locale === "ar";
-
     const [page, setPage] = useState(1);
     const [search, setSearch] = useState("");
-    const [filterLocale, setFilterLocale] = useState("");
     const [filterStatus, setFilterStatus] = useState("");
     const [filterCategory, setFilterCategory] = useState("");
 
@@ -40,7 +34,6 @@ export default function DashboardArticlesPage() {
     const { data, isLoading, isFetching } = useGetAdminArticlesQuery({
         page,
         search: search || undefined,
-        locale: filterLocale || undefined,
         status: filterStatus || undefined,
         category_id: filterCategory || undefined,
     });
@@ -52,19 +45,17 @@ export default function DashboardArticlesPage() {
 
     const confirmDelete = (id: number, title: string) => {
         toast.warning(
-            isAr
-                ? `هل تريد حذف المقال "${title}"؟`
-                : `Delete the article "${title}"?`,
+            `هل تريد حذف المقال "${title}"؟`,
             {
                 duration: 10000,
                 action: {
-                    label: isAr ? "حذف" : "Delete",
+                    label: "حذف",
                     onClick: () => {
                         void deleteArticleNow(id);
                     },
                 },
                 cancel: {
-                    label: isAr ? "إلغاء" : "Cancel",
+                    label: "إلغاء",
                     onClick: () => {},
                 },
             }
@@ -74,20 +65,20 @@ export default function DashboardArticlesPage() {
     const deleteArticleNow = async (id: number) => {
         try {
             await deleteArticle(id).unwrap();
-            toast.success(isAr ? "تم حذف المقال" : "Article deleted");
+            toast.success("تم حذف المقال");
         } catch {
-            toast.error(isAr ? "فشل حذف المقال" : "Failed to delete article");
+            toast.error("فشل حذف المقال");
         }
     };
 
     const getStatusBadge = (status: string) => {
         switch (status) {
             case "published":
-                return <Badge>{isAr ? "منشور" : "Published"}</Badge>;
+                return <Badge>منشور</Badge>;
             case "scheduled":
-                return <Badge variant="secondary">{isAr ? "مجدول" : "Scheduled"}</Badge>;
+                return <Badge variant="secondary">مجدول</Badge>;
             default:
-                return <Badge variant="outline">{isAr ? "مسودة" : "Draft"}</Badge>;
+                return <Badge variant="outline">مسودة</Badge>;
         }
     };
 
@@ -96,37 +87,35 @@ export default function DashboardArticlesPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold">
-                        {isAr ? "إدارة المقالات" : "Manage Articles"}
+                        إدارة المقالات
                     </h1>
                     <p className="text-muted-foreground text-sm">
-                        {isAr
-                            ? "إضافة وتعديل المقالات وربط النسخ العربية والإنجليزية"
-                            : "Create, edit, and manage bilingual articles"}
+                        إضافة وتعديل المقالات وإدارتها باللغة العربية
                     </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                     <Link
-                        href={`/${locale}/dashboard/articles/trash`}
+                        href="/dashboard/articles/trash"
                         className={buttonVariants({ variant: "outline" })}
                     >
                         <Trash2 className="me-2 h-4 w-4" />
-                        {isAr ? "سلة المحذوفات" : "Trash"}
+                        سلة المحذوفات
                     </Link>
 
                     <Link
-                        href={`/${locale}/dashboard/articles/create`}
+                        href="/dashboard/articles/create"
                         className={buttonVariants()}
                     >
                         <Plus className="me-2 h-4 w-4" />
-                        {isAr ? "مقال جديد" : "New Article"}
+                        مقال جديد
                     </Link>
                 </div>
             </div>
 
             {/* شريط الفلاتر */}
             <Card>
-                <CardContent className="grid gap-3 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+                <CardContent className="grid gap-3 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                     <div className="relative">
                         <Search className="text-muted-foreground absolute top-3 start-3 h-4 w-4" />
                         <Input
@@ -135,23 +124,10 @@ export default function DashboardArticlesPage() {
                                 setSearch(e.target.value);
                                 setPage(1);
                             }}
-                            placeholder={isAr ? "بحث بالعنوان..." : "Search by title..."}
+                            placeholder="بحث بالعنوان..."
                             className="ps-9"
                         />
                     </div>
-
-                    <select
-                        value={filterLocale}
-                        onChange={(e) => {
-                            setFilterLocale(e.target.value);
-                            setPage(1);
-                        }}
-                        className="border-input bg-background h-10 rounded-md border px-3 text-sm"
-                    >
-                        <option value="">{isAr ? "كل اللغات" : "All Languages"}</option>
-                        <option value="ar">العربية (AR)</option>
-                        <option value="en">English (EN)</option>
-                    </select>
 
                     <select
                         value={filterStatus}
@@ -161,10 +137,10 @@ export default function DashboardArticlesPage() {
                         }}
                         className="border-input bg-background h-10 rounded-md border px-3 text-sm"
                     >
-                        <option value="">{isAr ? "كل الحالات" : "All Statuses"}</option>
-                        <option value="published">{isAr ? "منشور" : "Published"}</option>
-                        <option value="draft">{isAr ? "مسودة" : "Draft"}</option>
-                        <option value="scheduled">{isAr ? "مجدول" : "Scheduled"}</option>
+                        <option value="">كل الحالات</option>
+                        <option value="published">منشور</option>
+                        <option value="draft">مسودة</option>
+                        <option value="scheduled">مجدول</option>
                     </select>
 
                     <select
@@ -175,7 +151,7 @@ export default function DashboardArticlesPage() {
                         }}
                         className="border-input bg-background h-10 rounded-md border px-3 text-sm"
                     >
-                        <option value="">{isAr ? "كل الأقسام" : "All Categories"}</option>
+                        <option value="">كل الأقسام</option>
                         {categories.map((cat) => (
                             <option key={cat.id} value={cat.id}>
                                 {cat.name}
@@ -189,7 +165,7 @@ export default function DashboardArticlesPage() {
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                     <CardTitle className="text-base">
-                        {isAr ? "قائمة المقالات" : "Articles List"}
+                        قائمة المقالات
                         {meta && (
                             <span className="text-muted-foreground ms-2 text-sm font-normal">
                                 ({meta.total})
@@ -206,7 +182,7 @@ export default function DashboardArticlesPage() {
                         </div>
                     ) : articles.length === 0 ? (
                         <div className="text-muted-foreground py-12 text-center text-sm">
-                            {isAr ? "لا توجد مقالات حالياً" : "No articles found"}
+                            لا توجد مقالات حالياً
                         </div>
                     ) : (
                         <div className="overflow-x-auto">
@@ -214,33 +190,24 @@ export default function DashboardArticlesPage() {
                                 <thead className="border-b text-start">
                                     <tr className="text-muted-foreground">
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            {isAr ? "المقال" : "Article"}
+                                            المقال
                                         </th>
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            {isAr ? "اللغة" : "Lang"}
+                                            القسم
                                         </th>
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            {isAr ? "القسم" : "Category"}
+                                            الحالة
                                         </th>
                                         <th className="px-3 pb-3 text-start font-medium">
-                                            {isAr ? "الحالة" : "Status"}
-                                        </th>
-                                        <th className="px-3 pb-3 text-start font-medium">
-                                            {isAr ? "الترجمة" : "Translation"}
-                                        </th>
-                                        <th className="px-3 pb-3 text-start font-medium">
-                                            {isAr ? "المشاهدات" : "Views"}
+                                            المشاهدات
                                         </th>
                                         <th className="px-3 pb-3 text-end font-medium">
-                                            {isAr ? "إجراءات" : "Actions"}
+                                            إجراءات
                                         </th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y">
-                                    {articles.map((article) => {
-                                        const targetLocale = article.locale === "ar" ? "en" : "ar";
-
-                                        return (
+                                    {articles.map((article) => (
                                             <tr key={article.id} className="hover:bg-muted/40">
                                                 <td className="px-3 py-3.5">
                                                     <div className="flex items-center gap-3">
@@ -263,45 +230,11 @@ export default function DashboardArticlesPage() {
                                                 </td>
 
                                                 <td className="px-3 py-3.5">
-                                                    <Badge variant="outline" className="uppercase">
-                                                        {article.locale}
-                                                    </Badge>
-                                                </td>
-
-                                                <td className="px-3 py-3.5">
                                                     {article.category?.name ?? "-"}
                                                 </td>
 
                                                 <td className="px-3 py-3.5">
                                                     {getStatusBadge(article.status)}
-                                                </td>
-
-                                                <td className="px-3 py-3.5">
-                                                    {article.translation ? (
-                                                        <Link
-                                                            href={`/${locale}/dashboard/articles/${article.translation.id}/edit`}
-                                                            className={buttonVariants({
-                                                                variant: "ghost",
-                                                                size: "sm",
-                                                            })}
-                                                        >
-                                                            <Languages className="me-1.5 h-3.5 w-3.5 text-green-600" />
-                                                            <span className="uppercase">
-                                                                {article.translation.locale}
-                                                            </span>
-                                                        </Link>
-                                                    ) : (
-                                                        <Link
-                                                            href={`/${locale}/dashboard/articles/create?translation_id=${article.id}&locale=${targetLocale}&category_id=${article.category?.id ?? ""}`}
-                                                            className={buttonVariants({
-                                                                variant: "outline",
-                                                                size: "sm",
-                                                            })}
-                                                        >
-                                                            <Plus className="me-1 h-3.5 w-3.5" />
-                                                            {targetLocale.toUpperCase()}
-                                                        </Link>
-                                                    )}
                                                 </td>
 
                                                 <td className="px-3 py-3.5">
@@ -314,7 +247,7 @@ export default function DashboardArticlesPage() {
                                                 <td className="px-3 py-3.5 text-end">
                                                     <div className="inline-flex items-center gap-1">
                                                         <Link
-                                                            href={`/${locale}/dashboard/articles/${article.id}/edit`}
+                                                            href={`/dashboard/articles/${article.id}/edit`}
                                                             className={buttonVariants({
                                                                 variant: "ghost",
                                                                 size: "icon",
@@ -336,8 +269,7 @@ export default function DashboardArticlesPage() {
                                                     </div>
                                                 </td>
                                             </tr>
-                                        );
-                                    })}
+                                    ))}
                                 </tbody>
                             </table>
                         </div>
@@ -352,7 +284,7 @@ export default function DashboardArticlesPage() {
                                 disabled={page <= 1}
                                 onClick={() => setPage((p) => p - 1)}
                             >
-                                {isAr ? "السابق" : "Previous"}
+                                السابق
                             </Button>
                             <span className="text-muted-foreground text-xs">
                                 {meta.current_page} / {meta.last_page}
@@ -363,7 +295,7 @@ export default function DashboardArticlesPage() {
                                 disabled={page >= meta.last_page}
                                 onClick={() => setPage((p) => p + 1)}
                             >
-                                {isAr ? "التالي" : "Next"}
+                                التالي
                             </Button>
                         </div>
                     )}

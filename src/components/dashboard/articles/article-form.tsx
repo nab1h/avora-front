@@ -9,6 +9,7 @@ import {
   useGetCategoriesListQuery,
   useUpdateArticleMutation,
   type AdminArticle,
+  type ArticleFormPayload,
 } from "@/lib/services/articles-api";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,23 +27,31 @@ import { ArrowRight, ImagePlus, Trash2, X } from "lucide-react";
 import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 type Props = {
-  locale: string;
   initialData?: AdminArticle;
-  defaultTranslationId?: string | null;
-  defaultLocale?: "ar" | "en";
-  defaultCategoryId?: string | null;
 };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isValidationErrors(
+  value: unknown
+): value is Record<string, string[]> {
+  return (
+    isRecord(value) &&
+    Object.values(value).every(
+      (messages) =>
+        Array.isArray(messages) &&
+        messages.every((message) => typeof message === "string")
+    )
+  );
+}
+
 export function ArticleForm({
-  locale,
   initialData,
-  defaultTranslationId = null,
-  defaultLocale = "ar",
-  defaultCategoryId = "",
 }: Props) {
   const router = useRouter();
   const isEdit = Boolean(initialData);
-  const isAr = locale === "ar";
 
   const { data: categoriesRes } = useGetCategoriesListQuery();
   const categories = categoriesRes?.data ?? [];
@@ -52,18 +61,10 @@ export function ArticleForm({
   const isSubmitting = isCreating || isUpdating;
 
   // حقول الفورم
-  const [articleLocale, setArticleLocale] = useState<"ar" | "en">(
-    initialData?.locale ?? defaultLocale
-  );
   const [categoryId, setCategoryId] = useState<string>(
     initialData?.category?.id
       ? String(initialData.category.id)
-      : defaultCategoryId ?? ""
-  );
-  const [translationId] = useState<string | null>(
-    initialData?.translation?.id
-      ? String(initialData.translation.id)
-      : defaultTranslationId
+      : ""
   );
   const [title, setTitle] = useState(initialData?.title ?? "");
   const [slug, setSlug] = useState(initialData?.slug ?? "");
@@ -138,10 +139,9 @@ export function ArticleForm({
     e.preventDefault();
     setErrors({});
 
-    const payload = {
+    const payload: ArticleFormPayload = {
       category_id: categoryId,
-      locale: articleLocale,
-      translation_id: translationId,
+      locale: "ar",
       title,
       slug: slug.trim() || undefined,
       excerpt: excerpt.trim() || undefined,
@@ -161,29 +161,25 @@ export function ArticleForm({
     try {
       if (isEdit && initialData) {
         await updateArticle({ id: initialData.id, data: payload }).unwrap();
-        toast.success(
-          isAr ? "تم تحديث المقال بنجاح" : "Article updated successfully"
-        );
+        toast.success("تم تحديث المقال بنجاح");
       } else {
         await createArticle(payload).unwrap();
-        toast.success(
-          isAr ? "تم إضافة المقال بنجاح" : "Article created successfully"
-        );
+        toast.success("تم إضافة المقال بنجاح");
       }
 
-      router.push(`/${locale}/dashboard/articles`);
-    } catch (err: any) {
-      if (err?.status === 422 && err?.data?.errors) {
-        setErrors(err.data.errors);
-        toast.error(
-          isAr
-            ? "يرجى مراجعة الحقول المطلوبة"
-            : "Please fix the validation errors"
-        );
+      router.push("/dashboard/articles");
+    } catch (error: unknown) {
+      const errorRecord = isRecord(error) ? error : {};
+      const errorData = isRecord(errorRecord.data) ? errorRecord.data : {};
+
+      if (errorRecord.status === 422 && isValidationErrors(errorData.errors)) {
+        setErrors(errorData.errors);
+        toast.error("يرجى مراجعة الحقول المطلوبة");
       } else {
         toast.error(
-          err?.data?.message ||
-          (isAr ? "حدث خطأ أثناء الحفظ" : "Failed to save article")
+          typeof errorData.message === "string"
+            ? errorData.message
+            : "حدث خطأ أثناء حفظ المقال"
         );
       }
     }
@@ -195,19 +191,11 @@ export function ArticleForm({
         <Button
           type="button"
           variant="ghost"
-          onClick={() => router.push(`/${locale}/dashboard/articles`)}
+          onClick={() => router.push("/dashboard/articles")}
         >
           <ArrowRight className="me-2 h-4 w-4" />
-          {isAr ? "العودة للمقالات" : "Back to Articles"}
+          العودة للمقالات
         </Button>
-
-        {translationId && !isEdit && (
-          <span className="bg-primary/10 text-primary rounded-md px-3 py-1 text-xs font-medium">
-            {isAr
-              ? `إضافة ترجمة للمقال رقم #${translationId}`
-              : `Adding translation for Article #${translationId}`}
-          </span>
-        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -216,19 +204,19 @@ export function ArticleForm({
           <Card>
             <CardHeader>
               <CardTitle>
-                {isAr ? "محتوى المقال" : "Article Content"}
+                محتوى المقال
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="title">
-                  {isAr ? "عنوان المقال *" : "Title *"}
+                  عنوان المقال *
                 </Label>
                 <Input
                   id="title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  dir={articleLocale === "ar" ? "rtl" : "ltr"}
+                  dir="rtl"
                   required
                 />
                 {errors.title && (
@@ -238,19 +226,13 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <Label htmlFor="slug">
-                  {isAr
-                    ? "الرابط المخصص (Slug - اختياري)"
-                    : "Custom Slug (Optional)"}
+                  الرابط المخصص (اختياري)
                 </Label>
                 <Input
                   id="slug"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
-                  placeholder={
-                    isAr
-                      ? "يُنشأ تلقائياً من العنوان إذا تُرك فارغاً"
-                      : "Auto-generated from title if left empty"
-                  }
+                  placeholder="يُنشأ تلقائياً من العنوان إذا تُرك فارغاً"
                 />
                 {errors.slug && (
                   <p className="text-destructive text-xs">{errors.slug[0]}</p>
@@ -259,29 +241,25 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <Label htmlFor="excerpt">
-                  {isAr ? "مقتطف قصير (Excerpt)" : "Short Excerpt"}
+                  مقتطف قصير
                 </Label>
                 <textarea
                   id="excerpt"
                   rows={3}
                   value={excerpt}
                   onChange={(e) => setExcerpt(e.target.value)}
-                  dir={articleLocale === "ar" ? "rtl" : "ltr"}
+                  dir="rtl"
                   className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label>{isAr ? "محتوى المقال *" : "Content *"}</Label>
+                <Label>محتوى المقال *</Label>
                 <RichTextEditor
                   value={content}
                   onChange={setContent}
-                  defaultDir={articleLocale === "ar" ? "rtl" : "ltr"}
-                  placeholder={
-                    articleLocale === "ar"
-                      ? "ابدأ بكتابة المقال وتنسيق العناوين والصور..."
-                      : "Start writing your article..."
-                  }
+                  defaultDir="rtl"
+                  placeholder="ابدأ بكتابة المقال وتنسيق العناوين والصور..."
                 />
                 {errors.content && (
                   <p className="text-destructive text-xs">{errors.content[0]}</p>
@@ -294,34 +272,28 @@ export function ArticleForm({
           <Card>
             <CardHeader>
               <CardTitle>
-                {isAr
-                  ? "تحسين محركات البحث (SEO) وزر الإجراء (CTA)"
-                  : "SEO & Call to Action"}
+                تحسين محركات البحث وزر الإجراء
               </CardTitle>
               <CardDescription>
-                {isAr
-                  ? "تُستخدم تلقائياً من العنوان والمقتطف إذا تُركت فارغة"
-                  : "Falls back to article title and excerpt if left empty"}
+                تُستخدم تلقائياً بيانات العنوان والمقتطف إذا تُركت فارغة
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="cta_text">
-                    {isAr ? "نص زر الإجراء (CTA Text)" : "CTA Text"}
+                    نص زر الإجراء
                   </Label>
                   <Input
                     id="cta_text"
                     value={ctaText}
                     onChange={(e) => setCtaText(e.target.value)}
-                    placeholder={
-                      isAr ? "اطلب استشارة مجانية" : "Get a free quote"
-                    }
+                    placeholder="اطلب استشارة مجانية"
                   />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="cta_url">
-                    {isAr ? "رابط زر الإجراء (CTA URL)" : "CTA URL"}
+                    رابط زر الإجراء
                   </Label>
                   <Input
                     id="cta_url"
@@ -335,7 +307,7 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label htmlFor="meta_title">Meta Title</Label>
+                  <Label htmlFor="meta_title">عنوان نتائج البحث</Label>
                   <span className="text-muted-foreground text-xs">
                     {metaTitle.length}/70
                   </span>
@@ -350,7 +322,7 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label htmlFor="meta_description">Meta Description</Label>
+                  <Label htmlFor="meta_description">وصف نتائج البحث</Label>
                   <span className="text-muted-foreground text-xs">
                     {metaDescription.length}/160
                   </span>
@@ -368,36 +340,18 @@ export function ArticleForm({
           </Card>
         </div>
 
-        {/* العمود الجانبي: النشر، اللغة، القسم، الصورة */}
+        {/* العمود الجانبي: النشر، القسم، الصورة */}
         <div className="space-y-6">
           <Card>
             <CardHeader>
               <CardTitle>
-                {isAr ? "إعدادات النشر" : "Publish Settings"}
+                إعدادات النشر
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="locale">
-                  {isAr ? "لغة المقال *" : "Article Language *"}
-                </Label>
-                <select
-                  id="locale"
-                  value={articleLocale}
-                  onChange={(e) =>
-                    setArticleLocale(e.target.value as "ar" | "en")
-                  }
-                  disabled={Boolean(translationId && !isEdit)}
-                  className="border-input bg-background flex h-10 w-full rounded-md border px-3 py-2 text-sm"
-                >
-                  <option value="ar">العربية (AR)</option>
-                  <option value="en">English (EN)</option>
-                </select>
-              </div>
-
-              <div className="space-y-2">
                 <Label htmlFor="category_id">
-                  {isAr ? "القسم *" : "Category *"}
+                  القسم *
                 </Label>
                 <select
                   id="category_id"
@@ -407,7 +361,7 @@ export function ArticleForm({
                   className="border-input bg-background flex h-10 w-full rounded-md border px-3 py-2 text-sm"
                 >
                   <option value="">
-                    {isAr ? "-- اختر القسم --" : "-- Select Category --"}
+                    -- اختر القسم --
                   </option>
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -424,7 +378,7 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <Label htmlFor="status">
-                  {isAr ? "حالة النشر *" : "Status *"}
+                  حالة النشر *
                 </Label>
                 <select
                   id="status"
@@ -436,12 +390,12 @@ export function ArticleForm({
                   }
                   className="border-input bg-background flex h-10 w-full rounded-md border px-3 py-2 text-sm"
                 >
-                  <option value="draft">{isAr ? "مسودة (Draft)" : "Draft"}</option>
+                  <option value="draft">مسودة</option>
                   <option value="published">
-                    {isAr ? "منشور (Published)" : "Published"}
+                    منشور
                   </option>
                   <option value="scheduled">
-                    {isAr ? "مجدول (Scheduled)" : "Scheduled"}
+                    مجدول
                   </option>
                 </select>
               </div>
@@ -449,7 +403,7 @@ export function ArticleForm({
               {status === "scheduled" && (
                 <div className="space-y-2">
                   <Label htmlFor="published_at">
-                    {isAr ? "تاريخ ووقت النشر *" : "Publish Date & Time *"}
+                    تاريخ ووقت النشر *
                   </Label>
                   <Input
                     id="published_at"
@@ -473,7 +427,7 @@ export function ArticleForm({
                   onCheckedChange={(checked) => setIsFeatured(Boolean(checked))}
                 />
                 <Label htmlFor="is_featured" className="cursor-pointer">
-                  {isAr ? "تثبيت كمقال مميز (Featured)" : "Featured Article"}
+                  تثبيت كمقال مميز
                 </Label>
               </div>
 
@@ -481,18 +435,12 @@ export function ArticleForm({
                 {isSubmitting ? (
                   <>
                     <Spinner className="me-2" />
-                    {isAr ? "جاري الحفظ..." : "Saving..."}
+                    جاري الحفظ...
                   </>
                 ) : isEdit ? (
-                  isAr ? (
-                    "حفظ التعديلات"
-                  ) : (
-                    "Update Article"
-                  )
-                ) : isAr ? (
-                  "نشر / حفظ المقال"
+                  "حفظ التعديلات"
                 ) : (
-                  "Save Article"
+                  "نشر / حفظ المقال"
                 )}
               </Button>
             </CardContent>
@@ -502,7 +450,7 @@ export function ArticleForm({
           <Card>
             <CardHeader>
               <CardTitle>
-                {isAr ? "صورة الغلاف" : "Featured Image"}
+                صورة الغلاف
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -510,7 +458,7 @@ export function ArticleForm({
                 <div className="relative overflow-hidden rounded-lg border">
                   <img
                     src={imagePreview}
-                    alt="Preview"
+                    alt="معاينة الصورة"
                     className="aspect-video w-full object-cover"
                   />
                   <Button
@@ -527,7 +475,7 @@ export function ArticleForm({
                 <label className="hover:bg-muted/50 flex aspect-video cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed text-sm">
                   <ImagePlus className="text-muted-foreground mb-2 h-6 w-6" />
                   <span className="text-muted-foreground">
-                    {isAr ? "اختر صورة (JPG, PNG, WebP)" : "Choose an image"}
+                    اختر صورة (JPG, PNG, WebP)
                   </span>
                   <input
                     type="file"
@@ -548,7 +496,7 @@ export function ArticleForm({
           {/* التاجات */}
           <Card>
             <CardHeader>
-              <CardTitle>{isAr ? "الوسوم (Tags)" : "Tags"}</CardTitle>
+              <CardTitle>الوسوم</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex gap-2">
@@ -556,7 +504,7 @@ export function ArticleForm({
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagKeyDown}
-                  placeholder={isAr ? "اكتب واضغط Enter" : "Type & press Enter"}
+                  placeholder="اكتب واضغط إدخال"
                 />
                 <Button type="button" variant="secondary" onClick={addTag}>
                   +

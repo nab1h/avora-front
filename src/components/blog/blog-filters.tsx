@@ -9,14 +9,12 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { BlogCategory } from "@/types/blog";
 
 type Props = {
-  locale: string;
   categories: BlogCategory[];
 };
 
-export function BlogFilters({ locale, categories }: Props) {
+export function BlogFilters({ categories }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const isAr = locale === "ar";
 
   const activeCategory = searchParams.get("category") ?? "";
   const activeTag = searchParams.get("tag") ?? "";
@@ -38,7 +36,7 @@ export function BlogFilters({ locale, categories }: Props) {
     });
 
     const query = params.toString();
-    router.push(`/${locale}/blog${query ? `?${query}` : ""}`);
+    router.push(`/blog${query ? `?${query}` : ""}`);
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -54,8 +52,8 @@ export function BlogFilters({ locale, categories }: Props) {
           <Input
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            placeholder={isAr ? "ابحث في المقالات..." : "Search articles..."}
-            aria-label={isAr ? "ابحث في المقالات" : "Search articles"}
+            placeholder="ابحث في المقالات..."
+            aria-label="ابحث في المقالات"
             className="h-12 rounded-xl bg-background ps-10 pe-10"
           />
           {searchValue && (
@@ -66,22 +64,22 @@ export function BlogFilters({ locale, categories }: Props) {
                 updateParams({ search: null });
               }}
               className="text-muted-foreground hover:text-foreground absolute inset-y-0 end-3 flex items-center"
-              aria-label={isAr ? "مسح البحث" : "Clear search"}
+              aria-label="مسح البحث"
             >
               <X className="h-4 w-4" />
             </button>
           )}
         </div>
-        <Button type="submit" className="h-12 rounded-xl px-5" aria-label={isAr ? "بحث" : "Search"}>
+        <Button type="submit" className="h-12 rounded-xl px-5" aria-label="بحث">
           <Search className="size-4" />
-          <span className="hidden sm:inline">{isAr ? "ابحث" : "Search"}</span>
+          <span className="hidden sm:inline">ابحث</span>
         </Button>
       </form>
 
       <div className="flex flex-col gap-3">
         <div className="text-muted-foreground flex items-center gap-2 text-xs font-semibold">
           <SlidersHorizontal className="size-3.5" />
-          {isAr ? "تصفّح حسب التصنيف" : "Browse by category"}
+          تصفّح حسب التصنيف
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -91,7 +89,7 @@ export function BlogFilters({ locale, categories }: Props) {
             className="rounded-full"
             onClick={() => updateParams({ category: null })}
           >
-            {isAr ? "الكل" : "All"}
+            الكل
           </Button>
 
           {categories.map((cat) => (
@@ -122,7 +120,7 @@ export function BlogFilters({ locale, categories }: Props) {
               <button
                 type="button"
                 onClick={() => updateParams({ tag: null })}
-                aria-label={isAr ? "إزالة الوسم" : "Remove tag"}
+                aria-label="إزالة الوسم"
                 className="rounded-full p-0.5 hover:bg-background/70"
               >
                 <X className="size-3" />

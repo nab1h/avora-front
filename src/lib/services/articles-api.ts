@@ -53,7 +53,6 @@ export type AdminArticle = {
 export type AdminArticlesParams = {
   page?: number;
   per_page?: number;
-  locale?: string;
   status?: string;
   category_id?: string;
   search?: string;
@@ -61,8 +60,7 @@ export type AdminArticlesParams = {
 
 export type ArticleFormPayload = {
   category_id: string | number;
-  locale: "ar" | "en";
-  translation_id?: string | number | null;
+  locale: "ar";
   title: string;
   slug?: string;
   excerpt?: string;
@@ -90,15 +88,12 @@ function buildArticleFormData(
   }
 
   formData.append("category_id", String(data.category_id));
-  formData.append("locale", data.locale);
+  formData.append("locale", "ar");
   formData.append("title", data.title);
   formData.append("content", data.content);
   formData.append("status", data.status);
   formData.append("is_featured", data.is_featured ? "1" : "0");
 
-  if (data.translation_id) {
-    formData.append("translation_id", String(data.translation_id));
-  }
   if (data.slug) formData.append("slug", data.slug);
   if (data.excerpt) formData.append("excerpt", data.excerpt);
   if (data.published_at) formData.append("published_at", data.published_at);
@@ -126,7 +121,10 @@ function buildArticleFormData(
 export const articlesApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getCategoriesList: builder.query<{ data: CategoryOption[] }, void>({
-      query: () => "/categories",
+      query: () => ({
+        url: "/categories",
+        headers: { "Accept-Language": "ar" },
+      }),
     }),
 
     getAdminArticles: builder.query<
@@ -143,7 +141,8 @@ export const articlesApi = api.injectEndpoints({
     >({
       query: (params) => ({
         url: "/admin/articles",
-        params: params || undefined,
+        params: { ...(params || {}), locale: "ar" },
+        headers: { "Accept-Language": "ar" },
       }),
       providesTags: (result) =>
         result
@@ -158,7 +157,10 @@ export const articlesApi = api.injectEndpoints({
     }),
 
     getAdminArticle: builder.query<{ data: AdminArticle }, string | number>({
-      query: (id) => `/admin/articles/${id}`,
+      query: (id) => ({
+        url: `/admin/articles/${id}`,
+        headers: { "Accept-Language": "ar" },
+      }),
       providesTags: (_result, _error, id) => [{ type: "Articles", id }],
     }),
 
@@ -213,7 +215,8 @@ export const articlesApi = api.injectEndpoints({
     >({
       query: (params) => ({
         url: "/admin/articles/trashed",
-        params: params || undefined,
+        params: { ...(params || {}), locale: "ar" },
+        headers: { "Accept-Language": "ar" },
       }),
       providesTags: [{ type: "Articles", id: "TRASHED" }],
     }),

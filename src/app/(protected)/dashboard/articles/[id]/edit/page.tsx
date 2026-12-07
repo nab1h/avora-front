@@ -6,7 +6,7 @@ import { ArticleForm } from "@/components/dashboard/articles/article-form";
 import { Spinner } from "@/components/ui/spinner";
 
 export default function EditArticlePage() {
-  const { locale, id } = useParams<{ locale: string; id: string }>();
+  const { id } = useParams<{ id: string }>();
   const { data, isLoading, isError } = useGetAdminArticleQuery(id);
 
   if (isLoading) {
@@ -17,10 +17,10 @@ export default function EditArticlePage() {
     );
   }
 
-  if (isError || !data?.data) {
+  if (isError || !data?.data || data.data.locale !== "ar") {
     return (
       <div className="text-destructive py-12 text-center">
-        {locale === "ar" ? "المقال غير موجود" : "Article not found"}
+        المقال غير موجود
       </div>
     );
   }
@@ -28,10 +28,10 @@ export default function EditArticlePage() {
   return (
     <div className="space-y-6 p-4 md:p-6">
       <h1 className="text-2xl font-bold">
-        {locale === "ar" ? "تعديل المقال" : "Edit Article"}
+        تعديل المقال
       </h1>
 
-      <ArticleForm locale={locale} initialData={data.data} />
+      <ArticleForm initialData={data.data} />
     </div>
   );
 }

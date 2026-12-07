@@ -54,7 +54,7 @@ export default async function HomePage() {
 				</Link>
 			</div>
 		</section>
-		<TrendingArticlesSection locale={locale} />
+		<TrendingArticlesSection />
 	</div>
 	);
 }

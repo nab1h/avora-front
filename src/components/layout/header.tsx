@@ -6,7 +6,7 @@ import { Fragment } from 'react'
 import { usePathname } from 'next/navigation'
 
 // Third-party Imports
-import { LanguagesIcon } from 'lucide-react'
+import { ChevronLeft, LanguagesIcon } from 'lucide-react'
 
 // Component Imports
 
@@ -26,30 +26,24 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 import LanguageDropdown from '../shared/LanguageDropdown'
 import { ModeToggle } from '../mode-toggle'
 import ProfileDropdown from '../shared/ProfileDropdown'
-<<<<<<< HEAD
-=======
-import { LanguageSwitcher } from '../language-switcher'
 import { useGetAdminArticleQuery } from '@/lib/services/articles-api'
->>>>>>> 143dcf9 (articles ar & en)
+
 
 const Header = () => {
   const pathname = usePathname()
-
-<<<<<<< HEAD
   const segments = pathname.split('/').filter(Boolean)
-=======
-  const segments = pathname.split('/').filter(Boolean).filter(segment => segment !== locale)
+  const articlesIndex = segments.lastIndexOf('articles')
   const articleId =
-    segments.length === 4 &&
-    segments[0] === 'dashboard' &&
-    segments[1] === 'articles' &&
-    segments[3] === 'edit'
-      ? segments[2]
-      : null
+    articlesIndex >= 0 &&
+    segments[articlesIndex + 1] &&
+    segments[articlesIndex + 2] === 'edit' &&
+    /^\d+$/.test(segments[articlesIndex + 1])
+      ? segments[articlesIndex + 1]
+      : undefined
   const { data: articleResponse } = useGetAdminArticleQuery(articleId ?? '', {
     skip: !articleId,
   })
->>>>>>> 143dcf9 (articles ar & en)
+
 
   return (
     <header className='bg-card sticky top-0 z-50 border-b'>
@@ -61,7 +55,6 @@ const Header = () => {
             <BreadcrumbList>
               {segments.map((segment, index) => {
                 const isLast = index === segments.length - 1
-<<<<<<< HEAD
                 const breadcrumbLabels: Record<string, string> = {
                   dashboard: 'لوحة التحكم',
                   profile: 'الملف الشخصي',
@@ -79,17 +72,14 @@ const Header = () => {
                   'site-scripts': 'سكريبتات الموقع',
                   contents: 'الصفحات',
                   seo: 'تحسين محركات البحث',
+                  articles: 'المقالات',
+                  edit: 'تعديل المقال',
+                  create: 'إنشاء مقال',
                 }
-                const label = breadcrumbLabels[segment] ?? segment
-=======
-                const fallbackLabel = segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
                 const label =
-                  segment === articleId && articleResponse?.data.title
-                    ? articleResponse.data.title
-                    : t.has(segment)
-                      ? t(segment)
-                      : fallbackLabel
->>>>>>> 143dcf9 (articles ar & en)
+                  segment === articleId
+                    ? articleResponse?.data.title ?? segment
+                    : breadcrumbLabels[segment] ?? segment
                 const href = '/' + segments.slice(0, index + 1).join('/')
 
                 return (
@@ -97,7 +87,11 @@ const Header = () => {
                     <BreadcrumbItem>
                       {isLast ? <BreadcrumbPage>{label}</BreadcrumbPage> : <BreadcrumbLink>{label}</BreadcrumbLink>}
                     </BreadcrumbItem>
-                    {!isLast && <BreadcrumbSeparator />}
+                    {!isLast && (
+                      <BreadcrumbSeparator>
+                        <ChevronLeft />
+                      </BreadcrumbSeparator>
+                    )}
                   </Fragment>
                 )
               })}

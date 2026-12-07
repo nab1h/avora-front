@@ -5,18 +5,17 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Check, Share2 } from "lucide-react";
 
-export function CopyLinkButton({ locale }: { locale: string }) {
+export function CopyLinkButton() {
   const [copied, setCopied] = useState(false);
-  const isAr = locale === "ar";
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      toast.success(isAr ? "تم نسخ رابط المقال" : "Article link copied");
+      toast.success("تم نسخ رابط المقال");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error(isAr ? "تعذر نسخ الرابط" : "Failed to copy link");
+      toast.error("تعذر نسخ الرابط");
     }
   };
 
@@ -27,7 +26,7 @@ export function CopyLinkButton({ locale }: { locale: string }) {
       ) : (
         <Share2 className="me-1.5 h-4 w-4" />
       )}
-      {isAr ? "مشاركة" : "Share"}
+      مشاركة
     </Button>
   );
 }
