@@ -22,6 +22,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 import { ModeToggle } from '../mode-toggle'
 import ProfileDropdown from '../shared/ProfileDropdown'
 import { LanguageSwitcher } from '../language-switcher'
+import { useGetAdminArticleQuery } from '@/lib/services/articles-api'
 
 const Header = () => {
   const pathname = usePathname()
@@ -29,6 +30,16 @@ const Header = () => {
   const t = useTranslations('breadcrumb')
 
   const segments = pathname.split('/').filter(Boolean).filter(segment => segment !== locale)
+  const articleId =
+    segments.length === 4 &&
+    segments[0] === 'dashboard' &&
+    segments[1] === 'articles' &&
+    segments[3] === 'edit'
+      ? segments[2]
+      : null
+  const { data: articleResponse } = useGetAdminArticleQuery(articleId ?? '', {
+    skip: !articleId,
+  })
 
   return (
     <header className='bg-card sticky top-0 z-50 border-b'>
@@ -41,7 +52,12 @@ const Header = () => {
               {segments.map((segment, index) => {
                 const isLast = index === segments.length - 1
                 const fallbackLabel = segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
-                const label = t.has(segment) ? t(segment) : fallbackLabel
+                const label =
+                  segment === articleId && articleResponse?.data.title
+                    ? articleResponse.data.title
+                    : t.has(segment)
+                      ? t(segment)
+                      : fallbackLabel
                 const href = '/' + segments.slice(0, index + 1).join('/')
 
                 return (

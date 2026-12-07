@@ -10,6 +10,7 @@ import {
   useUpdateWebsiteSettingMutation,
   type SettingField,
 } from '@/lib/services/settings-api';
+import { getPublicAssetUrl } from '@/lib/services/public-assets';
 
 const brandingFields = [
   { key: 'site_logo', label: 'siteLogo', description: 'siteLogoDescription' },
@@ -19,25 +20,8 @@ const brandingFields = [
   { key: 'site_maskable_icon', label: 'maskableIcon', description: 'maskableIconDescription' },
 ] as const;
 
-const storageUrl = (
-  process.env.NEXT_PUBLIC_STORAGE_URL ??
-  `${process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') ?? 'http://localhost:8000'}/storage`
-).replace(/\/+$/, '');
-
 function getBrandingImageUrl(image: string) {
-  const imageUrl = /^https?:\/\//i.test(image)
-    ? image
-    : `${storageUrl}/${image.replace(/^\/+/, '').replace(/^storage\/+/, '')}`;
-
-  try {
-    const url = new URL(imageUrl);
-    if (!url.port && ['localhost', '127.0.0.1'].includes(url.hostname)) {
-      url.host = new URL(storageUrl).host;
-    }
-    return url.toString();
-  } catch {
-    return imageUrl;
-  }
+  return getPublicAssetUrl(image) ?? '';
 }
 
 export default function BrandingSettingsPage() {

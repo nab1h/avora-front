@@ -405,7 +405,9 @@
     "login": "Login",
     "register": "Register",
     "forgot-password": "Forgot Password",
-    "reset-password": "Reset Password"
+    "reset-password": "Reset Password",
+    "articles": "Articles",
+    "edit": "Edit"
   },
   "users": {
     "Users": "Users",

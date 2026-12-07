@@ -33,6 +33,7 @@ export const api = createApi({
     "SeoPage",
     "SiteScripts",
     "Analytics",
+    "Articles",
   ],
 
   endpoints: (builder) => ({
