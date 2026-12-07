@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import {
-  AlignRight,
+  AlignLeft,
   Bold,
   Globe,
   Heading2,
@@ -37,7 +37,7 @@ import {
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
     textDirection: {
-      setTextDirection: (direction: "rtl") => ReturnType;
+      setTextDirection: (direction: "ltr") => ReturnType;
     };
   }
 }
@@ -66,7 +66,7 @@ const TextDirection = Extension.create({
   addCommands() {
     return {
       setTextDirection:
-        (direction: "rtl") =>
+        (direction: "ltr") =>
         ({ commands }) => {
           const types = [
             "heading",
@@ -86,15 +86,15 @@ const TextDirection = Extension.create({
 type Props = {
   value: string;
   onChange: (html: string) => void;
-  defaultDir?: "rtl";
+  defaultDir?: "ltr";
   placeholder?: string;
 };
 
 export function RichTextEditor({
   value,
   onChange,
-  defaultDir = "rtl",
-  placeholder = "اكتب محتوى المقال هنا...",
+  defaultDir = "ltr",
+  placeholder = "Write your article content here...",
 }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploadImage, { isLoading: isUploading }] =
@@ -159,7 +159,7 @@ export function RichTextEditor({
 
   const handleSetLink = () => {
     const previousUrl = editor.getAttributes("link").href ?? "";
-    const url = window.prompt("أدخل الرابط:", previousUrl);
+    const url = window.prompt("Enter the link:", previousUrl);
     if (url === null) return;
 
     if (url.trim() === "") {
@@ -180,7 +180,7 @@ export function RichTextEditor({
     if (!file) return;
 
     const altText =
-      window.prompt("وصف الصورة لتحسين ظهورها في نتائج البحث:", file.name) ||
+      window.prompt("Describe the image for search engines:", file.name) ||
       file.name;
 
     try {
@@ -188,19 +188,19 @@ export function RichTextEditor({
       const imageUrl = getPublicAssetUrl(res.url);
       if (!imageUrl) throw new Error("Image upload returned an empty URL");
       editor.chain().focus().setImage({ src: imageUrl, alt: altText }).run();
-      toast.success("تم رفع وإدراج الصورة بنجاح");
+      toast.success("Image uploaded and inserted successfully");
     } catch {
-      toast.error("فشل رفع الصورة، تأكد أن الحجم أقل من 2MB");
+      toast.error("Image upload failed. Make sure the file is under 2 MB.");
     } finally {
       e.target.value = "";
     }
   };
 
   const handleImageByUrl = () => {
-    const url = window.prompt("أدخل رابط الصورة المباشر:");
+    const url = window.prompt("Enter the direct image URL:");
     if (!url || !url.trim()) return;
 
-    const altText = window.prompt("وصف الصورة (Alt Text):", "") || "";
+    const altText = window.prompt("Describe the image:", "") || "";
     editor
       .chain()
       .focus()
@@ -210,7 +210,7 @@ export function RichTextEditor({
 
   return (
     <div className="border-input bg-background overflow-hidden rounded-md border">
-      {/* شريط الأدوات */}
+      {/* Toolbar */}
       <div className="bg-muted/40 flex flex-wrap items-center gap-1 border-b p-2">
         <Button
           type="button"
@@ -221,7 +221,7 @@ export function RichTextEditor({
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 2 }).run()
           }
-          title="عنوان رئيسي H2"
+          title="Heading H2"
         >
           <Heading2 className="h-4 w-4" />
         </Button>
@@ -235,7 +235,7 @@ export function RichTextEditor({
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 3 }).run()
           }
-          title="عنوان فرعي H3"
+          title="Heading H3"
         >
           <Heading3 className="h-4 w-4" />
         </Button>
@@ -247,7 +247,7 @@ export function RichTextEditor({
           variant={editor.isActive("bold") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          title="عريض"
+          title="Bold"
         >
           <Bold className="h-4 w-4" />
         </Button>
@@ -257,7 +257,7 @@ export function RichTextEditor({
           variant={editor.isActive("italic") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          title="مائل"
+          title="Italic"
         >
           <Italic className="h-4 w-4" />
         </Button>
@@ -267,7 +267,7 @@ export function RichTextEditor({
           variant={editor.isActive("underline") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleUnderline().run()}
-          title="تسطير"
+          title="Underline"
         >
           <UnderlineIcon className="h-4 w-4" />
         </Button>
@@ -279,7 +279,7 @@ export function RichTextEditor({
           variant={editor.isActive("bulletList") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          title="قائمة نقطية"
+          title="Bulleted list"
         >
           <List className="h-4 w-4" />
         </Button>
@@ -289,7 +289,7 @@ export function RichTextEditor({
           variant={editor.isActive("orderedList") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          title="قائمة رقمية"
+          title="Numbered list"
         >
           <ListOrdered className="h-4 w-4" />
         </Button>
@@ -299,20 +299,20 @@ export function RichTextEditor({
           variant={editor.isActive("blockquote") ? "secondary" : "ghost"}
           size="icon"
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
-          title="اقتباس"
+          title="Quote"
         >
           <Quote className="h-4 w-4" />
         </Button>
 
         <div className="bg-border mx-1 h-5 w-px" />
 
-        {/* الروابط */}
+        {/* Links */}
         <Button
           type="button"
           variant={editor.isActive("link") ? "secondary" : "ghost"}
           size="icon"
           onClick={handleSetLink}
-          title="إضافة رابط"
+          title="Add link"
         >
           <Link2 className="h-4 w-4" />
         </Button>
@@ -323,31 +323,31 @@ export function RichTextEditor({
             variant="ghost"
             size="icon"
             onClick={() => editor.chain().focus().unsetLink().run()}
-            title="حذف الرابط"
+            title="Remove link"
           >
             <Link2Off className="h-4 w-4" />
           </Button>
         )}
 
-        {/* رفع صورة من الجهاز */}
+        {/* Upload an image from this device */}
         <Button
           type="button"
           variant="ghost"
           size="icon"
           disabled={isUploading}
           onClick={() => fileInputRef.current?.click()}
-          title="رفع صورة من الجهاز"
+          title="Upload image"
         >
           {isUploading ? <Spinner /> : <ImagePlus className="h-4 w-4" />}
         </Button>
 
-        {/* إضافة صورة برابط */}
+        {/* Add an image by URL */}
         <Button
           type="button"
           variant="ghost"
           size="icon"
           onClick={handleImageByUrl}
-          title="إدراج صورة برابط"
+          title="Insert image by URL"
         >
           <Globe className="h-4 w-4" />
         </Button>
@@ -362,27 +362,27 @@ export function RichTextEditor({
 
         <div className="bg-border mx-1 h-5 w-px" />
 
-        {/* اتجاه الفقرة */}
+        {/* Paragraph direction */}
         <Button
           type="button"
-          variant={editor.isActive({ dir: "rtl" }) ? "secondary" : "ghost"}
+          variant={editor.isActive({ dir: "ltr" }) ? "secondary" : "ghost"}
           size="icon"
-          onClick={() => editor.chain().focus().setTextDirection("rtl").run()}
-          title="اتجاه عربي (RTL)"
+          onClick={() => editor.chain().focus().setTextDirection("ltr").run()}
+          title="Left-to-right text"
         >
-          <AlignRight className="h-4 w-4" />
+          <AlignLeft className="h-4 w-4" />
         </Button>
 
         <div className="bg-border mx-1 h-5 w-px" />
 
-        {/* تراجع وإعادة */}
+        {/* Undo and redo */}
         <Button
           type="button"
           variant="ghost"
           size="icon"
           disabled={!editor.can().undo()}
           onClick={() => editor.chain().focus().undo().run()}
-          title="تراجع"
+          title="Undo"
         >
           <Undo className="h-4 w-4" />
         </Button>
@@ -393,7 +393,7 @@ export function RichTextEditor({
           size="icon"
           disabled={!editor.can().redo()}
           onClick={() => editor.chain().focus().redo().run()}
-          title="إعادة"
+          title="Redo"
         >
           <Redo className="h-4 w-4" />
         </Button>

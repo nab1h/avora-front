@@ -23,7 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
-import { ArrowRight, ImagePlus, Trash2, X } from "lucide-react";
+import { ArrowLeft, ImagePlus, Trash2, X } from "lucide-react";
 import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 type Props = {
@@ -60,7 +60,7 @@ export function ArticleForm({
   const [updateArticle, { isLoading: isUpdating }] = useUpdateArticleMutation();
   const isSubmitting = isCreating || isUpdating;
 
-  // حقول الفورم
+  // Form fields
   const [categoryId, setCategoryId] = useState<string>(
     initialData?.category?.id
       ? String(initialData.category.id)
@@ -90,20 +90,20 @@ export function ArticleForm({
     initialData?.seo?.meta_description ?? ""
   );
 
-  // التاجات
+  // Tags
   const [tags, setTags] = useState<string[]>(
     initialData?.tags?.map((t) => t.name) ?? []
   );
   const [tagInput, setTagInput] = useState("");
 
-  // الصورة
+  // Featured image
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(
     getPublicAssetUrl(initialData?.featured_image)
   );
   const [removeImage, setRemoveImage] = useState(false);
 
-  // أخطاء Validation من Laravel
+  // Laravel validation errors
   const [errors, setErrors] = useState<Record<string, string[]>>({});
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -141,7 +141,7 @@ export function ArticleForm({
 
     const payload: ArticleFormPayload = {
       category_id: categoryId,
-      locale: "ar",
+      locale: "en",
       title,
       slug: slug.trim() || undefined,
       excerpt: excerpt.trim() || undefined,
@@ -161,10 +161,10 @@ export function ArticleForm({
     try {
       if (isEdit && initialData) {
         await updateArticle({ id: initialData.id, data: payload }).unwrap();
-        toast.success("تم تحديث المقال بنجاح");
+        toast.success("Article updated successfully");
       } else {
         await createArticle(payload).unwrap();
-        toast.success("تم إضافة المقال بنجاح");
+        toast.success("Article created successfully");
       }
 
       router.push("/dashboard/articles");
@@ -174,49 +174,49 @@ export function ArticleForm({
 
       if (errorRecord.status === 422 && isValidationErrors(errorData.errors)) {
         setErrors(errorData.errors);
-        toast.error("يرجى مراجعة الحقول المطلوبة");
+        toast.error("Please review the required fields");
       } else {
         toast.error(
           typeof errorData.message === "string"
             ? errorData.message
-            : "حدث خطأ أثناء حفظ المقال"
+            : "An error occurred while saving the article"
         );
       }
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form dir="ltr" onSubmit={handleSubmit} className="space-y-6">
       <div className="flex items-center justify-between">
         <Button
           type="button"
           variant="ghost"
           onClick={() => router.push("/dashboard/articles")}
         >
-          <ArrowRight className="me-2 h-4 w-4" />
-          العودة للمقالات
+          <ArrowLeft className="me-2 h-4 w-4" />
+          Back to Articles
         </Button>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* العمود الرئيسي: المحتوى والـ SEO */}
+        {/* Main column: content and SEO */}
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader>
               <CardTitle>
-                محتوى المقال
+                Article Content
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="title">
-                  عنوان المقال *
+                  Article Title *
                 </Label>
                 <Input
                   id="title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  dir="rtl"
+                  dir="ltr"
                   required
                 />
                 {errors.title && (
@@ -226,13 +226,13 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <Label htmlFor="slug">
-                  الرابط المخصص (اختياري)
+                  Custom URL slug (optional)
                 </Label>
                 <Input
                   id="slug"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
-                  placeholder="يُنشأ تلقائياً من العنوان إذا تُرك فارغاً"
+                  placeholder="Generated from the title if left blank"
                 />
                 {errors.slug && (
                   <p className="text-destructive text-xs">{errors.slug[0]}</p>
@@ -241,25 +241,25 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <Label htmlFor="excerpt">
-                  مقتطف قصير
+                  Short Excerpt
                 </Label>
                 <textarea
                   id="excerpt"
                   rows={3}
                   value={excerpt}
                   onChange={(e) => setExcerpt(e.target.value)}
-                  dir="rtl"
+                  dir="ltr"
                   className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label>محتوى المقال *</Label>
+                <Label>Article Content *</Label>
                 <RichTextEditor
                   value={content}
                   onChange={setContent}
-                  defaultDir="rtl"
-                  placeholder="ابدأ بكتابة المقال وتنسيق العناوين والصور..."
+                  defaultDir="ltr"
+                  placeholder="Start writing your article and add headings and images..."
                 />
                 {errors.content && (
                   <p className="text-destructive text-xs">{errors.content[0]}</p>
@@ -272,28 +272,28 @@ export function ArticleForm({
           <Card>
             <CardHeader>
               <CardTitle>
-                تحسين محركات البحث وزر الإجراء
+                Search Engine Optimization and Call to Action
               </CardTitle>
               <CardDescription>
-                تُستخدم تلقائياً بيانات العنوان والمقتطف إذا تُركت فارغة
+                Automatically uses the title and excerpt when left blank
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="cta_text">
-                    نص زر الإجراء
+                    Call-to-action text
                   </Label>
                   <Input
                     id="cta_text"
                     value={ctaText}
                     onChange={(e) => setCtaText(e.target.value)}
-                    placeholder="اطلب استشارة مجانية"
+                    placeholder="Request a free consultation"
                   />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="cta_url">
-                    رابط زر الإجراء
+                    Call-to-action URL
                   </Label>
                   <Input
                     id="cta_url"
@@ -307,7 +307,7 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label htmlFor="meta_title">عنوان نتائج البحث</Label>
+                  <Label htmlFor="meta_title">Search Result Title</Label>
                   <span className="text-muted-foreground text-xs">
                     {metaTitle.length}/70
                   </span>
@@ -322,7 +322,7 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label htmlFor="meta_description">وصف نتائج البحث</Label>
+                  <Label htmlFor="meta_description">Search Result Description</Label>
                   <span className="text-muted-foreground text-xs">
                     {metaDescription.length}/160
                   </span>
@@ -340,18 +340,18 @@ export function ArticleForm({
           </Card>
         </div>
 
-        {/* العمود الجانبي: النشر، القسم، الصورة */}
+        {/* Sidebar: publishing, category, image */}
         <div className="space-y-6">
           <Card>
             <CardHeader>
               <CardTitle>
-                إعدادات النشر
+                Publishing Settings
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="category_id">
-                  القسم *
+                  Category *
                 </Label>
                 <select
                   id="category_id"
@@ -361,7 +361,7 @@ export function ArticleForm({
                   className="border-input bg-background flex h-10 w-full rounded-md border px-3 py-2 text-sm"
                 >
                   <option value="">
-                    -- اختر القسم --
+                    -- Select a category --
                   </option>
                   {categories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -378,7 +378,7 @@ export function ArticleForm({
 
               <div className="space-y-2">
                 <Label htmlFor="status">
-                  حالة النشر *
+                  Publishing Status *
                 </Label>
                 <select
                   id="status"
@@ -390,12 +390,12 @@ export function ArticleForm({
                   }
                   className="border-input bg-background flex h-10 w-full rounded-md border px-3 py-2 text-sm"
                 >
-                  <option value="draft">مسودة</option>
+                  <option value="draft">Draft</option>
                   <option value="published">
-                    منشور
+                    Published
                   </option>
                   <option value="scheduled">
-                    مجدول
+                    Scheduled
                   </option>
                 </select>
               </div>
@@ -403,7 +403,7 @@ export function ArticleForm({
               {status === "scheduled" && (
                 <div className="space-y-2">
                   <Label htmlFor="published_at">
-                    تاريخ ووقت النشر *
+                    Publication date and time *
                   </Label>
                   <Input
                     id="published_at"
@@ -427,7 +427,7 @@ export function ArticleForm({
                   onCheckedChange={(checked) => setIsFeatured(Boolean(checked))}
                 />
                 <Label htmlFor="is_featured" className="cursor-pointer">
-                  تثبيت كمقال مميز
+                  Feature this article
                 </Label>
               </div>
 
@@ -435,22 +435,22 @@ export function ArticleForm({
                 {isSubmitting ? (
                   <>
                     <Spinner className="me-2" />
-                    جاري الحفظ...
+                    Saving...
                   </>
                 ) : isEdit ? (
-                  "حفظ التعديلات"
+                  "Save changes"
                 ) : (
-                  "نشر / حفظ المقال"
+                  "Publish / Save article"
                 )}
               </Button>
             </CardContent>
           </Card>
 
-          {/* الصورة البارزة */}
+          {/* Featured image */}
           <Card>
             <CardHeader>
               <CardTitle>
-                صورة الغلاف
+                Cover Image
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -458,7 +458,7 @@ export function ArticleForm({
                 <div className="relative overflow-hidden rounded-lg border">
                   <img
                     src={imagePreview}
-                    alt="معاينة الصورة"
+                    alt="Image preview"
                     className="aspect-video w-full object-cover"
                   />
                   <Button
@@ -475,7 +475,7 @@ export function ArticleForm({
                 <label className="hover:bg-muted/50 flex aspect-video cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed text-sm">
                   <ImagePlus className="text-muted-foreground mb-2 h-6 w-6" />
                   <span className="text-muted-foreground">
-                    اختر صورة (JPG, PNG, WebP)
+                    Choose an image (JPG, PNG, WebP)
                   </span>
                   <input
                     type="file"
@@ -493,10 +493,10 @@ export function ArticleForm({
             </CardContent>
           </Card>
 
-          {/* التاجات */}
+          {/* Tags */}
           <Card>
             <CardHeader>
-              <CardTitle>الوسوم</CardTitle>
+              <CardTitle>Tags</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex gap-2">
@@ -504,7 +504,7 @@ export function ArticleForm({
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagKeyDown}
-                  placeholder="اكتب واضغط إدخال"
+                  placeholder="Type a tag and press Enter"
                 />
                 <Button type="button" variant="secondary" onClick={addTag}>
                   +

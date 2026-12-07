@@ -55,7 +55,18 @@ const Header = () => {
             <BreadcrumbList>
               {segments.map((segment, index) => {
                 const isLast = index === segments.length - 1
-                const label = segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+                const breadcrumbLabels: Record<string, string> = {
+                  dashboard: 'Dashboard',
+                  articles: 'Articles',
+                  create: 'Create Article',
+                  edit: 'Edit Article',
+                  trash: 'Trash',
+                }
+                const label =
+                  segment === articleId
+                    ? articleResponse?.data.title ?? segment
+                    : breadcrumbLabels[segment] ??
+                      segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
                 const href = '/' + segments.slice(0, index + 1).join('/')
 
                 return (

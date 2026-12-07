@@ -60,7 +60,7 @@ export type AdminArticlesParams = {
 
 export type ArticleFormPayload = {
   category_id: string | number;
-  locale: "ar";
+  locale: "en";
   title: string;
   slug?: string;
   excerpt?: string;
@@ -88,7 +88,7 @@ function buildArticleFormData(
   }
 
   formData.append("category_id", String(data.category_id));
-  formData.append("locale", "ar");
+  formData.append("locale", "en");
   formData.append("title", data.title);
   formData.append("content", data.content);
   formData.append("status", data.status);
@@ -123,7 +123,7 @@ export const articlesApi = api.injectEndpoints({
     getCategoriesList: builder.query<{ data: CategoryOption[] }, void>({
       query: () => ({
         url: "/categories",
-        headers: { "Accept-Language": "ar" },
+        headers: { "Accept-Language": "en" },
       }),
     }),
 
@@ -141,8 +141,8 @@ export const articlesApi = api.injectEndpoints({
     >({
       query: (params) => ({
         url: "/admin/articles",
-        params: { ...(params || {}), locale: "ar" },
-        headers: { "Accept-Language": "ar" },
+        params: { ...(params || {}), locale: "en" },
+        headers: { "Accept-Language": "en" },
       }),
       providesTags: (result) =>
         result
@@ -159,7 +159,7 @@ export const articlesApi = api.injectEndpoints({
     getAdminArticle: builder.query<{ data: AdminArticle }, string | number>({
       query: (id) => ({
         url: `/admin/articles/${id}`,
-        headers: { "Accept-Language": "ar" },
+        headers: { "Accept-Language": "en" },
       }),
       providesTags: (_result, _error, id) => [{ type: "Articles", id }],
     }),
@@ -215,8 +215,8 @@ export const articlesApi = api.injectEndpoints({
     >({
       query: (params) => ({
         url: "/admin/articles/trashed",
-        params: { ...(params || {}), locale: "ar" },
-        headers: { "Accept-Language": "ar" },
+        params: { ...(params || {}), locale: "en" },
+        headers: { "Accept-Language": "en" },
       }),
       providesTags: [{ type: "Articles", id: "TRASHED" }],
     }),

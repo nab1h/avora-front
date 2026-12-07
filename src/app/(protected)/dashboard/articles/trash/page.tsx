@@ -12,7 +12,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import { ArrowRight, RotateCcw, Search, Trash2 } from "lucide-react";
+import { ArrowLeft, RotateCcw, Search, Trash2 } from "lucide-react";
 import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
 export default function TrashedArticlesPage() {
@@ -35,25 +35,25 @@ export default function TrashedArticlesPage() {
   const handleRestore = async (id: number) => {
     try {
       await restoreArticle(id).unwrap();
-      toast.success("تم استرجاع المقال بنجاح");
+      toast.success("Article restored successfully");
     } catch {
-      toast.error("فشل استرجاع المقال");
+      toast.error("Failed to restore article");
     }
   };
 
   const confirmForceDelete = (id: number, title: string) => {
     toast.warning(
-      `سيتم حذف "${title}" وصورته نهائيًا ولا يمكن استرجاعهما.`,
+      `"${title}" and its image will be permanently deleted and cannot be recovered.`,
       {
         duration: 10000,
         action: {
-          label: "حذف نهائي",
+          label: "Delete permanently",
           onClick: () => {
             void forceDeleteArticleNow(id);
           },
         },
         cancel: {
-          label: "إلغاء",
+          label: "Cancel",
           onClick: () => {},
         },
         actionButtonStyle: {
@@ -67,21 +67,21 @@ export default function TrashedArticlesPage() {
   const forceDeleteArticleNow = async (id: number) => {
     try {
       await forceDeleteArticle(id).unwrap();
-      toast.success("تم حذف المقال نهائياً");
+      toast.success("Article permanently deleted");
     } catch {
-      toast.error("فشل الحذف النهائي");
+      toast.error("Failed to delete permanently");
     }
   };
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
+    <div dir="ltr" className="space-y-6 p-4 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">
-            سلة محذوفات المقالات
+            Trashed Articles
           </h1>
           <p className="text-muted-foreground text-sm">
-            استرجاع المقالات المحذوفة أو حذفها نهائياً من قاعدة البيانات
+            Restore deleted articles or permanently remove them
           </p>
         </div>
 
@@ -89,12 +89,12 @@ export default function TrashedArticlesPage() {
           href="/dashboard/articles"
           className={buttonVariants({ variant: "outline" })}
         >
-          <ArrowRight className="me-2 h-4 w-4" />
-          العودة للمقالات
+          <ArrowLeft className="me-2 h-4 w-4" />
+          Back to Articles
         </Link>
       </div>
 
-      {/* البحث */}
+      {/* Search */}
       <Card>
         <CardContent className="pt-6">
           <div className="relative max-w-md">
@@ -105,18 +105,18 @@ export default function TrashedArticlesPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder="بحث في المحذوفات..."
+              placeholder="Search trashed articles..."
               className="ps-9"
             />
           </div>
         </CardContent>
       </Card>
 
-      {/* جدول المحذوفات */}
+      {/* Trashed articles table */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-base">
-            المقالات المحذوفة
+            Deleted Articles
             {meta && (
               <span className="text-muted-foreground ms-2 text-sm font-normal">
                 ({meta.total})
@@ -133,7 +133,7 @@ export default function TrashedArticlesPage() {
             </div>
           ) : articles.length === 0 ? (
             <div className="text-muted-foreground py-12 text-center text-sm">
-              سلة المحذوفات فارغة
+              Trash is empty
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -141,16 +141,16 @@ export default function TrashedArticlesPage() {
                 <thead className="border-b text-start">
                   <tr className="text-muted-foreground">
                     <th className="px-3 pb-3 text-start font-medium">
-                      المقال
+                      Article
                     </th>
                     <th className="px-3 pb-3 text-start font-medium">
-                      القسم
+                      Category
                     </th>
                     <th className="px-3 pb-3 text-start font-medium">
-                      تاريخ الحذف
+                      Deleted At
                     </th>
                     <th className="px-3 pb-3 text-end font-medium">
-                      إجراءات
+                      Actions
                     </th>
                   </tr>
                 </thead>
@@ -184,7 +184,7 @@ export default function TrashedArticlesPage() {
                       <td className="text-muted-foreground px-3 py-3.5 text-xs">
                         {article.deleted_at
                           ? new Date(article.deleted_at).toLocaleDateString(
-                              "ar-EG",
+                              "en-US",
                               {
                                 year: "numeric",
                                 month: "short",
@@ -203,7 +203,7 @@ export default function TrashedArticlesPage() {
                             onClick={() => handleRestore(article.id)}
                           >
                             <RotateCcw className="me-1.5 h-3.5 w-3.5" />
-                            استرجاع
+                            Restore
                           </Button>
 
                           <Button
@@ -215,7 +215,7 @@ export default function TrashedArticlesPage() {
                             }
                           >
                             <Trash2 className="me-1.5 h-3.5 w-3.5" />
-                            حذف نهائي
+                            Delete forever
                           </Button>
                         </div>
                       </td>
@@ -234,7 +234,7 @@ export default function TrashedArticlesPage() {
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
               >
-                السابق
+                Previous
               </Button>
               <span className="text-muted-foreground text-xs">
                 {meta.current_page} / {meta.last_page}
@@ -245,7 +245,7 @@ export default function TrashedArticlesPage() {
                 disabled={page >= meta.last_page}
                 onClick={() => setPage((p) => p + 1)}
               >
-                التالي
+                Next
               </Button>
             </div>
           )}
