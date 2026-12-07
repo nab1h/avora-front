@@ -18,12 +18,7 @@ type WebsiteLayoutProps = {
 export default async function WebsiteLayout({
 	children
 }: WebsiteLayoutProps) {
-<<<<<<< HEAD
-
-	const [settings, socialLinks] = await Promise.all([
-=======
 	const [settings, socialLinks, siteScripts] = await Promise.all([
->>>>>>> 7660d52 (done scripts)
 		getPublicSettings(),
 		getPublicSocialLinks(),
 		getPublicSiteScripts(),

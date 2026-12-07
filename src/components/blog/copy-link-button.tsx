@@ -12,10 +12,10 @@ export function CopyLinkButton() {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      toast.success("تم نسخ رابط المقال");
+      toast.success("Article link copied");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error("تعذر نسخ الرابط");
+      toast.error("Failed to copy article link");
     }
   };
 
@@ -26,7 +26,7 @@ export function CopyLinkButton() {
       ) : (
         <Share2 className="me-1.5 h-4 w-4" />
       )}
-      مشاركة
+      Share
     </Button>
   );
 }

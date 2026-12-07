@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ArrowLeft, Calendar, Clock, Eye, Image as ImageIcon } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Eye, Image as ImageIcon } from "lucide-react";
 import type { ArticleListItem } from "@/types/blog";
 import { getPublicAssetUrl } from "@/lib/services/public-assets";
 
@@ -18,10 +18,10 @@ type Props = {
 
 export function ArticleCard({ article }: Props) {
   const featuredImageUrl = getPublicAssetUrl(article.featured_image);
-  const ContinueIcon = ArrowLeft;
+  const ContinueIcon = ArrowRight;
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border-border/70 bg-card/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-xl hover:shadow-primary/5">
+    <Card dir="ltr" className="group flex h-full flex-col overflow-hidden rounded-2xl border-border/70 bg-card/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-xl hover:shadow-primary/5">
       <Link
         href={`/blog/${article.slug}`}
         className="relative block aspect-[16/10] overflow-hidden bg-muted"
@@ -50,7 +50,7 @@ export function ArticleCard({ article }: Props) {
           ) : <span />}
           {article.is_featured && (
             <Badge className="border border-white/25 bg-primary text-primary-foreground shadow-sm">
-              مميز
+              Featured
             </Badge>
           )}
         </div>
@@ -62,14 +62,14 @@ export function ArticleCard({ article }: Props) {
             <span className="flex items-center gap-1.5">
               <Calendar className="size-3.5" />
               {new Date(article.published_at).toLocaleDateString(
-                "ar-EG",
+                "en-US",
                 { year: "numeric", month: "short", day: "numeric" }
               )}
             </span>
           )}
           <span className="flex items-center gap-1.5">
             <Clock className="size-3.5" />
-            {article.reading_time} دقائق
+            {article.reading_time} min read
           </span>
         </div>
 
@@ -91,10 +91,10 @@ export function ArticleCard({ article }: Props) {
       <CardFooter className="flex items-center justify-between border-t border-border/60 px-5 py-4">
         <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
           <Eye className="size-3.5" />
-          {article.views_count} مشاهدة
+          {article.views_count} views
         </span>
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-all group-hover:gap-2.5">
-          اقرأ المقال
+          Read article
           <ContinueIcon className="size-4" />
         </span>
       </CardFooter>
@@ -104,11 +104,12 @@ export function ArticleCard({ article }: Props) {
 
 export function FeaturedArticleCard({ article }: Props) {
   const featuredImageUrl = getPublicAssetUrl(article.featured_image);
-  const ContinueIcon = ArrowLeft;
+  const ContinueIcon = ArrowRight;
 
   return (
     <Link
       href={`/blog/${article.slug}`}
+      dir="ltr"
       className="group grid overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 lg:grid-cols-[1.05fr_0.95fr]"
     >
       <div className="relative min-h-64 overflow-hidden bg-muted sm:min-h-80 lg:min-h-[25rem]">
@@ -129,7 +130,7 @@ export function FeaturedArticleCard({ article }: Props) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
         <div className="absolute start-5 top-5">
           <Badge className="border border-white/25 bg-background/90 text-foreground shadow-sm backdrop-blur">
-            اختيار المحرر
+            Editor’s pick
           </Badge>
         </div>
       </div>
@@ -145,7 +146,7 @@ export function FeaturedArticleCard({ article }: Props) {
             <span className="flex items-center gap-1.5">
               <Calendar className="size-3.5" />
               {new Date(article.published_at).toLocaleDateString(
-                "ar-EG",
+                "en-US",
                 { year: "numeric", month: "long", day: "numeric" }
               )}
             </span>
@@ -162,13 +163,13 @@ export function FeaturedArticleCard({ article }: Props) {
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-border/60 pt-5">
           <span className="text-muted-foreground flex items-center gap-2 text-xs">
             <Clock className="size-4" />
-            {article.reading_time} دقائق للقراءة
+            {article.reading_time} min read
             <span aria-hidden="true">·</span>
             <Eye className="size-4" />
             {article.views_count}
           </span>
           <span className="inline-flex items-center gap-2 font-semibold text-primary transition-all group-hover:gap-3">
-            اكتشف المقال
+            Explore article
             <ContinueIcon className="size-4" />
           </span>
         </div>

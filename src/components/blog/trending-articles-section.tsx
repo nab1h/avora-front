@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowLeft, TrendingUp } from "lucide-react";
+import { ArrowRight, TrendingUp } from "lucide-react";
 import { ArticleCard } from "@/components/blog/article-card";
 import { getArticles } from "@/lib/services/blog";
 
 export async function TrendingArticlesSection() {
-  const { data } = await getArticles("ar");
+  const { data } = await getArticles("en");
   const articles = [...data]
     .sort(
       (first, second) =>
@@ -16,26 +16,26 @@ export async function TrendingArticlesSection() {
   if (articles.length === 0) return null;
 
   return (
-    <section className="mx-auto w-full max-w-7xl space-y-6 px-4 pb-20 sm:px-6">
+    <section dir="ltr" className="mx-auto w-full max-w-7xl space-y-6 px-4 pb-20 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/70 pb-4">
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            الأكثر قراءة
+            Most read
           </p>
           <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
             <TrendingUp className="size-6 text-primary" />
-            مقالات رائجة
+            Trending articles
           </h2>
           <p className="text-muted-foreground text-sm">
-            المقالات التي يقرأها زوارنا أكثر من غيرها.
+            The stories our readers are enjoying most.
           </p>
         </div>
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 rounded-xl border bg-card px-4 py-2.5 text-sm font-semibold transition-colors hover:border-primary/30 hover:bg-primary/5"
         >
-          كل المقالات
-          <ArrowLeft className="size-4 text-primary" />
+          All articles
+          <ArrowRight className="size-4 text-primary" />
         </Link>
       </div>
 

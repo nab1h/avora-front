@@ -27,10 +27,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const response = await getArticleBySlug("ar", slug);
+  const response = await getArticleBySlug("en", slug);
 
   if (!response) {
-    return { title: "المقال غير موجود" };
+    return { title: "Article Not Found" };
   }
 
   const { seo, featured_image } = response.data;
@@ -54,24 +54,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SingleArticlePage({ params }: Props) {
   const { slug } = await params;
-  const response = await getArticleBySlug("ar", slug);
+  const response = await getArticleBySlug("en", slug);
 
   if (!response) {
     notFound();
   }
 
   const { data: article, related_articles } = response;
-  const BackIcon = ArrowRight;
+  const BackIcon = ArrowLeft;
   const featuredImageUrl = getPublicAssetUrl(article.featured_image);
-  const ContinueIcon = ArrowLeft;
+  const ContinueIcon = ArrowRight;
   const formattedDate = article.published_at
     ? new Date(article.published_at).toLocaleDateString(
-        "ar-EG",
+        "en-US",
         { year: "numeric", month: "long", day: "numeric" }
       )
     : null;
 
-  // Schema.org JSON-LD لتحسين الأرشفة في Google
+  // Schema.org JSON-LD for search engine optimization.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -86,14 +86,14 @@ export default async function SingleArticlePage({ params }: Props) {
   };
 
   return (
-    <article className="container mx-auto max-w-7xl px-4 pb-16 pt-6 sm:pt-8">
+    <article dir="ltr" className="container mx-auto max-w-7xl px-4 pb-16 pt-6 sm:pt-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <nav
-        aria-label="التنقل بين المقالات"
+        aria-label="Article navigation"
         className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4"
       >
         <Link
@@ -101,7 +101,7 @@ export default async function SingleArticlePage({ params }: Props) {
           className={buttonVariants({ variant: "ghost", size: "sm", className: "rounded-xl" })}
         >
           <BackIcon className="me-1.5 h-4 w-4" />
-          العودة للمدونة
+          Back to Blog
         </Link>
 
         <div className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export default async function SingleArticlePage({ params }: Props) {
           )}
           {article.is_featured && (
             <Badge className="rounded-full px-3 py-1">
-              مقال مميز
+              Featured
             </Badge>
           )}
         </div>
@@ -152,11 +152,11 @@ export default async function SingleArticlePage({ params }: Props) {
           )}
           <span className="flex items-center gap-1.5">
             <Clock className="size-4" />
-            {article.reading_time} دقائق للقراءة
+            {article.reading_time} min read
           </span>
           <span className="flex items-center gap-1.5">
             <Eye className="size-4" />
-            {article.views_count} مشاهدة
+            {article.views_count} views
           </span>
         </div>
       </header>
@@ -187,7 +187,7 @@ export default async function SingleArticlePage({ params }: Props) {
         <div className="mx-auto mt-10 flex max-w-[74ch] flex-col items-start justify-between gap-5 rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/10 via-card to-muted/70 p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              الخطوة التالية
+              What’s next
             </p>
             <p className="text-base font-semibold sm:text-lg">{article.cta.text}</p>
           </div>
@@ -197,7 +197,7 @@ export default async function SingleArticlePage({ params }: Props) {
             rel="noopener noreferrer"
             className={buttonVariants({ className: "h-11 shrink-0 rounded-xl px-5" })}
           >
-            اكتشف المزيد
+            Learn More
             <ContinueIcon className="ms-2 size-4" />
           </a>
         </div>
@@ -206,7 +206,7 @@ export default async function SingleArticlePage({ params }: Props) {
       {article.tags.length > 0 && (
         <div className="mx-auto mt-10 flex max-w-[74ch] flex-wrap items-center gap-2 border-t border-border/70 pt-6">
           <span className="text-muted-foreground me-1 text-sm font-medium">
-            الوسوم:
+            Topics:
           </span>
           {article.tags.map((tag) => (
             <Link key={tag.id} href={`/blog?tag=${tag.slug}`}>
@@ -222,10 +222,10 @@ export default async function SingleArticlePage({ params }: Props) {
         <section className="mt-16 space-y-6 border-t border-border/70 pt-10">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              واصل القراءة
+              Keep exploring
             </p>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              مقالات قد تعجبك
+              You might also like
             </h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

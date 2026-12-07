@@ -8,7 +8,7 @@ import {
 import { BlogFilters } from "@/components/blog/blog-filters";
 import { buttonVariants } from "@/components/ui/button";
 import { getArticles, getBlogCategories } from "@/lib/services/blog";
-import { ArrowDown, ArrowLeft, BookOpenText, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpenText, Sparkles } from "lucide-react";
 
 type Props = {
   searchParams: Promise<{
@@ -22,13 +22,13 @@ type Props = {
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "المدونة والمقالات",
-    description: "أحدث المقالات والأدلة والنصائح العملية.",
+    title: "Blog & Articles",
+    description: "The latest articles, guides, and practical insights.",
   };
 }
 
 export default async function BlogPage({ searchParams }: Props) {
-  const locale = "ar";
+  const locale = "en";
   const resolvedSearchParams = await searchParams;
 
   const [categories, articlesResponse] = await Promise.all([
@@ -41,7 +41,7 @@ export default async function BlogPage({ searchParams }: Props) {
   const visibleArticles = featuredArticle
     ? articles.filter((article) => article.id !== featuredArticle.id)
     : articles;
-  const ContinueIcon = ArrowLeft;
+  const ContinueIcon = ArrowRight;
 
   const buildPageHref = (page: number) => {
     const query = new URLSearchParams();
@@ -60,7 +60,7 @@ export default async function BlogPage({ searchParams }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 px-4 pb-16 pt-8 sm:pt-12">
+    <div dir="ltr" className="mx-auto max-w-7xl space-y-10 px-4 pb-16 pt-8 sm:pt-12">
       <section className="relative isolate overflow-hidden rounded-[2rem] border border-primary/10 bg-gradient-to-br from-primary/10 via-background to-muted/70 px-6 py-10 shadow-sm sm:px-10 sm:py-14 lg:px-14 lg:py-16">
         <div className="pointer-events-none absolute -end-24 -top-32 -z-10 size-80 rounded-full bg-primary/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-36 start-1/3 -z-10 size-72 rounded-full bg-primary/10 blur-3xl" />
@@ -68,24 +68,24 @@ export default async function BlogPage({ searchParams }: Props) {
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-background/70 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-sm backdrop-blur">
               <Sparkles className="size-3.5" />
-              مجلة أفورا
+              AVORA JOURNAL
             </span>
             <div className="space-y-3">
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                أفكار تستحق
+                Ideas worth
                 <span className="block text-primary">
-                  القراءة.
+                  reading.
                 </span>
               </h1>
               <p className="text-muted-foreground max-w-2xl text-base leading-8 sm:text-lg">
-                رؤى عملية، وأفكار جديدة، وحكايات من عالمنا — اقرأ ما يلهم خطوتك القادمة.
+                Fresh perspectives, practical guides, and stories from our world — find the insight for your next move.
               </p>
             </div>
             <Link
               href="#latest-articles"
               className={buttonVariants({ className: "mt-2 h-11 rounded-xl px-5 shadow-sm" })}
             >
-              تصفح المقالات
+              Explore articles
               <ArrowDown className="ms-2 size-4" />
             </Link>
           </div>
@@ -96,7 +96,7 @@ export default async function BlogPage({ searchParams }: Props) {
             </div>
             <p className="text-3xl font-bold tracking-tight">{meta.total}</p>
             <p className="text-muted-foreground mt-1 text-sm">
-              مقالًا لتكتشفه
+              articles to explore
             </p>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default async function BlogPage({ searchParams }: Props) {
           <div className="flex items-center gap-3">
             <span className="size-1.5 rounded-full bg-primary" />
             <p className="text-muted-foreground text-sm font-semibold">
-              من اختيارنا
+              Handpicked for you
             </p>
           </div>
           <FeaturedArticleCard article={featuredArticle} />
@@ -120,14 +120,14 @@ export default async function BlogPage({ searchParams }: Props) {
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border/70 pb-4">
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              من المكتبة
+              From the journal
             </p>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              أحدث المقالات
+              Latest articles
             </h2>
           </div>
           <span className="text-muted-foreground text-sm">
-            {meta.total} مقال
+            {meta.total} articles
           </span>
         </div>
 
@@ -137,10 +137,10 @@ export default async function BlogPage({ searchParams }: Props) {
               <BookOpenText className="size-6" />
             </div>
             <h3 className="text-lg font-semibold">
-              لا توجد مقالات هنا بعد
+              No articles here yet
             </h3>
             <p className="text-muted-foreground mt-2 max-w-md text-sm leading-6">
-              جرّب تغيير كلمات البحث أو اختيار تصنيف آخر.
+              Try changing your search or choosing a different category.
             </p>
           </div>
         ) : visibleArticles.length > 0 ? (
@@ -151,14 +151,14 @@ export default async function BlogPage({ searchParams }: Props) {
           </div>
         ) : (
           <p className="text-muted-foreground rounded-2xl border border-dashed py-8 text-center text-sm">
-            هذا كل ما لدينا في هذه الصفحة.
+            That’s all on this page.
           </p>
         )}
       </section>
 
       {meta.last_page > 1 && (
         <nav
-          aria-label="صفحات المقالات"
+          aria-label="Article pages"
           className="flex items-center justify-center gap-3 pt-2"
         >
           {meta.current_page > 1 && (
@@ -166,7 +166,7 @@ export default async function BlogPage({ searchParams }: Props) {
               href={buildPageHref(meta.current_page - 1)}
               className={buttonVariants({ variant: "outline", className: "rounded-xl" })}
             >
-              السابق
+              Previous
             </Link>
           )}
 
@@ -180,7 +180,7 @@ export default async function BlogPage({ searchParams }: Props) {
               href={buildPageHref(meta.current_page + 1)}
               className={buttonVariants({ variant: "outline", className: "rounded-xl" })}
             >
-              التالي
+              Next
               <ContinueIcon className="ms-2 size-4" />
             </Link>
           )}

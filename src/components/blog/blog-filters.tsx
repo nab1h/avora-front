@@ -45,15 +45,15 @@ export function BlogFilters({ categories }: Props) {
   };
 
   return (
-    <div className="space-y-5 rounded-2xl border border-border/70 bg-card/80 p-4 shadow-sm sm:p-5">
+    <div dir="ltr" className="space-y-5 rounded-2xl border border-border/70 bg-card/80 p-4 shadow-sm sm:p-5">
       <form onSubmit={handleSearch} className="flex gap-2">
         <div className="relative flex-1">
           <Search className="text-muted-foreground absolute start-3.5 top-1/2 size-4 -translate-y-1/2" />
           <Input
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            placeholder="ابحث في المقالات..."
-            aria-label="ابحث في المقالات"
+            placeholder="Search articles..."
+            aria-label="Search articles"
             className="h-12 rounded-xl bg-background ps-10 pe-10"
           />
           {searchValue && (
@@ -64,22 +64,22 @@ export function BlogFilters({ categories }: Props) {
                 updateParams({ search: null });
               }}
               className="text-muted-foreground hover:text-foreground absolute inset-y-0 end-3 flex items-center"
-              aria-label="مسح البحث"
+              aria-label="Clear search"
             >
               <X className="h-4 w-4" />
             </button>
           )}
         </div>
-        <Button type="submit" className="h-12 rounded-xl px-5" aria-label="بحث">
+        <Button type="submit" className="h-12 rounded-xl px-5" aria-label="Search">
           <Search className="size-4" />
-          <span className="hidden sm:inline">ابحث</span>
+          <span className="hidden sm:inline">Search</span>
         </Button>
       </form>
 
       <div className="flex flex-col gap-3">
         <div className="text-muted-foreground flex items-center gap-2 text-xs font-semibold">
           <SlidersHorizontal className="size-3.5" />
-          تصفّح حسب التصنيف
+          Browse by category
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -89,7 +89,7 @@ export function BlogFilters({ categories }: Props) {
             className="rounded-full"
             onClick={() => updateParams({ category: null })}
           >
-            الكل
+            All
           </Button>
 
           {categories.map((cat) => (
@@ -120,7 +120,7 @@ export function BlogFilters({ categories }: Props) {
               <button
                 type="button"
                 onClick={() => updateParams({ tag: null })}
-                aria-label="إزالة الوسم"
+                aria-label="Remove tag"
                 className="rounded-full p-0.5 hover:bg-background/70"
               >
                 <X className="size-3" />
